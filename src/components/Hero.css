@@ -11,6 +11,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: 'hi' 'title' 'foot';
+  justify-items: center;
+  text-align: center;
   align-content: center;
   align-items: center;
   column-gap: 40px;
@@ -22,7 +24,7 @@
 .hero-bubbles { grid-area: bub; }
 
 .hero-hi {
-  margin: 0 0 22px;
+  margin: 0 0 26px;
   font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -51,8 +53,8 @@
 
 .hero-title {
   margin: 0;
-  font-size: clamp(56px, 7.8vw, 128px);
-  line-height: 0.92;
+  font-size: clamp(60px, 9.4vw, 152px);
+  line-height: 0.9;
   font-weight: 500;
   letter-spacing: -0.055em;
 }
@@ -69,12 +71,13 @@
 .hero-foot {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 28px;
   margin-top: 36px;
 }
 .hero-sub {
-  max-width: 520px;
+  max-width: 600px;
+  text-wrap: balance;
   margin: 0;
   font-size: 20px;
   line-height: 1.5;
@@ -113,5 +116,5 @@
   .hero-title { font-size: 17.5vw; }
   .hero-title .line { white-space: normal; }
   .hero-actions { gap: 22px; }
-  .hero-status { font-size: 14px; }
+  .hero-status { font-size: 14px; flex-wrap: wrap; justify-content: center; text-wrap: balance; }
 }

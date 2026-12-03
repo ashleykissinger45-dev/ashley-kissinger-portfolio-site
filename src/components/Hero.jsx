@@ -13,7 +13,7 @@ function Hero() {
   };
 
   return (
-    <section className="hero" id="top" ref={ref} onPointerMove={onMove} data-bg="0.3" data-shield="1" data-mode="drift">
+    <section className="hero" id="top" ref={ref} onPointerMove={onMove} data-bg="0.5" data-shield="1" data-mode="drift">
       <div className="wrap hero-inner">
         <p className="hero-hi" data-reveal>
           {hero.hi}
