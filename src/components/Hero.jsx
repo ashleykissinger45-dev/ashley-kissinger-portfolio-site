@@ -1,26 +1,7 @@
 import React, { useRef } from 'react';
-import { hero, places, profile } from '../content';
+import { hero, profile } from '../content';
+import Bubbles from './Bubbles';
 import './Hero.css';
-
-function Places() {
-  const row = places.map((p) => (
-    <li key={p.name} className="place">
-      {p.logo ? <img src={p.logo} alt={p.name} /> : <span className="place-name">{p.name}</span>}
-      <span className="place-tag mono">{p.tag}</span>
-    </li>
-  ));
-  return (
-    <div className="places" data-reveal style={{ '--d': '700ms' }}>
-      <span className="mono places-label">Worked with</span>
-      <div className="places-track">
-        <ul className="places-row">{row}</ul>
-        <ul className="places-row" aria-hidden="true">
-          {row}
-        </ul>
-      </div>
-    </div>
-  );
-}
 
 function Hero() {
   const ref = useRef(null);
@@ -35,8 +16,8 @@ function Hero() {
     <section className="hero" id="top" ref={ref} onPointerMove={onMove}>
       <div className="wrap hero-inner">
         <div className="hero-meta" data-reveal>
-          <span className="mono">{profile.name}</span>
-          <span className="hero-status mono">
+          <span>{profile.name}</span>
+          <span className="hero-status">
             <span className="pulse" /> {profile.status}
           </span>
         </div>
@@ -54,12 +35,14 @@ function Hero() {
           <p className="hero-sub" data-reveal style={{ '--d': '420ms' }}>
             {hero.sub}
           </p>
-          <a href="#stories" className="hero-scroll mono" data-reveal style={{ '--d': '560ms' }}>
+          <a href="#stories" className="hero-scroll" data-reveal style={{ '--d': '560ms' }}>
             See how <span aria-hidden="true">↓</span>
           </a>
         </div>
+        <div className="hero-bubbles" data-reveal style={{ '--d': '500ms' }}>
+          <Bubbles />
+        </div>
       </div>
-      <Places />
     </section>
   );
 }

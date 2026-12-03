@@ -19,12 +19,12 @@ export const hero = {
 // Logo strip. `tag` shows on hover so nobody gets the wrong idea.
 // To use a real logo later, add `logo: '/logos/file.svg'`.
 export const places = [
-  { name: 'Freeway', tag: 'Contract' },
-  { name: 'Compass Digital Strategies', tag: 'Contract' },
-  { name: 'ICT', tag: 'Web design' },
-  { name: 'PMI Arizona', tag: 'Volunteer' },
-  { name: 'ASU PM Network', tag: 'Volunteer' },
-  { name: 'Grand Canyon University', tag: 'Graduate' },
+  { name: 'Freeway', short: 'Freeway', tag: 'Contract' },
+  { name: 'Compass Digital Strategies', short: 'CDS', tag: 'Contract' },
+  { name: 'ICT', short: 'ICT', tag: 'Web design' },
+  { name: 'PMI Arizona', short: 'PMI AZ', tag: 'Volunteer' },
+  { name: 'ASU PM Network', short: 'ASU PM', tag: 'Volunteer' },
+  { name: 'Grand Canyon University', short: 'GCU', tag: 'Graduate' },
 ];
 
 export const summit = {
