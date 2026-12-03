@@ -13,7 +13,7 @@ function Hero() {
   };
 
   return (
-    <section className="hero" id="top" ref={ref} onPointerMove={onMove} data-bg="0.3" data-shield="0.55" data-mode="left">
+    <section className="hero" id="top" ref={ref} onPointerMove={onMove} data-bg="0.3" data-shield="1" data-mode="drift">
       <div className="wrap hero-inner">
         <p className="hero-hi" data-reveal>
           {hero.hi}
@@ -44,10 +44,8 @@ function Hero() {
             <span className="pulse" /> {profile.status} · {profile.location}
           </p>
         </div>
-        <div className="hero-bubbles" data-reveal style={{ '--d': '500ms' }}>
-          <Places />
-        </div>
       </div>
+      <Places />
     </section>
   );
 }

@@ -9,12 +9,12 @@
 .hero-inner {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: 'hi bub' 'title bub' 'foot bub';
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'hi' 'title' 'foot';
   align-content: center;
   align-items: center;
   column-gap: 40px;
-  padding-bottom: 72px;
+  padding-bottom: 48px;
 }
 .hero-hi { grid-area: hi; }
 .hero-title { grid-area: title; }
