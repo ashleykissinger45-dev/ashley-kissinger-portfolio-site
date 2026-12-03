@@ -14,7 +14,7 @@ export const hero = {
   lead: 'I fix',
   accent: 'how work',
   tail: 'gets done.',
-  sub: 'I use AI to clean up messy processes and build the tools that fix them. Now I’m looking for my next role in AI implementation or operations.',
+  sub: 'I use AI to clean up messy processes and build the tools that fix them.',
 };
 
 // Logo strip. `tag` shows on hover so nobody gets the wrong idea.

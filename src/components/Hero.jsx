@@ -15,7 +15,10 @@ function Hero() {
   return (
     <section className="hero" id="top" ref={ref} onPointerMove={onMove} data-bg="0.5" data-shield="1" data-mode="drift">
       <div className="wrap hero-inner">
-        <p className="hero-hi" data-reveal>
+        <p className="hero-status" data-reveal>
+          <span className="pulse" /> {profile.status}
+        </p>
+        <p className="hero-hi" data-reveal style={{ '--d': '60ms' }}>
           {hero.hi}
         </p>
 
@@ -40,9 +43,6 @@ function Hero() {
               See my story <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <p className="hero-status" data-reveal style={{ '--d': '560ms' }}>
-            <span className="pulse" /> {profile.status} · {profile.location}
-          </p>
         </div>
       </div>
       <Places />

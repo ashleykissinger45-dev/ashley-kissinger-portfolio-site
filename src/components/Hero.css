@@ -10,7 +10,7 @@
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'hi' 'title' 'foot';
+  grid-template-areas: 'status' 'hi' 'title' 'foot';
   justify-items: center;
   text-align: center;
   align-content: center;
@@ -31,12 +31,18 @@
   color: var(--ink);
 }
 .hero-status {
-  display: flex;
+  grid-area: status;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 0;
-  font-size: 15px;
-  color: var(--ink-2);
+  margin: 0 0 30px;
+  padding: 9px 18px 9px 14px;
+  border-radius: 99px;
+  font-size: 14px;
+  color: var(--ink);
+  background: rgba(244, 241, 236, 0.07);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 .pulse {
   width: 7px;
@@ -109,12 +115,12 @@
 @keyframes nudge { 50% { transform: translateY(4px); } }
 
 @media (max-width: 1000px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hi' 'title' 'foot' 'bub'; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'status' 'hi' 'title' 'foot'; }
   .hero-bubbles { margin-top: 64px; justify-self: start; }
 }
 @media (max-width: 720px) {
   .hero-title { font-size: 17.5vw; }
   .hero-title .line { white-space: normal; }
   .hero-actions { gap: 22px; }
-  .hero-status { font-size: 14px; flex-wrap: wrap; justify-content: center; text-wrap: balance; }
+  .hero-status { font-size: 13px; }
 }
