@@ -148,8 +148,8 @@ const MODES = {
   breathe: (t, vx, a) =>
     [0, 1, 2, 3, 4, 5].map((i) => {
       const ang = (i / 6) * TAU + t * 0.1;
-      const r = 0.16 + 0.04 * Math.sin(t * 0.9);
-      return [vx + (r * Math.cos(ang)) / a, 0.5 + r * Math.sin(ang), 0.55 + 0.12 * Math.sin(t * 0.9 + i * 0.4)];
+      const r = 0.27 + 0.04 * Math.sin(t * 0.9);
+      return [vx + (r * Math.cos(ang)) / a, 0.5 + r * Math.sin(ang), 0.44 + 0.08 * Math.sin(t * 0.9 + i * 0.4)];
     }),
 };
 
