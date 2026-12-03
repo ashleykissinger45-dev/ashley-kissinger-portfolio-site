@@ -57,8 +57,8 @@
 }
 .check-field input::placeholder { color: rgba(244, 241, 236, 0.22); }
 .check-mark { font-size: 22px; width: 24px; text-align: center; }
-.check-result { margin: 14px 0 0; color: var(--ink-3); min-height: 18px; font-size: 15px; font-weight: 500; transition: color 0.2s; }
-.coral { color: var(--coral); }
+.check-result { margin: 16px 0 0; color: var(--ink-3); min-height: 24px; font-size: 18px; font-weight: 600; transition: color 0.2s; }
+.coral { color: #ff8a73; }
 .gold { color: var(--gold); }
 .green { color: var(--ink); }
 .check-tries { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 28px; }

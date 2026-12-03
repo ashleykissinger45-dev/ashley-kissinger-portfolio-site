@@ -1,14 +1,14 @@
 import React from 'react';
 import { chapters } from '../content';
 import { Checker } from './Stories';
-import { Crowd, Flashlight, Join } from './Visuals';
+import { Audit, Join, Learn } from './Visuals';
 import './Story.css';
 import './Journey.css';
 
 const VISUALS = {
-  school: () => <Crowd />,
+  school: () => <Learn />,
   building: () => <Join />,
-  summit: () => <Flashlight />,
+  summit: () => <Audit />,
   now: () => <Checker />,
 };
 

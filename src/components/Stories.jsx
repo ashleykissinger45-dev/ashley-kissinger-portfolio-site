@@ -1,10 +1,40 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { church, freeway } from '../content';
+import { useInView } from './Visuals';
 import './Stories.css';
 
 /* 03 · Duplicate checker */
 export function Checker() {
   const [q, setQ] = useState('');
+  const [touched, setTouched] = useState(false);
+  const box = useRef(null);
+  const on = useInView(box);
+
+  // Types sample companies on its own until someone types their own
+  useEffect(() => {
+    if (!on || touched) return undefined;
+    const words = ['Northwind', 'Atlas Health', 'Brightpath'];
+    let w = 0;
+    let c = 0;
+    let t;
+    const step = () => {
+      const word = words[w];
+      if (c <= word.length) {
+        setQ(word.slice(0, c));
+        c += 1;
+        t = setTimeout(step, 85);
+      } else {
+        t = setTimeout(() => {
+          c = 0;
+          w = (w + 1) % words.length;
+          setQ('');
+          t = setTimeout(step, 400);
+        }, 1800);
+      }
+    };
+    t = setTimeout(step, 500);
+    return () => clearTimeout(t);
+  }, [on, touched]);
   const name = q.trim().toLowerCase();
   const hit = freeway.master.find((m) => m.toLowerCase() === name);
   const follow = hit && freeway.followUp.includes(hit);
@@ -15,13 +45,16 @@ export function Checker() {
     else result = { cls: 'green', text: 'New lead · safe to reach out', mark: '✓' };
   }
   return (
-    <div className="check">
+    <div className="check" ref={box}>
       <span className="mono demo-label">Check a lead</span>
       <label className="check-field">
         <span className="sr-only">Company name</span>
         <input
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => {
+            setTouched(true);
+            setQ(e.target.value);
+          }}
           placeholder="Type a company…"
           spellCheck="false"
           autoComplete="off"
@@ -31,17 +64,9 @@ export function Checker() {
         </span>
       </label>
       <p className={`check-result mono ${result ? result.cls : ''}`} aria-live="polite">
-        {result ? result.text : 'Checks against the team’s master sheet'}
+        {result ? result.text : 'Checks the team’s master sheet'}
       </p>
-      <div className="check-tries">
-        <span className="mono">Try</span>
-        {freeway.tries.map((t) => (
-          <button key={t} onClick={() => setQ(t)}>
-            {t}
-          </button>
-        ))}
-      </div>
-      <p className="mono demo-foot">Sample data. The real one runs on the team’s live sheet.</p>
+      <p className="mono demo-foot">Sample data · type your own</p>
     </div>
   );
 }
