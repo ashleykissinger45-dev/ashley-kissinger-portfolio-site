@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { summit } from '../content';
-import './Story.css';
+import StoryShell from './StoryShell';
 import './Summit.css';
 
 const SCAN_MS = 2200;
@@ -110,27 +110,9 @@ function Schedule() {
 
 function Summit() {
   return (
-    <section className="story wrap">
-      <div className="story-text">
-        <div className="story-kicker" data-reveal>
-          <span className="story-n mono">{summit.n}</span>
-          <span className="mono">{summit.kicker}</span>
-          <span className="mono story-role">{summit.role}</span>
-        </div>
-        <h2 className="story-title" data-reveal style={{ '--d': '80ms' }}>
-          {summit.title[0]} <em className="script">{summit.title[1]}</em>
-        </h2>
-        <p className="story-body" data-reveal style={{ '--d': '160ms' }}>
-          {summit.body}
-        </p>
-        <p className="story-body story-after" data-reveal style={{ '--d': '240ms' }}>
-          {summit.after}
-        </p>
-      </div>
-      <div className="story-demo" data-reveal style={{ '--d': '200ms' }}>
-        <Schedule />
-      </div>
-    </section>
+    <StoryShell data={summit}>
+      <Schedule />
+    </StoryShell>
   );
 }
 

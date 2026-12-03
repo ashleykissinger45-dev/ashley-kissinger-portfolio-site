@@ -3,6 +3,8 @@ import Background from './components/Background';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Summit from './components/Summit';
+import { Church, Consent, Freeway, Workshop } from './components/Stories';
+import { About, Contact, Think } from './components/Sections';
 
 // Old multi-page links (/work, /about...) land on the matching section.
 const OLD_PATHS = { '/work': 'stories', '/experience': 'stories', '/about': 'about', '/contact': 'contact' };
@@ -43,7 +45,14 @@ function App() {
         <Hero />
         <div id="stories">
           <Summit />
+          <Consent />
+          <Freeway />
+          <Church />
+          <Workshop />
         </div>
+        <Think />
+        <About />
+        <Contact />
       </main>
     </>
   );
