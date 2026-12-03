@@ -19,7 +19,7 @@ function Nav() {
     <header className={`nav${scrolled ? ' scrolled' : ''}`}>
       <div className="nav-inner">
         <a href="#top" className="nav-mark" aria-label="Ashley Kissinger, back to top">
-          AK<span className="nav-dot" />
+          Ashley Kissinger<span className="nav-dot" />
         </a>
         <nav className="nav-links" aria-label="Sections">
           {LINKS.map(([label, href]) => (

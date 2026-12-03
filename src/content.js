@@ -10,10 +10,11 @@ export const profile = {
 };
 
 export const hero = {
+  hi: 'Hi, I’m Ashley Kissinger.',
   lead: 'I fix',
   accent: 'how work',
   tail: 'gets done.',
-  sub: 'I want my work to help people, and I want it to be excellent. AI lets me do more of both.',
+  sub: 'I use AI to clean up messy processes and build the tools that fix them. Now I’m looking for my next role in AI implementation or operations.',
 };
 
 // Logo strip. `tag` shows on hover so nobody gets the wrong idea.
@@ -80,7 +81,7 @@ export const workshop = {
 
 
 export const about = {
-  title: ['Hi, I’m', 'Ashley.'],
+  title: ['A little', 'about me.'],
   body: [
     'I like helping people, and I care about doing it well. Thoughtful, careful, done right.',
     'I also love to learn. I picked up AI fast because I could see how much it could help me and the people around me, and I’m still learning every new tool that shows up.',

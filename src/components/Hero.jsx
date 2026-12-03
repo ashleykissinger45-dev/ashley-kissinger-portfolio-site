@@ -15,12 +15,9 @@ function Hero() {
   return (
     <section className="hero" id="top" ref={ref} onPointerMove={onMove} data-bg="0.3" data-shield="1" data-mode="drift">
       <div className="wrap hero-inner">
-        <div className="hero-meta" data-reveal>
-          <span>{profile.name}</span>
-          <span className="hero-status">
-            <span className="pulse" /> {profile.status}
-          </span>
-        </div>
+        <p className="hero-hi" data-reveal>
+          {hero.hi}
+        </p>
 
         <h1 className="hero-title">
           <span className="line" data-reveal style={{ '--d': '120ms' }}>
@@ -32,12 +29,20 @@ function Hero() {
         </h1>
 
         <div className="hero-foot">
-          <p className="hero-sub" data-reveal style={{ '--d': '420ms' }}>
+          <p className="hero-sub" data-reveal style={{ '--d': '360ms' }}>
             {hero.sub}
           </p>
-          <a href="#about" className="hero-scroll" data-reveal style={{ '--d': '560ms' }}>
-            See how <span aria-hidden="true">↓</span>
-          </a>
+          <div className="hero-actions" data-reveal style={{ '--d': '460ms' }}>
+            <a href="#contact" className="hero-cta">
+              Let’s talk <span aria-hidden="true">→</span>
+            </a>
+            <a href="#story" className="hero-scroll">
+              See my story <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <p className="hero-status" data-reveal style={{ '--d': '560ms' }}>
+            <span className="pulse" /> {profile.status} · {profile.location}
+          </p>
         </div>
         <div className="hero-bubbles" data-reveal style={{ '--d': '500ms' }}>
           <Bubbles />
