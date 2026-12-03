@@ -13,7 +13,7 @@ export const hero = {
   lead: 'I fix',
   accent: 'how work',
   tail: 'gets done.',
-  sub: 'With AI, a lot of curiosity, and a habit of doing the right thing when nobody’s checking.',
+  sub: 'I want my work to help people, and I want it to be excellent. AI lets me do more of both.',
 };
 
 // Logo strip. `tag` shows on hover so nobody gets the wrong idea.
@@ -101,8 +101,9 @@ export const think = {
 export const about = {
   title: ['Hi, I’m', 'Ashley.'],
   body: [
-    'Raised by two software engineers, trained in business. I sit between the tech and the people using it.',
-    'Lately I’ve been teaching people with no technical background to build with AI. That includes my mentor, a founder and CEO with 20+ years of experience, who now has a new website for her firm.',
+    'I do this work because I like helping people, and I care about getting it right. Thoughtful, careful, and done well.',
+    'I love to learn. When AI tools came along, I picked them up fast because I could see how much they could help me and the people around me. Now I use them to do more than I could on my own, and I keep learning the new ones as they show up.',
+    'I also like passing it on. I taught my mentor, a founder and CEO with 20+ years of experience, to build her firm’s new website with AI.',
   ],
   creds: [
     'B.S. Business Administration, GCU',

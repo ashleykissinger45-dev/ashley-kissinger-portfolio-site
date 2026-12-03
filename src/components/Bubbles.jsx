@@ -3,7 +3,15 @@ import { places } from '../content';
 import './Bubbles.css';
 
 // Places orbit slowly around Ashley, each labelled with its tag.
-// Hover one: the orbit pauses, that bubble grows, the rest fade back.
+// Hover one: it grows and the rest fade back, while the orbit carries on.
+const FILLS = [
+  'linear-gradient(140deg, #f7a28f, #e2523b)',
+  'linear-gradient(140deg, #f8dca8, #e9a74f)',
+  'linear-gradient(140deg, #9fd8cf, #3f8f86)',
+  'linear-gradient(140deg, #e7c6ee, #a873b6)',
+  'linear-gradient(140deg, #f4e7b4, #c9b25c)',
+  'linear-gradient(140deg, #f3b1a7, #b8475e)',
+];
 const SPEED = 0.00012; // radians per ms: one lap in about 50 seconds
 
 // Loose, Apple Watch-style scatter: each bubble has its own distance,
@@ -20,7 +28,6 @@ const LAYOUT = [
 function Bubbles() {
   const ringRef = useRef(null);
   const els = useRef([]);
-  const hovering = useRef(false);
   const [active, setActive] = useState(null);
 
   useEffect(() => {
@@ -44,8 +51,7 @@ function Bubbles() {
     const frame = (t) => {
       const dt = Math.min(64, t - last);
       last = t;
-      // Ease the orbit to a stop on hover, and back up after
-      const target = hovering.current || reduce ? 0 : SPEED;
+            const target = reduce ? 0 : SPEED; // keeps orbiting, even on hover
       speed += (target - speed) * 0.08;
       angle += speed * dt;
       place();
@@ -65,10 +71,7 @@ function Bubbles() {
     };
   }, []);
 
-  const focus = (i) => {
-    hovering.current = i !== null;
-    setActive(i);
-  };
+  const focus = (i) => setActive(i);
 
   const shown = active === null ? null : active === -1 ? { name: 'Ashley Kissinger', tag: 'Phoenix, AZ' } : places[active];
 
@@ -89,7 +92,7 @@ function Bubbles() {
             key={p.name}
             ref={(el) => (els.current[i] = el)}
             className={`bubble${active === i ? ' is-focus' : ''}`}
-            style={{ '--z': LAYOUT[i % LAYOUT.length].z }}
+            style={{ '--z': LAYOUT[i % LAYOUT.length].z, background: p.logo ? '#f4f1ec' : FILLS[i % FILLS.length] }}
             onMouseEnter={() => focus(i)}
             onFocus={() => focus(i)}
             onBlur={() => focus(null)}

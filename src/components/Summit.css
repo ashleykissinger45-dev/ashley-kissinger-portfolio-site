@@ -17,7 +17,7 @@
 }
 .audit:not(.idle) .audit-n { color: var(--coral); }
 .audit.done .audit-n {
-  background: linear-gradient(90deg, #ffd28a, #f6a14f 40%, #f0674f);
+  background: linear-gradient(90deg, #ffd9a0, #f4a96a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

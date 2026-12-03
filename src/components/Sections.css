@@ -49,7 +49,7 @@
   line-height: 1.4;
 }
 .think-quote .script {
-  background: linear-gradient(90deg, #ffd28a, #f6a14f 35%, #f0674f 70%, #f58aa6);
+  background: linear-gradient(90deg, #ffd9a0, #f4a96a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -67,9 +67,9 @@
 .about-photo { position: relative; aspect-ratio: 1; max-width: 380px; width: 100%; }
 .about-photo img {
   position: absolute;
-  inset: 14px;
-  width: calc(100% - 28px);
-  height: calc(100% - 28px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   object-fit: cover;
   transform: scale(1);
@@ -78,6 +78,7 @@
 }
 .about-photo:hover img { filter: none; }
 .about-ring {
+  display: none;
   position: absolute;
   inset: 0;
   border-radius: 50%;
@@ -113,7 +114,7 @@
 }
 .contact-title em {
   display: inline-block;
-  background: linear-gradient(90deg, #ffd28a, #f6a14f 35%, #f0674f 70%, #f58aa6);
+  background: linear-gradient(90deg, #ffd9a0, #f4a96a);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -185,5 +186,6 @@
   .about-photo { max-width: 260px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .about-ring { animation: none; }
+  .about-ring {
+  display: none; animation: none; }
 }

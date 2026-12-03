@@ -43,6 +43,7 @@ function App() {
       <Nav />
       <main>
         <Hero />
+        <About />
         <div id="stories">
           <Summit />
           <Consent />
@@ -51,7 +52,6 @@ function App() {
           <Workshop />
         </div>
         <Think />
-        <About />
         <Contact />
       </main>
     </>

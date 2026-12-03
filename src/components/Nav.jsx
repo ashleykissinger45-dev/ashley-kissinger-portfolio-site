@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import './Nav.css';
 
 const LINKS = [
+  ['About', '#about'],
   ['Stories', '#stories'],
   ['How I think', '#think'],
-  ['About', '#about'],
 ];
 
 function Nav() {

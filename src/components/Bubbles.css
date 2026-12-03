@@ -1,5 +1,5 @@
 .bubbles {
-  --size: clamp(80px, 7vw, 100px);
+  --size: clamp(76px, 6.4vw, 92px);
   --gap: calc(var(--size) * 1.5);
   display: flex;
   flex-direction: column;
@@ -27,10 +27,9 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  color: #1a1412;
+  color: #160d0a;
   text-align: center;
-  background: linear-gradient(160deg, #fbf8f3, #e6dfd4);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -6px 14px rgba(0, 0, 0, 0.08), 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
   transform: translate(-50%, -50%) translate(calc(var(--x, 0) * var(--gap)), calc(var(--y, 0) * var(--gap)));
   transition: scale 0.45s var(--ease), opacity 0.35s, box-shadow 0.3s;
   scale: 1;
@@ -57,14 +56,13 @@
 .bubble-me img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
 
 /* Hover: that one grows, the rest step back */
-.has-focus .bubble { opacity: 0.35; scale: 0.88; }
+.has-focus .bubble { opacity: 0.4; scale: 0.9; }
 .has-focus .bubble .bubble-tag { opacity: 0; }
 .has-focus .bubble.is-focus {
   opacity: 1;
   scale: 1.28;
-  background: linear-gradient(140deg, #ffd28a, #f6a14f 45%, #f0674f);
   z-index: 3;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 0 0 2px rgba(244, 241, 236, 0.9), 0 24px 50px -14px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.85);
 }
 .has-focus .bubble.is-focus .bubble-tag { opacity: 0.8; }
 .bubble:focus-visible { outline: none; }

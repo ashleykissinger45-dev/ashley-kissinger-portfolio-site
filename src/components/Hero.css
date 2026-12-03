@@ -50,15 +50,15 @@
 
 .hero-title {
   margin: 0;
-  font-size: clamp(56px, 8.6vw, 136px);
+  font-size: clamp(56px, 7.8vw, 128px);
   line-height: 0.92;
   font-weight: 500;
   letter-spacing: -0.055em;
 }
-.hero-title .line { display: block; }
+.hero-title .line { display: block; white-space: nowrap; }
 .hero-accent {
   padding: 0 0.12em 0 0.04em;
-  background: radial-gradient(circle at var(--mx) var(--my), #ffd28a, #f6a14f 30%, #f0674f 58%, #f58aa6 100%);
+  background: radial-gradient(circle at var(--mx) var(--my), #ffe2b0, #f4a96a 70%);
   background-size: 100% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -95,5 +95,6 @@
 }
 @media (max-width: 720px) {
   .hero-title { font-size: 17.5vw; }
+  .hero-title .line { white-space: normal; }
   .hero-foot { flex-direction: column; align-items: flex-start; }
 }
