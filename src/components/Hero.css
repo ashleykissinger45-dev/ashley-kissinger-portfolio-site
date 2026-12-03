@@ -107,7 +107,7 @@
 
 @media (max-width: 1000px) {
   .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hi' 'title' 'foot' 'bub'; }
-  .hero-bubbles { margin-top: 64px; justify-self: center; }
+  .hero-bubbles { margin-top: 64px; justify-self: start; }
 }
 @media (max-width: 720px) {
   .hero-title { font-size: 17.5vw; }

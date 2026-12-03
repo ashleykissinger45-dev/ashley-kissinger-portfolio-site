@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { hero, profile } from '../content';
-import Bubbles from './Bubbles';
+import Places from './Places';
 import './Hero.css';
 
 function Hero() {
@@ -45,7 +45,7 @@ function Hero() {
           </p>
         </div>
         <div className="hero-bubbles" data-reveal style={{ '--d': '500ms' }}>
-          <Bubbles />
+          <Places />
         </div>
       </div>
     </section>
