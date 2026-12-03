@@ -46,3 +46,15 @@
 @media (max-width: 640px) {
   .nav-links { display: none; }
 }
+
+/* Cursive AK, filled with the site's soft gradient */
+.nav-initials {
+  display: block;
+  width: 78px;
+  height: 41px;
+  background: linear-gradient(90deg, #ffd9a0, #f4a96a);
+  -webkit-mask: var(--img) center / contain no-repeat;
+  mask: var(--img) center / contain no-repeat;
+  transition: opacity 0.3s;
+}
+.nav-mark:hover .nav-initials { opacity: 0.8; }
