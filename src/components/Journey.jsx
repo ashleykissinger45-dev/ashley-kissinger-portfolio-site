@@ -1,7 +1,7 @@
 import React from 'react';
 import { chapters } from '../content';
 import { Checker } from './Stories';
-import { Audit, Join, Learn } from './Visuals';
+import { Audit, JobFit, Join, Learn } from './Visuals';
 import './Story.css';
 import './Journey.css';
 
@@ -9,6 +9,7 @@ const VISUALS = {
   school: () => <Learn />,
   building: () => <Join />,
   summit: () => <Audit />,
+  jobs: () => <JobFit />,
   now: () => <Checker />,
 };
 

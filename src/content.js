@@ -110,6 +110,12 @@ export const chapters = [
     aside: 'I also found attendee data public without consent, and shut it off the same day.',
   },
   {
+    key: 'jobs',
+    where: 'A side project',
+    title: ['Then I built', 'my own tool.'],
+    text: 'Job hunting felt scattered, so I built an app with Claude that pulls jobs, ranks them by how well they fit my resume, and tailors and critiques my resume for each one.',
+  },
+  {
     key: 'now',
     where: 'Freeway · Compass Digital Strategies · ICT',
     title: ['And', 'now.'],

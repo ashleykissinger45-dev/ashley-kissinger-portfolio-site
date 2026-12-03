@@ -169,7 +169,61 @@
 }
 @keyframes sweep { 0% { left: -4px; opacity: 1; } 28% { left: 100%; opacity: 1; } 29%, 100% { left: 100%; opacity: 0; } }
 
+/* 04 Resume → ranked jobs */
+.resume {
+  position: relative;
+  width: clamp(96px, 10vw, 136px);
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background: rgba(244, 241, 236, 0.22);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.r-head { width: 40%; height: 10px; border-radius: 3px; background: rgba(244, 241, 236, 0.75); margin-bottom: 4px; }
+.resume i { height: 6px; border-radius: 3px; background: rgba(244, 241, 236, 0.45); }
+.resume i:nth-child(3) { width: 75%; }
+.resume i:nth-child(5) { width: 60%; }
+.r-ok {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1412;
+  background: #ffd9a0;
+  transform: scale(0);
+  animation: tick var(--loop) var(--ease) infinite;
+  animation-delay: 0.9s;
+}
+.jobs { display: flex; flex-direction: column; gap: 12px; width: clamp(220px, 24vw, 340px); }
+.job {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateX(16px);
+  animation: slidein var(--loop) var(--ease) infinite;
+  animation-delay: calc(0.3s + var(--i) * 0.25s);
+}
+.job-logo { width: 30px; height: 30px; border-radius: 8px; background: rgba(244, 241, 236, 0.3); flex-shrink: 0; }
+.job-bar { flex: 1; height: 10px; border-radius: 5px; background: rgba(244, 241, 236, 0.16); overflow: hidden; }
+.job-bar span { display: block; height: 100%; width: var(--w); border-radius: 5px; background: rgba(244, 241, 236, 0.65); transform: scaleX(0); transform-origin: left; animation: fill var(--loop) var(--ease) infinite; animation-delay: calc(0.6s + var(--i) * 0.25s); }
+.job b { width: 44px; text-align: right; font-size: 17px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.job.top .job-bar span { background: linear-gradient(90deg, #ffd9a0, #f4a96a); }
+.job.top .job-logo { background: #f4a96a; }
+.job.top b { color: #ffc58a; }
+@keyframes slidein { 0% { opacity: 0; transform: translateX(16px); } 8%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateX(16px); } }
+@keyframes fill { 0%, 6% { transform: scaleX(0); } 24%, 88% { transform: scaleX(1); } 96%, 100% { transform: scaleX(0); } }
+
 @media (max-width: 560px) {
+  .jobs { width: 170px; }
   .flow { gap: 14px; }
   .ic { width: 84px; }
   .app { width: 130px; }

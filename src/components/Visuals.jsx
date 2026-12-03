@@ -124,3 +124,38 @@ export function Audit() {
     </Scene>
   );
 }
+
+/* 04 · Resume in, jobs ranked by fit */
+const JOBS = [94, 81, 67];
+export function JobFit() {
+  return (
+    <Scene className="jobfit">
+      <div className="flow">
+        <figure className="step">
+          <div className="resume" aria-hidden="true">
+            <span className="r-head" />
+            <i />
+            <i />
+            <i />
+            <i />
+            <span className="r-ok">✓</span>
+          </div>
+          <figcaption>My resume</figcaption>
+        </figure>
+        <span className="arrow">→</span>
+        <div className="jobs" aria-hidden="true">
+          {JOBS.map((fit, i) => (
+            <div key={fit} className={`job${i === 0 ? ' top' : ''}`} style={{ '--i': i, '--w': `${fit}%` }}>
+              <span className="job-logo" />
+              <span className="job-bar">
+                <span />
+              </span>
+              <b>{fit}%</b>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p className="scene-cap">Jobs ranked by fit · resume tailored for each</p>
+    </Scene>
+  );
+}
