@@ -1,112 +1,51 @@
-/* Crisp, box-free schedule: hairlines and type only */
-.sched { position: relative; }
+.audit { display: flex; flex-direction: column; align-items: flex-start; }
 
-.sched-bar,
-.sched-foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  padding: 0 0 14px;
+.audit-top { display: flex; align-items: flex-end; gap: 24px; }
+.audit-n {
+  font-size: clamp(120px, 15vw, 200px);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 241, 236, 0.18);
+  transition: color 0.4s;
 }
-.sched-file { display: flex; align-items: center; gap: 8px; color: var(--ink-3); }
-.sched-file i { width: 6px; height: 6px; border-radius: 50%; background: #7ddc9a; }
-.sched-count { color: var(--ink-3); transition: color 0.3s; }
-.sched-count b { font-weight: 500; font-variant-numeric: tabular-nums; font-size: 28px; letter-spacing: -0.03em; color: var(--ink-2); margin-right: 6px; font-family: var(--sans); }
-.sched:not(.idle) .sched-count,
-.sched:not(.idle) .sched-count b { color: var(--coral); }
+.audit:not(.idle) .audit-n { color: var(--coral); }
+.audit.done .audit-n { color: var(--ink); }
+.audit-label { font-size: 17px; color: var(--ink-2); line-height: 1.5; padding-bottom: 6px; }
+.audit-zero { color: var(--ink-3); transition: color 0.4s; }
+.audit-zero.on { color: #7ddc9a; }
 
-.sched-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: 56px repeat(var(--rooms), minmax(0, 1fr));
-  border-top: 1px solid var(--line);
+.audit-dots { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 32px; }
+.audit-dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 236, 0.25);
+  transition: background 0.25s, border-color 0.25s, transform 0.4s var(--ease), box-shadow 0.4s;
 }
-.sched-room {
-  color: var(--ink-3);
-  font-size: 12px;
-  padding: 12px 12px 12px 0;
-  border-bottom: 1px solid var(--line);
+.audit-dots i.hit {
+  background: var(--coral);
+  border-color: var(--coral);
+  transform: scale(1.15);
+  box-shadow: 0 0 14px rgba(240, 103, 79, 0.55);
 }
-.sched-time {
-  color: var(--ink-3);
-  font-size: 12px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-}
+.audit.done .audit-dots i.hit { background: var(--ink); border-color: var(--ink); box-shadow: none; transform: none; }
 
-.slot {
-  position: relative;
-  padding: 14px 14px 18px 0;
+.audit-finds { list-style: none; margin: 0 0 32px; padding: 0; min-height: 96px; width: 100%; }
+.audit-finds li {
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
-  min-height: 72px;
-}
-.sess {
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 17px;
   color: var(--ink);
-  padding-left: 12px;
-  border-left: 1px solid rgba(244, 241, 236, 0.25);
-  transition: color 0.4s, border-color 0.4s;
+  animation: rise 0.5s var(--ease) both;
 }
-.slot.empty::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 14px;
-  top: 50%;
-  border-top: 1px dashed rgba(244, 241, 236, 0.1);
-}
-
-/* The hidden second session only appears once the audit finds it */
-.sess.stacked {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height 0.5s var(--ease), opacity 0.4s, margin 0.5s var(--ease);
-}
-
-.slot-err {
-  display: block;
-  margin-top: 8px;
-  padding-left: 12px;
-  font-size: 12px;
-  color: var(--coral);
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.3s, transform 0.4s var(--ease);
-}
-
-.slot.flag .sess { color: var(--coral); border-color: var(--coral); }
-.slot.flag .sess.stacked { max-height: 60px; opacity: 1; margin-top: 6px; }
-.slot.flag .slot-err { opacity: 1; transform: none; }
-
-.sched-scanline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 1px;
-  pointer-events: none;
-  opacity: 0;
-  background: var(--gold);
-  box-shadow: 0 0 24px 2px rgba(242, 194, 122, 0.55);
-}
-.sched.scanning .sched-scanline { animation: scan var(--scan) linear forwards; }
-@keyframes scan {
-  0% { opacity: 1; top: 0; }
-  92% { opacity: 1; }
-  100% { opacity: 0; top: 100%; }
-}
-
-.sched-foot { padding: 18px 0 0; align-items: center; }
-.sched-note { color: var(--ink-3); }
+.audit-finds li::before { content: '✕'; color: var(--coral); margin-right: 12px; font-size: 13px; }
+.audit-finds li.more { color: var(--ink-3); }
+.audit-finds li.more::before { content: ''; margin: 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 
 @media (max-width: 560px) {
-  .sched-grid { grid-template-columns: 40px repeat(var(--rooms), minmax(0, 1fr)); }
-  .sess { font-size: 12px; padding-left: 8px; }
-  .slot { padding-right: 8px; }
-  .slot-err { padding-left: 8px; font-size: 11px; }
-  .sched-room { font-size: 11px; }
-  .sched-file small { display: none; }
+  .audit-dots { gap: 8px; }
+  .audit-dots i { width: 12px; height: 12px; }
 }

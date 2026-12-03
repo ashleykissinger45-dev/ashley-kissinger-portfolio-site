@@ -3,107 +3,65 @@ import { summit } from '../content';
 import StoryShell from './StoryShell';
 import './Summit.css';
 
-const SCAN_MS = 2200;
+const STEP_MS = 150;
 
-function useCount(target, running, ms) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!running) {
-      setN(0);
-      return undefined;
-    }
-    let raf;
-    const t0 = performance.now();
-    const tick = (t) => {
-      const p = Math.min(1, (t - t0) / ms);
-      setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, running, ms]);
-  return n;
-}
-
-function Schedule() {
-  const [state, setState] = useState('idle'); // idle | scanning | done
-  const [row, setRow] = useState(-1);
-  const timers = useRef([]);
-  const count = useCount(summit.total, state !== 'idle', SCAN_MS);
+// One big counter, 15 dots that fill in, and the real finds underneath.
+function Audit() {
+  const [found, setFound] = useState(0);
+  const [state, setState] = useState('idle'); // idle | running | done
+  const timer = useRef(null);
 
   const run = () => {
-    timers.current.forEach(clearTimeout);
-    setState('scanning');
-    setRow(-1);
-    const step = SCAN_MS / summit.times.length;
-    timers.current = summit.times.map((_, i) => setTimeout(() => setRow(i), step * (i + 0.5)));
-    timers.current.push(setTimeout(() => setState('done'), SCAN_MS + 150));
+    clearInterval(timer.current);
+    setFound(0);
+    setState('running');
+    let n = 0;
+    timer.current = setInterval(() => {
+      n += 1;
+      setFound(n);
+      if (n >= summit.total) {
+        clearInterval(timer.current);
+        setState('done');
+      }
+    }, STEP_MS);
   };
-  const reset = () => {
-    timers.current.forEach(clearTimeout);
-    setState('idle');
-    setRow(-1);
-  };
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => () => clearInterval(timer.current), []);
 
-  const cell = (r, t) => summit.sessions.filter(([room, time]) => room === r && time === t);
+  const shownFinds = summit.finds.filter((_, i) => found > i * 4);
 
   return (
-    <div className={`sched ${state}`} style={{ '--scan': `${SCAN_MS}ms` }}>
-      <div className="sched-bar">
-        <span className="mono sched-file">
-          <i /> live-schedule<small> · day 1</small>
-        </span>
-        <span className="mono sched-count" aria-live="polite">
-          <b>{String(count).padStart(2, '0')}</b> errors found
+    <div className={`audit ${state}`}>
+      <div className="audit-top">
+        <span className="audit-n">{String(found).padStart(2, '0')}</span>
+        <span className="audit-label">
+          errors caught
+          <br />
+          <span className={state === 'done' ? 'audit-zero on' : 'audit-zero'}>0 seen by attendees</span>
         </span>
       </div>
 
-      <div className="sched-grid" style={{ '--rooms': summit.rooms.length }}>
-        <span />
-        {summit.rooms.map((r) => (
-          <span key={r} className="mono sched-room">
-            {r}
-          </span>
+      <div className="audit-dots" aria-hidden="true">
+        {Array.from({ length: summit.total }, (_, i) => (
+          <i key={i} className={i < found ? 'hit' : ''} />
         ))}
-        {summit.times.map((time, t) => (
-          <React.Fragment key={time}>
-            <span className="mono sched-time">{time}</span>
-            {summit.rooms.map((_, r) => {
-              const items = cell(r, t);
-              const err = items.find((s) => s[3]);
-              const flagged = err && state !== 'idle' && row >= t;
-              return (
-                <div key={r} className={`slot${items.length ? '' : ' empty'}${items.length > 1 ? ' double' : ''}${flagged ? ' flag' : ''}`}>
-                  {items.map((s, i) => (
-                    <div key={s[2]} className={`sess${i ? ' stacked' : ''}`}>
-                      {s[2]}
-                    </div>
-                  ))}
-                  {err && <span className="mono slot-err">{err[3]}</span>}
-                </div>
-              );
-            })}
-          </React.Fragment>
-        ))}
-        <div className="sched-scanline" aria-hidden="true" />
       </div>
 
-      <div className="sched-foot">
-        <span className="mono sched-note">
-          {state === 'done' ? 'Sample view. The real audit found 15. Attendees saw 0.' : 'Sample view of a real problem.'}
-        </span>
-        {state === 'done' ? (
-          <button className="btn-ghost mono" onClick={reset}>
-            Reset
-          </button>
-        ) : (
-          <button className="btn-run" onClick={run} disabled={state === 'scanning'}>
-            {state === 'scanning' ? 'Auditing…' : 'Run the audit'}
-            <span aria-hidden="true">→</span>
-          </button>
-        )}
-      </div>
+      <ul className="audit-finds" aria-live="polite">
+        {shownFinds.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+        {state === 'done' && <li className="more">+ 13 more, fixed before the event</li>}
+      </ul>
+
+      {state === 'done' ? (
+        <button className="btn-ghost" onClick={run}>
+          Run it again
+        </button>
+      ) : (
+        <button className="btn-run" onClick={run} disabled={state === 'running'}>
+          {state === 'running' ? 'Checking the schedule…' : 'Run the audit'} <span aria-hidden="true">→</span>
+        </button>
+      )}
     </div>
   );
 }
@@ -111,7 +69,7 @@ function Schedule() {
 function Summit() {
   return (
     <StoryShell data={summit}>
-      <Schedule />
+      <Audit />
     </StoryShell>
   );
 }

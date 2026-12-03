@@ -9,7 +9,7 @@ function Directory() {
   return (
     <div className={`dir${open ? ' is-open' : ' is-off'}`}>
       <div className="demo-head">
-        <span className="mono demo-label">Attendee directory</span>
+        <span className="mono demo-label">{open ? 'Attendee directory · flip it off →' : 'Attendee directory'}</span>
         <button className="switch" role="switch" aria-checked={open} onClick={() => setOpen((o) => !o)}>
           <span className="mono">{open ? 'Public' : 'Off'}</span>
           <span className="switch-track">
@@ -98,7 +98,7 @@ function BeforeAfter() {
             </button>
           ))}
         </div>
-        <span className="mono demo-label">{after ? '12 joined through the site' : 'Every week, by hand'}</span>
+        <span className="mono demo-label">{after ? '12 people joined through the site' : 'Every week, by hand'}</span>
       </div>
       <ol className={`ba-steps ${after ? 'after' : 'before'}`} key={after}>
         {steps.map((s, i) => (
