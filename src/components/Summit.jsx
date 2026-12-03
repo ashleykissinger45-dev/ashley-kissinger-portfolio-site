@@ -31,13 +31,30 @@ function Audit() {
 
   return (
     <div className={`audit ${state}`}>
-      <div className="audit-top">
+      <div className="audit-main">
         <span className="audit-n">{String(found).padStart(2, '0')}</span>
-        <span className="audit-label">
-          errors caught
-          <br />
-          <span className={state === 'done' ? 'audit-zero on' : 'audit-zero'}>0 seen by attendees</span>
-        </span>
+        <div className="audit-side">
+          <span className="audit-label">
+            errors caught
+            <br />
+            <span className={state === 'done' ? 'audit-zero on' : 'audit-zero'}>0 seen by attendees</span>
+          </span>
+          <ul className="audit-finds" aria-live="polite">
+            {shownFinds.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+            {state === 'done' && <li className="more">+ 13 more, fixed before the event</li>}
+          </ul>
+          {state === 'done' ? (
+            <button className="btn-ghost" onClick={run}>
+              Run it again
+            </button>
+          ) : (
+            <button className="btn-run" onClick={run} disabled={state === 'running'}>
+              {state === 'running' ? 'Checking the schedule…' : 'Run the audit'} <span aria-hidden="true">→</span>
+            </button>
+          )}
+        </div>
       </div>
 
       <div className="audit-dots" aria-hidden="true">
@@ -45,30 +62,13 @@ function Audit() {
           <i key={i} className={i < found ? 'hit' : ''} />
         ))}
       </div>
-
-      <ul className="audit-finds" aria-live="polite">
-        {shownFinds.map((f) => (
-          <li key={f}>{f}</li>
-        ))}
-        {state === 'done' && <li className="more">+ 13 more, fixed before the event</li>}
-      </ul>
-
-      {state === 'done' ? (
-        <button className="btn-ghost" onClick={run}>
-          Run it again
-        </button>
-      ) : (
-        <button className="btn-run" onClick={run} disabled={state === 'running'}>
-          {state === 'running' ? 'Checking the schedule…' : 'Run the audit'} <span aria-hidden="true">→</span>
-        </button>
-      )}
     </div>
   );
 }
 
 function Summit() {
   return (
-    <StoryShell data={summit}>
+    <StoryShell data={summit} layout="stack">
       <Audit />
     </StoryShell>
   );

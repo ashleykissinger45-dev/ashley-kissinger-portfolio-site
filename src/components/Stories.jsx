@@ -84,30 +84,38 @@ function Checker() {
   );
 }
 
-/* 04 · Before / after */
+/* 04 · Drag to wipe from the paper version to the new one */
 function BeforeAfter() {
-  const [after, setAfter] = useState(true);
-  const steps = after ? church.afterSteps : church.before;
-  return (
-    <div className="ba">
-      <div className="demo-head">
-        <div className="seg" role="tablist">
-          {['Before', 'After'].map((l, i) => (
-            <button key={l} role="tab" aria-selected={after === !!i} className={after === !!i ? 'on' : ''} onClick={() => setAfter(!!i)}>
-              {l}
-            </button>
-          ))}
-        </div>
-        <span className="mono demo-label">{after ? '12 people joined through the site' : 'Every week, by hand'}</span>
-      </div>
-      <ol className={`ba-steps ${after ? 'after' : 'before'}`} key={after}>
-        {steps.map((s, i) => (
-          <li key={s} style={{ '--i': i }}>
+  const [pos, setPos] = useState(50);
+  const list = (items, cls, label) => (
+    <div className={`wipe-layer ${cls}`}>
+      <span className="wipe-label mono">{label}</span>
+      <ol>
+        {items.map((s, i) => (
+          <li key={s}>
             <span className="mono">{String(i + 1).padStart(2, '0')}</span>
-            {s}
+            <span className="wipe-text">{s}</span>
           </li>
         ))}
       </ol>
+    </div>
+  );
+  return (
+    <div className="wipe" style={{ '--pos': `${pos}%` }}>
+      {list(church.afterSteps, 'after', 'After · 12 people joined through the site')}
+      {list(church.before, 'before', 'Before · every week, by hand')}
+      <div className="wipe-handle" aria-hidden="true">
+        <span>⟷</span>
+      </div>
+      <input
+        className="wipe-range"
+        type="range"
+        min="0"
+        max="100"
+        value={pos}
+        onChange={(e) => setPos(Number(e.target.value))}
+        aria-label="Drag to compare before and after"
+      />
     </div>
   );
 }
@@ -146,7 +154,7 @@ function Counter({ to, from = 0, prefix = '', suffix = '', label }) {
 
 export function Consent() {
   return (
-    <StoryShell data={consent} flip>
+    <StoryShell data={consent} layout="center" className="consent">
       <Directory />
     </StoryShell>
   );
@@ -162,7 +170,7 @@ export function Freeway() {
 
 export function Church() {
   return (
-    <StoryShell data={church} flip>
+    <StoryShell data={church} layout="stack">
       <BeforeAfter />
     </StoryShell>
   );
@@ -170,7 +178,7 @@ export function Church() {
 
 export function Workshop() {
   return (
-    <StoryShell data={workshop}>
+    <StoryShell data={workshop} layout="center" className="workshop">
       <div className="stats">
         {workshop.stats.map((s) => (
           <Counter key={s.label} {...s} />

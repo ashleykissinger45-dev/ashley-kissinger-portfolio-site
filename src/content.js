@@ -70,7 +70,7 @@ export const church = {
   body: 'Families were looking for the group online, and the church page was rarely updated. The leader retyped a paper sign-up sheet by hand.',
   after: 'I built the site on my own. Now 12 people have joined through it, and it’s in the church bulletin.',
   before: ['Paper sign-up sheet', 'Retyped by hand', 'Dates updated manually', 'Page rarely current'],
-  afterSteps: ['Online form', 'Straight into Mailchimp', 'Meeting dates update themselves', 'The group’s main channel'],
+  afterSteps: ['Online form', 'Straight into Mailchimp', 'Dates update themselves', 'The group’s main channel'],
 };
 
 export const workshop = {
