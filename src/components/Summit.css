@@ -1,0 +1,116 @@
+.sched {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.sched-bar,
+.sched-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.sched-bar { border-bottom: 1px solid var(--line); }
+.sched-foot { border-top: 1px solid var(--line); min-height: 64px; }
+.sched-file { display: flex; align-items: center; gap: 8px; color: var(--ink-3); }
+.sched-file i { width: 6px; height: 6px; border-radius: 50%; background: #7ddc9a; }
+.sched-count { color: var(--ink-3); transition: color 0.3s; }
+.sched-count b { font-weight: 500; font-variant-numeric: tabular-nums; font-size: 14px; color: var(--ink-2); }
+.sched:not(.idle) .sched-count,
+.sched:not(.idle) .sched-count b { color: var(--coral); }
+.sched-note { color: var(--ink-3); text-transform: none; letter-spacing: 0; font-size: 12px; }
+
+.sched-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px repeat(var(--rooms), minmax(0, 1fr));
+  gap: 8px;
+  padding: 16px 18px 20px;
+}
+.sched-room { color: var(--ink-3); font-size: 10px; padding-bottom: 2px; }
+.sched-time { color: var(--ink-3); font-size: 11px; padding-top: 12px; }
+
+.slot {
+  position: relative;
+  min-height: 68px;
+  border-radius: 10px;
+  transition: box-shadow 0.4s var(--ease), background 0.4s;
+}
+.slot.empty { border: 1px dashed rgba(244, 241, 236, 0.08); }
+.sess {
+  position: relative;
+  height: 100%;
+  min-height: 68px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+  background: rgba(244, 241, 236, 0.06);
+  border: 1px solid rgba(244, 241, 236, 0.09);
+  transition: background 0.4s, border-color 0.4s, transform 0.5s var(--ease);
+}
+.sess.stacked {
+  position: absolute;
+  inset: 0;
+  transform: translate(5px, 5px);
+  background: rgba(30, 28, 27, 0.92);
+}
+
+.slot-err {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 2;
+  font-size: 9.5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #140b09;
+  opacity: 0;
+  transform: translateY(4px) scale(0.9);
+  transition: opacity 0.3s, transform 0.4s var(--ease);
+  white-space: nowrap;
+}
+
+/* Flagged after the scan passes */
+.slot.flag { box-shadow: 0 0 0 1.5px var(--coral), 0 0 32px -6px rgba(240, 103, 79, 0.6); }
+.slot.flag .sess { background: rgba(240, 103, 79, 0.14); border-color: transparent; }
+.slot.flag .sess.stacked { top: 50%; transform: none; min-height: 0; height: auto; padding-top: 6px; background: rgba(62, 28, 22, 0.96); border-top: 1px dashed var(--coral); border-radius: 0 0 10px 10px; }
+.slot.double.flag,
+.slot.double.flag .sess:not(.stacked) { min-height: 96px; }
+.slot.flag .slot-err { opacity: 1; transform: none; }
+
+.sched-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 70px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(to bottom, transparent, rgba(242, 194, 122, 0.14) 70%, rgba(242, 194, 122, 0.6) 100%);
+  border-bottom: 1px solid var(--gold);
+}
+.sched.scanning .sched-scanline { animation: scan var(--scan) linear forwards; }
+@keyframes scan {
+  0% { opacity: 1; top: -40px; }
+  92% { opacity: 1; }
+  100% { opacity: 0; top: calc(100% - 40px); }
+}
+
+@media (max-width: 560px) {
+  .sched-grid { grid-template-columns: 40px repeat(var(--rooms), minmax(0, 1fr)); gap: 6px; padding: 14px 12px 18px; }
+  .sess { font-size: 11px; padding: 8px; }
+  .sched-room { font-size: 9px; }
+  .slot-err { left: 4px; right: 4px; bottom: 4px; white-space: normal; text-align: center; font-size: 8.5px; line-height: 1.2; }
+  .sched-file small { display: none; }
+  .slot.double.flag,
+  .slot.double.flag .sess:not(.stacked) { min-height: 132px; }
+}

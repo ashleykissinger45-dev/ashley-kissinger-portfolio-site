@@ -1,85 +1,65 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useRef } from 'react';
+import { hero, places, profile } from '../content';
 import './Hero.css';
 
+function Places() {
+  const row = places.map((p) => (
+    <li key={p.name} className="place">
+      {p.logo ? <img src={p.logo} alt={p.name} /> : <span className="place-name">{p.name}</span>}
+      <span className="place-tag mono">{p.tag}</span>
+    </li>
+  ));
+  return (
+    <div className="places" data-reveal style={{ '--d': '700ms' }}>
+      <span className="mono places-label">Worked with</span>
+      <div className="places-track">
+        <ul className="places-row">{row}</ul>
+        <ul className="places-row" aria-hidden="true">
+          {row}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 function Hero() {
-  const [typedText, setTypedText] = useState('');
-  const fullText = 'CAPM-Certified • Delivering Excellence';
-  
-  useEffect(() => {
-    let currentIndex = 0;
-    const typingInterval = setInterval(() => {
-      if (currentIndex <= fullText.length) {
-        setTypedText(fullText.slice(0, currentIndex));
-        currentIndex++;
-      } else {
-        clearInterval(typingInterval);
-      }
-    }, 50);
-    
-    return () => clearInterval(typingInterval);
-  }, []);
+  const ref = useRef(null);
+  // The accent words pick up a glow that follows the pointer.
+  const onMove = (e) => {
+    const r = ref.current.getBoundingClientRect();
+    ref.current.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+    ref.current.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+  };
 
   return (
-    <section className="hero">
-      <div className="hero-content">
-        <h1 className="hero-name">
-          <span className="name-line">ASHLEY</span>
-          <span className="name-line">KISSINGER</span>
-        </h1>
-        <p className="hero-tagline">
-          {typedText}
-          <span className="cursor">|</span>
-        </p>
-
-        <div className="currently-strip">
-          <span className="currently-label">Currently</span>
-          <span className="currently-items">
-            <span>Open to full-time PM & AI roles</span>
-            <span className="currently-dot">·</span>
-            <span>GCU, B.S.</span>
-            <span className="currently-dot">·</span>
-            <span>Starting: The Odin Project</span>
+    <section className="hero" id="top" ref={ref} onPointerMove={onMove}>
+      <div className="wrap hero-inner">
+        <div className="hero-meta" data-reveal>
+          <span className="mono">{profile.name}</span>
+          <span className="hero-status mono">
+            <span className="pulse" /> {profile.status}
           </span>
         </div>
 
-        <div className="hero-video-container">
-          <div className="video-wrapper" onClick={(e) => {
-            const video = e.currentTarget.querySelector('video');
-            const overlay = e.currentTarget.querySelector('.video-overlay');
-            if (video.paused) {
-              video.play();
-              overlay.style.opacity = '0';
-              overlay.style.pointerEvents = 'none';
-            } else {
-              video.pause();
-              overlay.style.opacity = '1';
-              overlay.style.pointerEvents = 'auto';
-            }
-          }}>
-            <video
-              className="hero-video"
-              playsInline
-            >
-              <source src="/intro-video.mp4" type="video/mp4" />
-              Your browser does not support the video tag.
-            </video>
-            <div className="video-overlay">
-              <div className="play-button">▶</div>
-              <p className="play-text">Play Now</p>
-            </div>
-          </div>
-        </div>
+        <h1 className="hero-title">
+          <span className="line" data-reveal style={{ '--d': '120ms' }}>
+            {hero.lead} <em className="serif hero-accent">{hero.accent}</em>
+          </span>
+          <span className="line" data-reveal style={{ '--d': '240ms' }}>
+            {hero.tail}
+          </span>
+        </h1>
 
-        <div className="hero-cta">
-          <Link to="/work" className="btn btn-primary hero-btn">
-            View My Work
-          </Link>
-          <Link to="/contact" className="btn hero-btn">
-            Get In Touch
-          </Link>
+        <div className="hero-foot">
+          <p className="hero-sub" data-reveal style={{ '--d': '420ms' }}>
+            {hero.sub}
+          </p>
+          <a href="#stories" className="hero-scroll mono" data-reveal style={{ '--d': '560ms' }}>
+            See how <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
+      <Places />
     </section>
   );
 }

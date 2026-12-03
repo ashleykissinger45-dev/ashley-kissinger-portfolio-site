@@ -1,0 +1,78 @@
+/* Shared layout for every story section */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding: clamp(96px, 14vw, 180px) 0;
+}
+.story.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.story.flip .story-text { order: 2; }
+
+.story-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  color: var(--ink-2);
+  margin-bottom: 24px;
+}
+.story-n {
+  color: #111;
+  background: var(--gold);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.story-role { color: var(--ink-3); }
+
+.story-title {
+  margin: 0 0 24px;
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+.story-title em { font-size: 1.06em; color: var(--gold); }
+
+.story-body { margin: 0 0 16px; color: var(--ink-2); font-size: 18px; max-width: 460px; }
+.story-after { color: var(--ink); }
+
+/* Glass panel every demo sits in */
+.panel {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.btn-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 18px;
+  background: var(--ink);
+  color: #111;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+.btn-run:hover:not(:disabled) { background: var(--gold); transform: translateX(2px); }
+.btn-run:disabled { opacity: 0.6; cursor: progress; }
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 9px 16px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { color: var(--ink); border-color: var(--ink-3); }
+
+@media (max-width: 900px) {
+  .story, .story.flip { grid-template-columns: 1fr; }
+  .story.flip .story-text { order: 0; }
+}

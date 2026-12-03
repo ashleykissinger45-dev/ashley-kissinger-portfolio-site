@@ -1,61 +1,51 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import './App.css';
-import Navbar from './components/Navbar';
-import Home from './pages/Home';
-import AboutPage from './pages/AboutPage';
-import WorkPage from './pages/WorkPage';
-import ExperiencePage from './pages/ExperiencePage';
-import ContactPage from './pages/ContactPage';
+import Background from './components/Background';
+import Nav from './components/Nav';
+import Hero from './components/Hero';
+import Summit from './components/Summit';
 
-function AppContent() {
-  const location = useLocation();
-  const isHomePage = location.pathname === '/' || location.pathname === '/portfolio-site' || location.pathname === '/portfolio-site/';
+// Old multi-page links (/work, /about...) land on the matching section.
+const OLD_PATHS = { '/work': 'stories', '/experience': 'stories', '/about': 'about', '/contact': 'contact' };
 
+function useReveal() {
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location.pathname]);
-  
-  const backgroundStyle = {
-    backgroundImage: `url(/sitebackground.png)`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center center',
-    backgroundRepeat: 'no-repeat',
-    filter: 'saturate(0.88) brightness(1.35) contrast(1.16)'
-  };
-  
-  const overlayStyle = {
-    backgroundColor: isHomePage ? 'rgba(0, 0, 0, 0.15)' : 'rgba(0, 0, 0, 0.5)',
-    transition: 'background-color 0.7s ease'
-  };
-
-  return (
-    <>
-      <div className="app-background" style={backgroundStyle}></div>
-      <div className="app-overlay" style={overlayStyle}></div>
-      <div className="App">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/work" element={<WorkPage />} />
-          <Route path="/experience" element={<ExperiencePage />} />
-          <Route path="/contact" element={<ContactPage />} />
-        </Routes>
-        
-        <footer className="footer">
-          <p>Ashley Kissinger · 2026</p>
-        </footer>
-      </div>
-    </>
-  );
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 }
 
 function App() {
+  useReveal();
+
+  useEffect(() => {
+    const id = OLD_PATHS[window.location.pathname.replace(/\/$/, '')];
+    if (id) {
+      window.history.replaceState(null, '', `/#${id}`);
+      setTimeout(() => document.getElementById(id)?.scrollIntoView(), 50);
+    }
+  }, []);
+
   return (
-    <Router basename="/">
-      <AppContent />
-    </Router>
+    <>
+      <Background />
+      <Nav />
+      <main>
+        <Hero />
+        <div id="stories">
+          <Summit />
+        </div>
+      </main>
+    </>
   );
 }
 
