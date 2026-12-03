@@ -46,7 +46,7 @@ void main() {
 
   // Soft scan beam
   float bx = uv.x - uBeamX;
-  acc += vec3(1.0, 0.85, 0.62) * exp(-(bx * bx) / 0.0012) * uBeam * 0.35 * smoothstep(0.05, 0.4, uv.y) * smoothstep(0.95, 0.6, uv.y);
+  acc += vec3(1.0, 0.85, 0.62) * exp(-(bx * bx) / 0.0012) * uBeam * 0.2 * smoothstep(0.05, 0.4, uv.y) * smoothstep(0.95, 0.6, uv.y);
 
   acc *= 1.7;
   col += acc / (1.0 + acc * 0.55);
@@ -77,15 +77,15 @@ const MODES = {
   wave: (t) =>
     [0, 1, 2, 3, 4, 5].map((i) => [
       0.06 + i * 0.176,
-      0.5 + (i % 2 ? -1 : 1) * 0.3 * Math.sin(t * 0.9 + i * 0.7),
-      0.44,
+      0.5 + (i % 2 ? -1 : 1) * 0.17 * Math.sin(t * 0.45 + i * 0.7),
+      0.36,
     ]),
   // Job app: spiral in toward the visual, fade, start again
   spiral: (t, vx, a) =>
     [0, 1, 2, 3, 4, 5].map((i) => {
-      const ph = (t * 0.07 + i / 6) % 1;
+      const ph = (t * 0.045 + i / 6) % 1;
       const r = 0.55 * (1 - ph) + 0.04;
-      const ang = ph * TAU * 1.4 + i;
+      const ang = ph * TAU * 1.1 + i;
       return [vx + (r * Math.cos(ang)) / a, 0.5 + r * Math.sin(ang), 0.75 * Math.sin(Math.PI * ph)];
     }),
   // Hero: drift freely around the corners
@@ -126,7 +126,7 @@ const MODES = {
   scan: (t, vx) =>
     [0, 1, 2, 3, 4, 5].map((i) =>
       i === 2
-        ? [vx + 0.24 * Math.sin(t * 0.7), 0.5, 0.75]
+        ? [vx + 0.22 * Math.sin(t * 0.4), 0.5, 0.6]
         : [vx - 0.24 + [0, 1, 0, 2, 3, 4][i] * 0.12, 0.5 + 0.05 * Math.sin(t * 0.8 + i), 0.38],
     ),
   // Job app: a ranked list, biggest at the top
@@ -141,7 +141,7 @@ const MODES = {
   // Now: orbiting the checker, with a little depth
   orbit: (t, vx, a) =>
     [0, 1, 2, 3, 4, 5].map((i) => {
-      const ang = (i / 6) * TAU + t * 0.35;
+      const ang = (i / 6) * TAU + t * 0.22;
       return [vx + (0.36 * Math.cos(ang)) / a, 0.5 + 0.2 * Math.sin(ang), 0.42 + 0.16 * Math.sin(ang)];
     }),
   // Contact: gathered together, breathing
