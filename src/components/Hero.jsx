@@ -32,6 +32,10 @@ function Hero() {
           <p className="hero-sub" data-reveal style={{ '--d': '360ms' }}>
             {hero.sub}
           </p>
+          <p className="hero-status" data-reveal style={{ '--d': '560ms' }}>
+            {profile.status}
+          </p>
+
           <div className="hero-actions" data-reveal style={{ '--d': '460ms' }}>
             <a href="#contact" className="hero-cta">
               Let’s talk <span aria-hidden="true">→</span>
@@ -40,9 +44,6 @@ function Hero() {
               See my story <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <p className="hero-status" data-reveal style={{ '--d': '560ms' }}>
-            {profile.status}
-          </p>
         </div>
       </div>
       <Places />
