@@ -10,7 +10,7 @@
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'status' 'hi' 'title' 'foot';
+  grid-template-areas: 'hi' 'title' 'foot';
   justify-items: center;
   text-align: center;
   align-content: center;
@@ -31,8 +31,7 @@
   color: var(--ink);
 }
 .hero-status {
-  grid-area: status;
-  margin: 0 0 18px;
+  margin: 0;
   font-size: 15px;
   color: var(--gold);
 }
@@ -95,7 +94,7 @@
 @keyframes nudge { 50% { transform: translateY(4px); } }
 
 @media (max-width: 1000px) {
-  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'status' 'hi' 'title' 'foot'; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hi' 'title' 'foot'; }
   .hero-bubbles { margin-top: 64px; justify-self: start; }
 }
 @media (max-width: 720px) {
