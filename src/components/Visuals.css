@@ -1,0 +1,62 @@
+/* Shape-first visuals: few words, no lines */
+.vis-cap { margin: 22px 0 0; font-size: 15px; color: var(--ink-3); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.vis-cap b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.vis-reset { background: none; border: 0; padding: 0; margin-left: 8px; font-size: 13px; color: var(--ink-3); }
+.vis-reset:hover { color: var(--ink); }
+
+/* 01 Crowd */
+.crowd-grid { display: grid; grid-template-columns: repeat(14, 1fr); gap: clamp(8px, 1.1vw, 14px); max-width: 520px; }
+.crowd-grid i {
+  --f: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(244, 241, 236, 0.12);
+  transform: scale(calc(0.6 + var(--f) * 0.9));
+  transition: background 0.5s, border-radius 0.5s var(--ease), transform 0.25s var(--ease);
+}
+.crowd-grid.on i { background: rgba(244, 241, 236, 0.75); transition-delay: calc(var(--i) * 12ms), calc(var(--i) * 12ms + 900ms), 0s; }
+.crowd-grid.on i.app { background: #f4a96a; border-radius: 28%; }
+.app-key { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: #f4a96a; }
+
+/* 02 Join */
+.join-stage { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); background: none; border: 0; padding: 0; cursor: pointer; }
+.paper { width: clamp(56px, 6vw, 76px); overflow: visible; }
+.paper path { fill: rgba(244, 241, 236, 0.1); stroke: none; }
+.paper .fold { fill: rgba(244, 241, 236, 0.2); }
+.paper .strike { fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.join-stage.on .strike { animation: draw 0.6s var(--ease) 0.3s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.join-arrow { font-size: 28px; color: var(--ink-3); }
+.people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.people i {
+  width: clamp(30px, 3.4vw, 44px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(244, 241, 236, 0.08);
+}
+.join-stage.on .people i { animation: pop 0.5s var(--ease) both; animation-delay: calc(0.9s + var(--i) * 0.12s); }
+@keyframes pop {
+  0% { background: rgba(244, 241, 236, 0.08); transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { background: linear-gradient(140deg, #ffd9a0, #f4a96a); transform: scale(1); }
+}
+
+/* 03 Flashlight */
+.flash-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 8px; max-width: 560px; cursor: crosshair; touch-action: none; }
+.blk {
+  --f: 0;
+  height: clamp(22px, 2.6vw, 34px);
+  border-radius: 7px;
+  background: rgba(244, 241, 236, calc(0.06 + var(--f) * 0.3));
+  transition: background 0.3s, transform 0.4s var(--ease);
+}
+.blk.hit { background: var(--coral); transform: scale(1.06); box-shadow: 0 0 18px rgba(240, 103, 79, 0.5); }
+.flash.done .blk.hit { background: #f4a96a; box-shadow: none; transform: none; }
+
+@media (max-width: 560px) {
+  .crowd-grid { grid-template-columns: repeat(10, 1fr); }
+  .flash-grid { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crowd-grid i, .people i, .strike { animation: none !important; transition: none !important; }
+}

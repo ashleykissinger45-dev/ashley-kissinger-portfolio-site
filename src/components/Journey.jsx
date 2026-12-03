@@ -1,20 +1,14 @@
 import React from 'react';
 import { chapters } from '../content';
-import { Checker, Counter } from './Stories';
+import { Checker } from './Stories';
+import { Crowd, Flashlight, Join } from './Visuals';
 import './Story.css';
 import './Journey.css';
 
 const VISUALS = {
-  school: () => <Counter to={70} suffix="+" label="students signed up to build with AI" />,
-  building: () => (
-    <div className="swap">
-      <span className="swap-old script">Paper sign-up sheet</span>
-      <span className="swap-arrow" aria-hidden="true">↓</span>
-      <span className="swap-new">Online form</span>
-      <span className="swap-note">12 people have joined through it</span>
-    </div>
-  ),
-  summit: () => <Counter to={15} label="errors caught · 0 seen by attendees" />,
+  school: () => <Crowd />,
+  building: () => <Join />,
+  summit: () => <Flashlight />,
   now: () => <Checker />,
 };
 

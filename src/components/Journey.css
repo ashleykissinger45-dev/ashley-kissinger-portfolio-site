@@ -24,7 +24,7 @@
 }
 .chapter-title em { display: block; color: var(--gold); margin-top: 0.04em; }
 .chapter-body { margin: 0; font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 440px; }
-.chapter-aside { margin: 18px 0 0; font-size: 15px; color: var(--ink-3); max-width: 420px; padding-left: 14px; border-left: 1px solid var(--coral); }
+.chapter-aside { margin: 18px 0 0; font-size: 15px; color: var(--ink-3); max-width: 420px; }
 
 /* Simple visuals */
 .chapter-visual .stat { border: 0; padding: 0; }
