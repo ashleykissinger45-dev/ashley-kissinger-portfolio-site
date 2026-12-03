@@ -10,7 +10,6 @@ function Places() {
   const row = (copy) =>
     places.map((p, i) => (
       <li key={`${copy}-${p.name}`} style={{ '--c': DOTS[i % DOTS.length] }} aria-hidden={copy > 0 || undefined}>
-        <span className="places-dot" />
         <span className="places-name">{p.name}</span>
         <span className="places-tag">{p.tag}</span>
       </li>
