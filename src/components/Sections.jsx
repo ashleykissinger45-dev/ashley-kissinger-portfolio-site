@@ -4,7 +4,7 @@ import './Sections.css';
 
 export function About() {
   return (
-    <section className="about wrap" id="about">
+    <section className="about wrap" id="about" data-bg="0.68">
       <div className="about-photo" data-reveal>
         <span className="about-ring" aria-hidden="true" />
         <img src="/ashley.jpg" alt="Ashley Kissinger" width="360" height="360" loading="lazy" />
@@ -55,7 +55,7 @@ export function Contact() {
   };
 
   return (
-    <section className="contact wrap" id="contact">
+    <section className="contact wrap" id="contact" data-bg="0.3" data-shield="0.8">
       <h2 className="contact-title" data-reveal>
         {contact.title[0]} <em className="script">{contact.title[1]}</em>
       </h2>

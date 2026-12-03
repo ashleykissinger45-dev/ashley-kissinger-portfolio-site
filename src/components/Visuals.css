@@ -6,29 +6,30 @@
 
 .flow { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); }
 .step { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.step figcaption { font-size: 15px; color: var(--ink-2); }
-.plus, .arrow { font-size: 18px; font-weight: 600; color: #f4a96a; }
-.arrow { font-size: 30px; font-weight: 400; color: var(--ink-3); }
-.scene-cap { margin: 34px 0 0; font-size: 18px; color: var(--ink-2); }
+.step figcaption { font-size: 18px; font-weight: 500; color: var(--ink); }
+.plus, .arrow { font-size: 24px; font-weight: 600; color: #ffc58a; }
+.arrow { font-size: 40px; font-weight: 400; color: var(--ink-2); }
+.scene-cap { margin: 40px 0 0; font-size: 22px; color: var(--ink); }
+.scene-cap b { font-size: 1.25em; }
 .scene-cap b { color: var(--ink); font-weight: 600; }
 
-.ic { width: clamp(84px, 9vw, 120px); height: auto; }
-.person circle, .person path { fill: rgba(244, 241, 236, 0.75); }
+.ic { width: clamp(110px, 12vw, 170px); height: auto; }
+.person circle, .person path { fill: rgba(244, 241, 236, 0.92); }
 
 /* 01 App builds itself */
 .app {
   position: relative;
-  width: clamp(110px, 11vw, 150px);
+  width: clamp(150px, 15vw, 220px);
   aspect-ratio: 4 / 3;
-  border-radius: 14px;
-  background: rgba(244, 241, 236, 0.1);
-  padding: 12px;
+  border-radius: 18px;
+  background: rgba(244, 241, 236, 0.2);
+  padding: 16px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 8px 1fr 1fr;
   gap: 8px;
 }
-.app-bar { grid-column: 1 / -1; border-radius: 4px; background: rgba(244, 241, 236, 0.25); }
+.app-bar { grid-column: 1 / -1; border-radius: 4px; background: rgba(244, 241, 236, 0.4); }
 .app-blk { border-radius: 6px; background: #f4a96a; transform: scale(0); animation: build var(--loop) var(--ease) infinite; }
 .app-blk.b1 { grid-row: 2 / 4; animation-delay: 0.3s; }
 .app-blk.b2 { animation-delay: 0.7s; background: #ffd9a0; }
@@ -63,17 +64,17 @@
 /* 02 Paper → phone → people */
 .sheet {
   position: relative;
-  width: clamp(76px, 8vw, 100px);
+  width: clamp(104px, 11vw, 148px);
   aspect-ratio: 3 / 4;
-  border-radius: 8px;
-  background: rgba(244, 241, 236, 0.14);
+  border-radius: 12px;
+  background: rgba(244, 241, 236, 0.22);
   padding: 16px 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   animation: fade var(--loop) ease infinite;
 }
-.sheet i { height: 4px; border-radius: 2px; background: rgba(244, 241, 236, 0.3); }
+.sheet i { height: 6px; border-radius: 3px; background: rgba(244, 241, 236, 0.5); }
 .sheet i:nth-child(2) { width: 70%; }
 .sheet i:nth-child(4) { width: 50%; }
 .sheet .x {
@@ -81,8 +82,8 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 44px;
-  color: var(--coral);
+  font-size: 64px;
+  color: #ff7a5f;
   transform: scale(0);
   animation: stamp var(--loop) var(--ease) infinite;
 }
@@ -94,63 +95,63 @@
 @keyframes fade { 0%, 10% { opacity: 1; } 18%, 88% { opacity: 0.45; } 100% { opacity: 1; } }
 
 .phone {
-  width: clamp(64px, 6.6vw, 84px);
+  width: clamp(90px, 9vw, 124px);
   aspect-ratio: 9 / 16;
-  border-radius: 14px;
-  background: rgba(244, 241, 236, 0.14);
-  padding: 22px 10px;
+  border-radius: 18px;
+  background: rgba(244, 241, 236, 0.22);
+  padding: 30px 14px;
   display: flex;
   flex-direction: column;
   gap: 9px;
 }
-.phone i { height: 10px; border-radius: 4px; background: rgba(244, 241, 236, 0.18); position: relative; overflow: hidden; }
+.phone i { height: 14px; border-radius: 5px; background: rgba(244, 241, 236, 0.3); position: relative; overflow: hidden; }
 .phone i::after { content: ''; position: absolute; inset: 0; background: #ffd9a0; transform: scaleX(0); transform-origin: left; animation: type var(--loop) linear infinite; }
 .phone .f2::after { animation-delay: 0.35s; }
-.phone .btn { height: 16px; margin-top: auto; }
+.phone .btn { height: 22px; margin-top: auto; }
 .phone .btn::after { background: #f4a96a; transform: scale(0); transform-origin: center; animation: press var(--loop) var(--ease) infinite; }
 @keyframes type { 0%, 20% { transform: scaleX(0); } 32%, 88% { transform: scaleX(1); } 96%, 100% { transform: scaleX(0); } }
 @keyframes press { 0%, 36% { transform: scale(0); } 42%, 88% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
 
 .crowd12 { display: flex; gap: 8px; margin-top: 30px; }
 .crowd12 i {
-  width: clamp(18px, 2vw, 26px);
+  width: clamp(22px, 2.6vw, 36px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(244, 241, 236, 0.1);
+  background: rgba(244, 241, 236, 0.18);
   animation: join var(--loop) var(--ease) infinite;
   animation-delay: calc(var(--i) * 0.12s);
 }
 @keyframes join {
-  0%, 45% { background: rgba(244, 241, 236, 0.1); transform: scale(0.7); }
+  0%, 45% { background: rgba(244, 241, 236, 0.18); transform: scale(0.7); }
   52%, 88% { background: #f4a96a; transform: scale(1); }
-  96%, 100% { background: rgba(244, 241, 236, 0.1); transform: scale(0.7); }
+  96%, 100% { background: rgba(244, 241, 236, 0.18); transform: scale(0.7); }
 }
 
 /* 03 Schedule scan: ✕ appears, then turns to ✓ */
 .cal {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(6, clamp(48px, 5.4vw, 72px));
-  gap: 8px;
+  grid-template-columns: repeat(6, clamp(58px, 7vw, 96px));
+  gap: 10px;
   overflow: hidden;
   border-radius: 10px;
 }
 .cal > span:not(.scan) {
-  height: clamp(36px, 4vw, 50px);
-  border-radius: 8px;
-  background: rgba(244, 241, 236, 0.1);
+  height: clamp(44px, 5vw, 66px);
+  border-radius: 10px;
+  background: rgba(244, 241, 236, 0.18);
   display: grid;
   place-items: center;
   position: relative;
 }
 .cal .err { animation: errbg var(--loop) ease infinite; animation-delay: calc(var(--m) * 0.15s); }
 @keyframes errbg {
-  0%, 20% { background: rgba(244, 241, 236, 0.1); }
+  0%, 20% { background: rgba(244, 241, 236, 0.18); }
   26%, 50% { background: rgba(240, 103, 79, 0.85); }
   58%, 88% { background: #f4a96a; }
-  96%, 100% { background: rgba(244, 241, 236, 0.1); }
+  96%, 100% { background: rgba(244, 241, 236, 0.18); }
 }
-.cal b { position: absolute; font-size: 18px; color: #1a1412; opacity: 0; }
+.cal b { position: absolute; font-size: 24px; color: #1a1412; opacity: 0; }
 .cal .bad { animation: showbad var(--loop) ease infinite; animation-delay: calc(var(--m) * 0.15s); }
 .cal .good { animation: showgood var(--loop) ease infinite; animation-delay: calc(var(--m) * 0.15s); }
 @keyframes showbad { 0%, 22% { opacity: 0; } 26%, 50% { opacity: 1; } 54%, 100% { opacity: 0; } }
@@ -168,6 +169,13 @@
 }
 @keyframes sweep { 0% { left: -4px; opacity: 1; } 28% { left: 100%; opacity: 1; } 29%, 100% { left: 100%; opacity: 0; } }
 
+@media (max-width: 560px) {
+  .flow { gap: 14px; }
+  .ic { width: 84px; }
+  .app { width: 130px; }
+  .cal { grid-template-columns: repeat(6, 1fr); width: 100%; }
+  .crowd12 { flex-wrap: wrap; }
+}
 @media (prefers-reduced-motion: reduce) {
   .scene * { animation: none !important; }
   .app-blk, .app-ok { transform: none; }

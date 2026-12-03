@@ -19,7 +19,7 @@ function Journey() {
       {chapters.map((c, i) => {
         const Visual = VISUALS[c.key];
         return (
-          <article key={c.key} className={`chapter${i % 2 ? ' flip' : ''}`}>
+          <article key={c.key} className={`chapter${i % 2 ? ' flip' : ''}`} data-bg={i % 2 ? '0.72' : '0.27'}>
             <div className="chapter-text">
               <p className="chapter-kicker" data-reveal>
                 <span className="chapter-n">Chapter {String(i + 1).padStart(2, '0')}</span>
