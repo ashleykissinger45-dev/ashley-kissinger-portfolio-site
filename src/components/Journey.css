@@ -1,21 +1,4 @@
-.journey { position: relative; padding: 40px 0 0 56px; }
-
-/* The thread down the left side */
-.journey-rail {
-  position: absolute;
-  left: 8px;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--line);
-}
-.journey-fill {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: calc(var(--prog, 0) * 100%);
-  background: linear-gradient(to bottom, #ffd9a0, #f4a96a);
-  box-shadow: 0 0 12px rgba(244, 169, 106, 0.6);
-}
+.journey { position: relative; padding-top: 40px; }
 
 /* Each chapter fits on one screen */
 .chapter {
@@ -30,20 +13,6 @@
 .chapter.flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
 .chapter.flip .chapter-text { order: 2; }
 
-.chapter-node {
-  position: absolute;
-  left: -53px;
-  top: 50%;
-  width: 11px;
-  height: 11px;
-  margin-top: -5px;
-  border-radius: 50%;
-  background: #0c0b0b;
-  box-shadow: 0 0 0 1px var(--ink-3);
-  transition: background 0.4s, box-shadow 0.4s;
-}
-.chapter-node.in { background: #f4a96a; box-shadow: 0 0 0 4px rgba(244, 169, 106, 0.18), 0 0 16px rgba(244, 169, 106, 0.6); }
-
 .chapter-kicker { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 20px; font-size: 14px; color: var(--ink-3); }
 .chapter-n { color: var(--gold); }
 .chapter-title {
@@ -57,27 +26,36 @@
 .chapter-body { margin: 0; font-size: 19px; line-height: 1.55; color: var(--ink-2); max-width: 440px; }
 .chapter-aside { margin: 18px 0 0; font-size: 15px; color: var(--ink-3); max-width: 420px; padding-left: 14px; border-left: 1px solid var(--coral); }
 
-/* Size the visuals so a whole chapter fits on screen */
-.chapter-visual .audit-n { font-size: clamp(120px, 15vw, 220px); }
-.chapter-visual .audit-finds { min-height: 0; }
-.chapter-visual .audit-dots { margin-top: 28px; padding-top: 20px; }
-.chapter-visual .audit-main { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-.chapter-visual .wipe li { padding: 14px 0; }
-.chapter-visual .wipe-layer.after .wipe-text { font-size: clamp(22px, 2.4vw, 34px); }
-.chapter-visual .wipe-layer.before .wipe-text { font-size: clamp(18px, 2vw, 28px); }
-.stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.chapter-visual .stat-n { font-size: clamp(72px, 10vw, 160px); }
+/* Simple visuals */
+.chapter-visual .stat { border: 0; padding: 0; }
+.chapter-visual .stat-n {
+  font-size: clamp(120px, 17vw, 260px);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  background: linear-gradient(90deg, #ffd9a0, #f4a96a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.chapter-visual .stat-l { font-size: 17px; color: var(--ink-2); }
+
+.swap { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.swap-old {
+  font-size: clamp(28px, 3.4vw, 48px);
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: rgba(240, 103, 79, 0.7);
+  text-decoration-thickness: 1.5px;
+}
+.swap-arrow { font-size: 28px; color: #f4a96a; }
+.swap-new { font-size: clamp(56px, 8vw, 120px); font-weight: 500; letter-spacing: -0.05em; line-height: 0.95; }
+.swap-note { font-size: 17px; color: var(--ink-2); }
 
 @media (max-width: 900px) {
-  .journey { padding-left: 32px; }
-  .journey-rail { left: 4px; }
-  .chapter-node { left: -33px; top: 64px; }
   .chapter,
   .chapter.flip { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .chapter.flip .chapter-text { order: 0; }
 }
 @media (max-width: 560px) {
-  .stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .stats.two .stat + .stat { padding-left: 16px; border-left: 1px solid var(--line); border-top: 0; margin-top: 0; }
-  .chapter-visual .stat-n { font-size: 64px; }
+  .chapter-visual .stat-n { font-size: 34vw; }
 }

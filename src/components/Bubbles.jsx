@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { places } from '../content';
 import './Bubbles.css';
 
-// Places orbit slowly around Ashley, each labelled with its tag.
+// Places orbit slowly around an open centre, each labelled with its tag.
 // Hover one: it grows and the rest fade back, while the orbit carries on.
 const FILLS = [
   'linear-gradient(140deg, #f7a28f, #e2523b)',
@@ -73,20 +73,11 @@ function Bubbles() {
 
   const focus = (i) => setActive(i);
 
-  const shown = active === null ? null : active === -1 ? { name: 'Ashley Kissinger', tag: 'Phoenix, AZ' } : places[active];
+  const shown = active === null ? null : places[active];
 
   return (
     <div className="bubbles">
       <div className={`bubbles-ring${active !== null ? ' has-focus' : ''}`} ref={ringRef} onMouseLeave={() => focus(null)}>
-        <button
-          className={`bubble bubble-me${active === -1 ? ' is-focus' : ''}`}
-          onMouseEnter={() => focus(-1)}
-          onFocus={() => focus(-1)}
-          onBlur={() => focus(null)}
-          aria-label="Ashley Kissinger"
-        >
-          <img src="/ashley.jpg" alt="" />
-        </button>
         {places.map((p, i) => (
           <button
             key={p.name}

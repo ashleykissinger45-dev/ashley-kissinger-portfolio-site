@@ -24,10 +24,7 @@
   border-radius: 50%;
   object-fit: cover;
   transform: scale(1);
-  filter: grayscale(0.35) contrast(1.05);
-  transition: filter 0.6s var(--ease);
 }
-.about-photo:hover img { filter: none; }
 .about-ring {
   display: none;
   position: absolute;

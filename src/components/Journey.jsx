@@ -1,59 +1,31 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { chapters } from '../content';
-import { Audit } from './Summit';
-import { BeforeAfter, Checker, Counter } from './Stories';
+import { Checker, Counter } from './Stories';
 import './Story.css';
 import './Journey.css';
 
 const VISUALS = {
-  school: () => (
-    <div className="stats two">
-      <Counter to={70} suffix="+" label="students signed up" />
-      <Counter to={0} label="coding experience needed" />
+  school: () => <Counter to={70} suffix="+" label="students signed up to build with AI" />,
+  building: () => (
+    <div className="swap">
+      <span className="swap-old script">Paper sign-up sheet</span>
+      <span className="swap-arrow" aria-hidden="true">↓</span>
+      <span className="swap-new">Online form</span>
+      <span className="swap-note">12 people have joined through it</span>
     </div>
   ),
-  building: () => <BeforeAfter />,
-  summit: () => <Audit />,
+  summit: () => <Counter to={15} label="errors caught · 0 seen by attendees" />,
   now: () => <Checker />,
 };
 
-// The story as chapters along a thread that fills as you scroll.
+// The story as chapters: one headline, one line, one simple visual each.
 function Journey() {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / r.height));
-      el.style.setProperty('--prog', p.toFixed(4));
-    };
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', on);
-      window.removeEventListener('resize', on);
-    };
-  }, []);
-
   return (
-    <section className="journey wrap" id="story" ref={ref}>
-      <div className="journey-rail" aria-hidden="true">
-        <span className="journey-fill" />
-      </div>
+    <section className="journey wrap" id="story">
       {chapters.map((c, i) => {
         const Visual = VISUALS[c.key];
         return (
           <article key={c.key} className={`chapter${i % 2 ? ' flip' : ''}`}>
-            <span className="chapter-node" data-reveal aria-hidden="true" />
             <div className="chapter-text">
               <p className="chapter-kicker" data-reveal>
                 <span className="chapter-n">Chapter {String(i + 1).padStart(2, '0')}</span>
