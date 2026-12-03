@@ -12,23 +12,20 @@ precision highp float;
 precision mediump float;
 #endif
 uniform vec2 uRes;
-uniform float uTime;
 uniform vec2 uMouse;
-uniform float uScroll;
-uniform float uFocus;  // x (0-1) of the text in the current section
-uniform float uShield; // how much to calm the colour behind that text
+uniform vec3 uB[6];    // each blob: x, y (0-1) and size, placed per section in JS
+uniform float uFocus;  // x (0-1) of the current section's text
+uniform float uShield; // how dark to keep the area behind that text
+uniform float uBeam;   // strength of the scan beam (summit section)
+uniform float uBeamX;
 
-float blob(vec2 p, vec2 c, float r) {
+vec3 blob(vec2 p, vec3 b, float aspect, vec2 m, vec3 edge, vec3 core, float k) {
+  vec2 c = vec2(b.x * aspect, b.y);
+  c = mix(c, m, 0.05);
+  float r = max(0.3 * b.z, 0.001);
   float d = length(p - c);
-  return exp(-(d * d) / (r * r));
-}
-
-// Nudge a blob out of the text column so the words sit on calm dark.
-vec2 clearText(vec2 c, float aspect) {
-  float fx = uFocus * aspect;
-  float dx = c.x - fx;
-  float push = exp(-(dx * dx) / 0.18) * 0.42 * aspect * uShield;
-  return vec2(c.x + (dx >= 0.0 ? push : -push), c.y);
+  float w = exp(-(d * d) / (r * r)) * step(0.001, b.z);
+  return mix(edge, core, w) * w * k;
 }
 
 void main() {
@@ -36,45 +33,102 @@ void main() {
   float aspect = uRes.x / uRes.y;
   vec2 p = vec2(uv.x * aspect, uv.y);
   vec2 m = vec2(uMouse.x * aspect, uMouse.y);
-  float t = uTime * 0.11;
-  float s = uScroll;
 
   vec3 col = vec3(0.035);
-
-  // Two layered motions per blob so they drift and swirl, not just bob
-  vec2 c1 = vec2(0.12 * aspect + 0.14 * sin(t * 1.3) + 0.05 * sin(t * 3.1), 0.76 + 0.10 * cos(t) - s * 0.25);
-  vec2 c2 = vec2(0.84 * aspect + 0.16 * cos(t * 0.9) + 0.05 * cos(t * 2.3), 0.80 + 0.14 * sin(t * 1.1) - s * 0.15);
-  vec2 c3 = vec2(0.90 * aspect + 0.10 * sin(t * 1.7), 0.20 + 0.12 * cos(t * 1.4) + s * 0.2);
-  vec2 c4 = vec2(0.16 * aspect + 0.14 * cos(t * 1.2) + 0.04 * sin(t * 2.7), 0.14 + 0.11 * sin(t * 0.8) + s * 0.3);
-  c1 = clearText(mix(c1, m, 0.06), aspect);
-  c2 = clearText(mix(c2, m, 0.10), aspect);
-  c3 = clearText(mix(c3, m, 0.05), aspect);
-  c4 = clearText(c4, aspect);
-
-  // Each blob shifts from a lighter edge tone to a deeper, richer core,
-  // so the middle never washes out to white.
+  // Each blob goes from a lighter edge to a deeper core, so centers never wash out
   vec3 acc = vec3(0.0);
-  float w;
-  w = blob(p, c1, 0.27);                       acc += mix(vec3(0.95, 0.45, 0.32), vec3(0.78, 0.20, 0.16), w) * w * 0.95; // coral
-  w = blob(p, c2, 0.38 + 0.03 * sin(t * 2.0)); acc += mix(vec3(0.96, 0.78, 0.50), vec3(0.86, 0.52, 0.22), w) * w * 0.80; // gold
-  w = blob(p, c3, 0.22);                       acc += mix(vec3(0.88, 0.80, 0.52), vec3(0.74, 0.60, 0.30), w) * w * 0.55; // pale gold
-  w = blob(p, c3 - vec2(0.12, 0.02), 0.10);    acc += mix(vec3(0.40, 0.70, 0.64), vec3(0.18, 0.46, 0.44), w) * w * 0.45; // teal
-  w = blob(p, c4, 0.31);                       acc += mix(vec3(0.82, 0.60, 0.80), vec3(0.62, 0.34, 0.58), w) * w * 0.75; // lavender
-  w = blob(p, c4 + vec2(0.10, 0.04), 0.12);    acc += mix(vec3(0.92, 0.38, 0.30), vec3(0.70, 0.18, 0.16), w) * w * 0.50; // red
-  // Soft tone map: overlaps blend instead of blowing out
+  acc += blob(p, uB[0], aspect, m, vec3(0.95, 0.45, 0.32), vec3(0.78, 0.20, 0.16), 0.95); // coral
+  acc += blob(p, uB[1], aspect, m, vec3(0.96, 0.78, 0.50), vec3(0.86, 0.52, 0.22), 0.80); // gold
+  acc += blob(p, uB[2], aspect, m, vec3(0.88, 0.80, 0.52), vec3(0.74, 0.60, 0.30), 0.70); // pale gold
+  acc += blob(p, uB[3], aspect, m, vec3(0.40, 0.70, 0.64), vec3(0.18, 0.46, 0.44), 0.60); // teal
+  acc += blob(p, uB[4], aspect, m, vec3(0.82, 0.60, 0.80), vec3(0.62, 0.34, 0.58), 0.75); // lavender
+  acc += blob(p, uB[5], aspect, m, vec3(0.92, 0.38, 0.30), vec3(0.70, 0.18, 0.16), 0.65); // red
+
+  // Soft scan beam
+  float bx = uv.x - uBeamX;
+  acc += vec3(1.0, 0.85, 0.62) * exp(-(bx * bx) / 0.0012) * uBeam * 0.35 * smoothstep(0.05, 0.4, uv.y) * smoothstep(0.95, 0.6, uv.y);
+
   acc *= 1.7;
   col += acc / (1.0 + acc * 0.55);
 
-  // Soft dark pool behind the current section's text
+  // Soft dark pool behind the text
   float tx = uv.x - uFocus;
-  float shield = exp(-(tx * tx) / 0.05) * uShield;
-  col = mix(col, vec3(0.035), shield * 0.6);
+  col = mix(col, vec3(0.035), exp(-(tx * tx) / 0.05) * uShield * 0.6);
 
-  // Dither so the soft gradients never show colour bands
   float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
   col += (n - 0.5) / 255.0 * 1.5;
   gl_FragColor = vec4(col, 1.0);
 }`;
+
+// Where the blobs go in each section. t = seconds, vx = x of the visual
+// side, a = aspect. Returns [x, y, size] per blob:
+// coral, gold, pale gold, teal, lavender, red.
+const TAU = Math.PI * 2;
+const MODES = {
+  // Hero: drift freely around the corners
+  drift: (t) => {
+    const T = t * 0.11;
+    return [
+      [0.12 + 0.09 * Math.sin(1.3 * T), 0.76 + 0.1 * Math.cos(T), 0.9],
+      [0.84 + 0.1 * Math.cos(0.9 * T), 0.8 + 0.14 * Math.sin(1.1 * T), 1.27],
+      [0.9 + 0.06 * Math.sin(1.7 * T), 0.2 + 0.12 * Math.cos(1.4 * T), 0.73],
+      [0.82 + 0.06 * Math.sin(1.7 * T), 0.18 + 0.1 * Math.cos(1.4 * T), 0.33],
+      [0.16 + 0.09 * Math.cos(1.2 * T), 0.14 + 0.11 * Math.sin(0.8 * T), 1.03],
+      [0.22 + 0.09 * Math.cos(1.2 * T), 0.18 + 0.1 * Math.sin(0.8 * T), 0.4],
+    ];
+  },
+  // About: a slow-turning halo around the photo
+  halo: (t, vx, a) =>
+    [0, 1, 2, 3, 4, 5].map((i) => {
+      const ang = (i / 6) * TAU + t * 0.22;
+      return [vx + (0.3 * Math.cos(ang)) / a, 0.5 + 0.3 * Math.sin(ang), 0.5];
+    }),
+  // School: a sunrise, an arc of colour lifting from the bottom
+  rise: (t, vx, a) => {
+    const cy = 0.02 + 0.1 * Math.sin(t * 0.35);
+    return [0, 1, 2, 3, 4, 5].map((i) => {
+      const ang = Math.PI * (0.12 + (i / 5) * 0.76);
+      const r = 0.42 + 0.03 * Math.sin(t * 0.8 + i);
+      return [vx + (r * Math.cos(ang)) / a, cy + r * Math.sin(ang), 0.6 + 0.12 * Math.sin(t * 0.6 + i)];
+    });
+  },
+  // Building: blocks stacked in a column, bobbing into place
+  stack: (t, vx) =>
+    [4, 3, 0, 5, 2, 1].map((slot) => [
+      vx + 0.015 * Math.sin(t * 0.7 + slot),
+      0.12 + slot * 0.15 + 0.025 * Math.sin(t * 1.3 + slot * 0.9),
+      0.42,
+    ]),
+  // Summit: a row of blobs with a light sweeping across, like a scan
+  scan: (t, vx) =>
+    [0, 1, 2, 3, 4, 5].map((i) =>
+      i === 2
+        ? [vx + 0.24 * Math.sin(t * 0.7), 0.5, 0.75]
+        : [vx - 0.24 + [0, 1, 0, 2, 3, 4][i] * 0.12, 0.5 + 0.05 * Math.sin(t * 0.8 + i), 0.38],
+    ),
+  // Job app: a ranked list, biggest at the top
+  rank: (t, vx) => {
+    const order = [1, 0, 2, 5, 4, 3]; // rank of each blob
+    const size = [0.72, 0.6, 0.5, 0.42, 0.36, 0.3];
+    return [0, 1, 2, 3, 4, 5].map((i) => {
+      const r = order[i];
+      return [vx - 0.06 + 0.02 * Math.sin(t * 0.8 + r), 0.84 - r * 0.135, size[r]];
+    });
+  },
+  // Now: orbiting the checker, with a little depth
+  orbit: (t, vx, a) =>
+    [0, 1, 2, 3, 4, 5].map((i) => {
+      const ang = (i / 6) * TAU + t * 0.35;
+      return [vx + (0.36 * Math.cos(ang)) / a, 0.5 + 0.2 * Math.sin(ang), 0.42 + 0.16 * Math.sin(ang)];
+    }),
+  // Contact: gathered together, breathing
+  breathe: (t, vx, a) =>
+    [0, 1, 2, 3, 4, 5].map((i) => {
+      const ang = (i / 6) * TAU + t * 0.1;
+      const r = 0.16 + 0.04 * Math.sin(t * 0.9);
+      return [vx + (r * Math.cos(ang)) / a, 0.5 + r * Math.sin(ang), 0.55 + 0.12 * Math.sin(t * 0.9 + i * 0.4)];
+    }),
+};
 
 const VERT = 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }';
 
@@ -120,14 +174,15 @@ function Background() {
 
     const u = (n) => gl.getUniformLocation(prog, n);
     const uRes = u('uRes');
-    const uTime = u('uTime');
     const uMouse = u('uMouse');
-    const uScroll = u('uScroll');
+    const uB = u('uB');
+    const uBeam = u('uBeam');
+    const uBeamX = u('uBeamX');
     const uFocus = u('uFocus');
     const uShield = u('uShield');
 
     // Sections say where their text sits with data-bg="0.3" (0 left, 1 right)
-    const focus = { x: 0.3, s: 0.8, tx: 0.3, ts: 0.8 };
+    const focus = { x: 0.3, s: 0.8, tx: 0.3, ts: 0.8, mode: 'drift' };
     const pickSection = () => {
       const mid = window.innerHeight / 2;
       const secs = document.querySelectorAll('[data-bg]');
@@ -136,6 +191,7 @@ function Background() {
         if (r.top <= mid && r.bottom >= mid) {
           focus.tx = parseFloat(secs[i].dataset.bg);
           focus.ts = secs[i].dataset.shield ? parseFloat(secs[i].dataset.shield) : 1;
+          focus.mode = secs[i].dataset.mode || 'drift';
           return;
         }
       }
@@ -152,7 +208,9 @@ function Background() {
 
     const target = { x: 0.5, y: 0.5 };
     const mouse = { x: 0.5, y: 0.5 };
-    let scroll = 0;
+    const blobs = MODES.drift(0).map((b) => b.slice());
+    const buf = new Float32Array(18);
+    let beam = 0;
     const onMove = (e) => {
       target.x = e.clientX / window.innerWidth;
       target.y = 1 - e.clientY / window.innerHeight;
@@ -163,16 +221,26 @@ function Background() {
     const frame = () => {
       mouse.x += (target.x - mouse.x) * 0.03;
       mouse.y += (target.y - mouse.y) * 0.03;
-      const max = document.documentElement.scrollHeight - window.innerHeight || 1;
-      scroll += (window.scrollY / max - scroll) * 0.05;
-      gl.uniform1f(uTime, (performance.now() - start) / 1000);
+      const t = (performance.now() - start) / 1000;
       gl.uniform2f(uMouse, mouse.x, mouse.y);
-      gl.uniform1f(uScroll, scroll);
       pickSection();
       focus.x += (focus.tx - focus.x) * 0.025;
       focus.s += (focus.ts - focus.s) * 0.025;
       gl.uniform1f(uFocus, focus.x);
       gl.uniform1f(uShield, focus.s);
+
+      // Ease every blob toward where this section wants it
+      const want = (MODES[focus.mode] || MODES.drift)(t, 1 - focus.x, window.innerWidth / window.innerHeight);
+      for (let i = 0; i < 6; i += 1) {
+        for (let k = 0; k < 3; k += 1) {
+          blobs[i][k] += (want[i][k] - blobs[i][k]) * 0.035;
+          buf[i * 3 + k] = blobs[i][k];
+        }
+      }
+      gl.uniform3fv(uB, buf);
+      beam += ((focus.mode === 'scan' ? 1 : 0) - beam) * 0.04;
+      gl.uniform1f(uBeam, beam);
+      gl.uniform1f(uBeamX, blobs[2][0]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       raf = requestAnimationFrame(frame);
     };
