@@ -6,7 +6,11 @@ import './Background.css';
 // image on small screens, reduced motion, or no WebGL.
 
 const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;
@@ -35,13 +39,16 @@ void main() {
   c2 = mix(c2, m, 0.10);
   c3 = mix(c3, m, 0.05);
 
-  col += vec3(0.93, 0.33, 0.24) * blob(p, c1, 0.22) * 1.05;                  // coral
-  col += vec3(0.95, 0.74, 0.45) * blob(p, c2, 0.32 + 0.03 * sin(t * 2.0)) * 0.80; // gold
-  col += vec3(0.86, 0.80, 0.52) * blob(p, c3, 0.18) * 0.55;                  // pale gold
+  col += vec3(0.93, 0.33, 0.24) * blob(p, c1, 0.27) * 1.05;                  // coral
+  col += vec3(0.95, 0.74, 0.45) * blob(p, c2, 0.38 + 0.03 * sin(t * 2.0)) * 0.85; // gold
+  col += vec3(0.86, 0.80, 0.52) * blob(p, c3, 0.22) * 0.6;                  // pale gold
   col += vec3(0.30, 0.62, 0.58) * blob(p, c3 - vec2(0.12, 0.02), 0.10) * 0.45; // teal
-  col += vec3(0.78, 0.55, 0.78) * blob(p, c4, 0.26) * 0.80;                  // lavender
+  col += vec3(0.78, 0.55, 0.78) * blob(p, c4, 0.31) * 0.80;                  // lavender
   col += vec3(0.90, 0.30, 0.25) * blob(p, c4 + vec2(0.10, 0.04), 0.12) * 0.50; // red
 
+  // Dither so the soft gradients never show colour bands
+  float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  col += (n - 0.5) / 255.0 * 1.5;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
@@ -66,7 +73,7 @@ function Background() {
   useEffect(() => {
     if (!live) return undefined;
     const canvas = ref.current;
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: false });
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
     if (!gl) return undefined;
 
     const sh = (type, src) => {
@@ -93,7 +100,7 @@ function Background() {
     const uMouse = u('uMouse');
     const uScroll = u('uScroll');
 
-    const SCALE = 0.5; // render at half size: it's all soft blur anyway
+    const SCALE = Math.min(window.devicePixelRatio || 1, 1.5); // sharp on retina, capped for speed
     const resize = () => {
       canvas.width = Math.round(window.innerWidth * SCALE);
       canvas.height = Math.round(window.innerHeight * SCALE);

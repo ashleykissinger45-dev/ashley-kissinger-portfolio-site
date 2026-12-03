@@ -58,7 +58,7 @@
 .hero-title .line { display: block; }
 .hero-accent {
   padding: 0 0.12em 0 0.04em;
-  background: radial-gradient(circle at var(--mx) var(--my), var(--gold), var(--coral) 35%, var(--lav) 70%, var(--ink) 100%);
+  background: radial-gradient(circle at var(--mx) var(--my), #ffd28a, #f6a14f 30%, #f0674f 58%, #f58aa6 100%);
   background-size: 100% 100%;
   -webkit-background-clip: text;
   background-clip: text;
