@@ -16,7 +16,7 @@ function Hero() {
     <section className="hero" id="top" ref={ref} onPointerMove={onMove} data-bg="0.5" data-shield="1" data-mode="drift">
       <div className="wrap hero-inner">
         <p className="hero-status" data-reveal>
-          <span className="pulse" /> {profile.status}
+          {profile.status}
         </p>
         <p className="hero-hi" data-reveal style={{ '--d': '60ms' }}>
           {hero.hi}
