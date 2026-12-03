@@ -1,15 +1,28 @@
 .bubbles {
-  --size: clamp(70px, 7vw, 96px);
-  --gap: clamp(84px, 8.4vw, 116px);
+  --size: clamp(80px, 7.4vw, 100px);
+  --gap: clamp(108px, 10vw, 140px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 28px;
+  gap: 24px;
 }
 .bubbles-ring {
   position: relative;
   width: calc(var(--gap) * 2 + var(--size));
   height: calc(var(--gap) * 2 + var(--size));
+}
+
+/* Faint orbit line */
+.orbit-path {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--gap) * 2);
+  height: calc(var(--gap) * 2);
+  margin: calc(var(--gap) * -1) 0 0 calc(var(--gap) * -1);
+  border-radius: 50%;
+  border: 1px dashed rgba(244, 241, 236, 0.12);
+  pointer-events: none;
 }
 
 .bubble {
@@ -23,38 +36,51 @@
   border: 0;
   border-radius: 50%;
   padding: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
   color: #160d0a;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
   text-align: center;
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -6px 14px rgba(0, 0, 0, 0.18), 0 18px 40px -16px rgba(0, 0, 0, 0.8);
   transform: translate(calc(var(--x, 0) * var(--gap)), calc(var(--y, 0) * var(--gap))) scale(var(--s));
-  transition: transform 0.45s var(--ease), box-shadow 0.3s;
-  animation: float 6s ease-in-out infinite;
-  animation-delay: calc(var(--i, 0) * -0.9s);
+  transition: scale 0.45s var(--ease), opacity 0.35s, filter 0.35s, box-shadow 0.3s;
+  scale: 1;
 }
-.bubble span { padding: 0 8px; }
-.bubble-logo { width: 62%; height: 62%; object-fit: contain; }
-.bubble:hover,
-.bubble:focus-visible { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 0 0 2px rgba(244, 241, 236, 0.9), 0 18px 40px -12px rgba(0, 0, 0, 0.8); }
-.bubble:focus-visible { outline: none; }
+.bubble-name { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; padding: 0 8px; }
+.bubble-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.1;
+  opacity: 0.72;
+  padding: 0 10px;
+  transition: opacity 0.3s;
+}
+.bubble-logo { width: 56%; height: 44%; object-fit: contain; }
 
 .bubble-me {
-  width: calc(var(--size) * 1.15);
-  height: calc(var(--size) * 1.15);
-  margin: calc(var(--size) * -0.575) 0 0 calc(var(--size) * -0.575);
+  width: calc(var(--size) * 1.2);
+  height: calc(var(--size) * 1.2);
+  margin: calc(var(--size) * -0.6) 0 0 calc(var(--size) * -0.6);
   overflow: hidden;
   background: #222;
+  transform: none;
 }
 .bubble-me img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
 
-@keyframes float {
-  50% { translate: 0 -5px; }
+/* Hover: that one grows, the rest step back */
+.has-focus .bubble { opacity: 0.35; filter: saturate(0.5); scale: 0.88; }
+.has-focus .bubble .bubble-tag { opacity: 0; }
+.has-focus .bubble.is-focus {
+  opacity: 1;
+  filter: none;
+  scale: 1.28;
+  z-index: 3;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 0 0 2px rgba(244, 241, 236, 0.9), 0 24px 50px -14px rgba(0, 0, 0, 0.85);
 }
+.has-focus .bubble.is-focus .bubble-tag { opacity: 0.8; }
+.bubble:focus-visible { outline: none; }
 
 .bubbles-caption {
   margin: 0;
@@ -66,6 +92,8 @@
 .bubbles-caption strong { color: var(--ink); font-weight: 500; }
 .bubbles-caption strong + span { color: var(--gold); margin-left: 6px; }
 
-@media (prefers-reduced-motion: reduce) {
-  .bubble { animation: none; }
+@media (max-width: 720px) {
+  .bubbles { --size: 76px; --gap: 112px; }
+  .bubble-name { font-size: 13px; }
+  .bubble-tag { font-size: 9.5px; }
 }

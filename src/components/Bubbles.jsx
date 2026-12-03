@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { places } from '../content';
 import './Bubbles.css';
 
-// Apple Watch-style cluster: Ashley in the middle, places around her.
-// Bubbles near the pointer swell, far ones shrink.
+// Places orbit slowly around Ashley, each labelled with its tag.
+// Hover one: the orbit pauses, that bubble grows, the rest fade back.
 const FILLS = [
   'linear-gradient(140deg, #f7a28f, #e2523b)',
   'linear-gradient(140deg, #f8dca8, #e9a74f)',
@@ -12,87 +12,88 @@ const FILLS = [
   'linear-gradient(140deg, #f4e7b4, #c9b25c)',
   'linear-gradient(140deg, #f3b1a7, #b8475e)',
 ];
+const SPEED = 0.00012; // radians per ms: one lap in about 50 seconds
 
 function Bubbles() {
-  const ref = useRef(null);
-  const items = useRef([]);
+  const ringRef = useRef(null);
+  const els = useRef([]);
+  const hovering = useRef(false);
   const [active, setActive] = useState(null);
 
   useEffect(() => {
-    const root = ref.current;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return undefined;
-    let raf = 0;
-    let px = null;
-    let py = null;
+    let angle = 0;
+    let speed = reduce ? 0 : SPEED;
+    let last = performance.now();
+    let raf;
 
-    const apply = () => {
-      raf = 0;
-      items.current.forEach((el) => {
+    const place = () => {
+      els.current.forEach((el, i) => {
         if (!el) return;
-        if (px === null) {
-          el.style.setProperty('--s', 1);
-          return;
-        }
-        const r = el.getBoundingClientRect();
-        const d = Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py);
-        const s = Math.max(0.72, Math.min(1.28, 1.32 - d / 320));
-        el.style.setProperty('--s', s.toFixed(3));
+        const a = angle + (i / places.length) * Math.PI * 2 - Math.PI / 2;
+        el.style.setProperty('--x', Math.cos(a).toFixed(4));
+        el.style.setProperty('--y', Math.sin(a).toFixed(4));
       });
     };
-    const onMove = (e) => {
-      px = e.clientX;
-      py = e.clientY;
-      if (!raf) raf = requestAnimationFrame(apply);
+    const frame = (t) => {
+      const dt = Math.min(64, t - last);
+      last = t;
+      // Ease the orbit to a stop on hover, and back up after
+      const target = hovering.current || reduce ? 0 : SPEED;
+      speed += (target - speed) * 0.08;
+      angle += speed * dt;
+      place();
+      raf = requestAnimationFrame(frame);
     };
-    const onLeave = () => {
-      px = null;
-      if (!raf) raf = requestAnimationFrame(apply);
+    place();
+    if (!reduce) raf = requestAnimationFrame(frame);
+    const onVis = () => {
+      cancelAnimationFrame(raf);
+      last = performance.now();
+      if (!document.hidden && !reduce) raf = requestAnimationFrame(frame);
     };
-    const zone = root.closest('section') || root;
-    zone.addEventListener('pointermove', onMove);
-    zone.addEventListener('pointerleave', onLeave);
+    document.addEventListener('visibilitychange', onVis);
     return () => {
       cancelAnimationFrame(raf);
-      zone.removeEventListener('pointermove', onMove);
-      zone.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('visibilitychange', onVis);
     };
   }, []);
+
+  const focus = (i) => {
+    hovering.current = i !== null;
+    setActive(i);
+  };
 
   const shown = active === null ? null : active === -1 ? { name: 'Ashley Kissinger', tag: 'Phoenix, AZ' } : places[active];
 
   return (
-    <div className="bubbles" ref={ref}>
-      <div className="bubbles-ring">
+    <div className="bubbles">
+      <div className={`bubbles-ring${active !== null ? ' has-focus' : ''}`} ref={ringRef} onMouseLeave={() => focus(null)}>
+        <span className="orbit-path" aria-hidden="true" />
         <button
-          className="bubble bubble-me"
-          ref={(el) => (items.current[0] = el)}
-          onMouseEnter={() => setActive(-1)}
-          onMouseLeave={() => setActive(null)}
-          onFocus={() => setActive(-1)}
-          onBlur={() => setActive(null)}
+          className={`bubble bubble-me${active === -1 ? ' is-focus' : ''}`}
+          onMouseEnter={() => focus(-1)}
+          onFocus={() => focus(-1)}
+          onBlur={() => focus(null)}
           aria-label="Ashley Kissinger"
         >
           <img src="/ashley.jpg" alt="" />
         </button>
-        {places.map((p, i) => {
-          const a = (i / places.length) * Math.PI * 2 - Math.PI / 2;
-          return (
-            <button
-              key={p.name}
-              className="bubble"
-              ref={(el) => (items.current[i + 1] = el)}
-              style={{ '--x': Math.cos(a).toFixed(3), '--y': Math.sin(a).toFixed(3), '--i': i, background: p.logo ? '#f4f1ec' : FILLS[i % FILLS.length] }}
-              onMouseEnter={() => setActive(i)}
-              onMouseLeave={() => setActive(null)}
-              onFocus={() => setActive(i)}
-              onBlur={() => setActive(null)}
-              aria-label={`${p.name}, ${p.tag}`}
-            >
-              {p.logo ? <img src={p.logo} alt="" className="bubble-logo" /> : <span>{p.short || p.name}</span>}
-            </button>
-          );
-        })}
+        {places.map((p, i) => (
+          <button
+            key={p.name}
+            ref={(el) => (els.current[i] = el)}
+            className={`bubble${active === i ? ' is-focus' : ''}`}
+            style={{ background: p.logo ? '#f4f1ec' : FILLS[i % FILLS.length] }}
+            onMouseEnter={() => focus(i)}
+            onFocus={() => focus(i)}
+            onBlur={() => focus(null)}
+            aria-label={`${p.name}, ${p.tag}`}
+          >
+            {p.logo ? <img src={p.logo} alt="" className="bubble-logo" /> : <span className="bubble-name">{p.short || p.name}</span>}
+            <span className="bubble-tag">{p.tag}</span>
+          </button>
+        ))}
       </div>
       <p className="bubbles-caption" aria-live="polite">
         {shown ? (

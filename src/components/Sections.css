@@ -64,8 +64,7 @@
   align-items: center;
   padding: clamp(96px, 12vw, 160px) 0;
 }
-.about-photo { position: relative; aspect-ratio: 1; max-width: 380px; width: 100%; z-index: 2; }
-.about-photo-inner { position: absolute; inset: 0; will-change: transform, opacity; transform-origin: center; }
+.about-photo { position: relative; aspect-ratio: 1; max-width: 380px; width: 100%; }
 .about-photo img {
   position: absolute;
   inset: 14px;
@@ -102,19 +101,6 @@
   gap: 12px;
 }
 .creds li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
-
-/* Zoom stage (desktop): pins About, photo grows to fill the screen */
-.about-stage.zoom { height: 260vh; position: relative; }
-.about-stage.zoom .about {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  padding: 64px 0 0;
-}
-.about-stage.zoom .about-text { opacity: calc(1 - var(--z, 0) * 3); transform: translateX(calc(var(--z, 0) * 60px)); }
-.about-stage.zoom .about-ring { opacity: calc(1 - var(--z, 0) * 4); }
-.about-stage.zoom .about-photo img { filter: grayscale(calc(0.35 - var(--z, 0) * 0.35)) brightness(calc(1 - var(--z, 0) * 0.55)); }
-.about-stage.zoom + .contact { margin-top: -40vh; position: relative; }
 
 /* Contact */
 .contact { padding: clamp(96px, 12vw, 160px) 0 0; }
