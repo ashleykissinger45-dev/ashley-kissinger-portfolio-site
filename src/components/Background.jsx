@@ -64,7 +64,30 @@ void main() {
 // side, a = aspect. Returns [x, y, size] per blob:
 // coral, gold, pale gold, teal, lavender, red.
 const TAU = Math.PI * 2;
+const SPOTS = [[0.06, 0.86], [0.5, 0.92], [0.94, 0.72], [0.78, 0.14], [0.36, 0.08], [0.62, 0.48]];
 const MODES = {
+  // School: burst out and float all over the screen
+  spread: (t) =>
+    SPOTS.map(([x, y], i) => [
+      x + 0.05 * Math.sin(t * 0.5 + i * 1.7),
+      y + 0.06 * Math.cos(t * 0.42 + i * 2.3),
+      0.58 + 0.16 * Math.sin(t * 0.8 + i),
+    ]),
+  // Building: a wave across the full width, two strands crossing
+  wave: (t) =>
+    [0, 1, 2, 3, 4, 5].map((i) => [
+      0.06 + i * 0.176,
+      0.5 + (i % 2 ? -1 : 1) * 0.3 * Math.sin(t * 0.9 + i * 0.7),
+      0.44,
+    ]),
+  // Job app: spiral in toward the visual, fade, start again
+  spiral: (t, vx, a) =>
+    [0, 1, 2, 3, 4, 5].map((i) => {
+      const ph = (t * 0.07 + i / 6) % 1;
+      const r = 0.55 * (1 - ph) + 0.04;
+      const ang = ph * TAU * 1.4 + i;
+      return [vx + (r * Math.cos(ang)) / a, 0.5 + r * Math.sin(ang), 0.75 * Math.sin(Math.PI * ph)];
+    }),
   // Hero: drift freely around the corners
   drift: (t) => {
     const T = t * 0.11;

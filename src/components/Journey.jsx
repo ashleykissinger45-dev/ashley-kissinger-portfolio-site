@@ -14,7 +14,7 @@ const VISUALS = {
 };
 
 // What the background circles do behind each chapter
-const BG_MODES = { school: 'rise', building: 'stack', summit: 'scan', jobs: 'rank', now: 'orbit' };
+const BG_MODES = { school: 'spread', building: 'wave', summit: 'scan', jobs: 'spiral', now: 'orbit' };
 
 // The story as chapters: one headline, one line, one simple visual each.
 function Journey() {
