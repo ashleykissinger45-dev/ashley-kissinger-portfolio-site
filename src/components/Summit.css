@@ -14,7 +14,7 @@
 .audit.done .audit-n { color: var(--ink); }
 .audit-label { font-size: 17px; color: var(--ink-2); line-height: 1.5; padding-bottom: 6px; }
 .audit-zero { color: var(--ink-3); transition: color 0.4s; }
-.audit-zero.on { color: #7ddc9a; }
+.audit-zero.on { color: var(--gold); }
 
 .audit-dots { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 32px; }
 .audit-dots i {

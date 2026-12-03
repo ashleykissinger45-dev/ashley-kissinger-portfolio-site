@@ -4,14 +4,6 @@ import './Bubbles.css';
 
 // Places orbit slowly around Ashley, each labelled with its tag.
 // Hover one: the orbit pauses, that bubble grows, the rest fade back.
-const FILLS = [
-  'linear-gradient(140deg, #f7a28f, #e2523b)',
-  'linear-gradient(140deg, #f8dca8, #e9a74f)',
-  'linear-gradient(140deg, #9fd8cf, #3f8f86)',
-  'linear-gradient(140deg, #e7c6ee, #a873b6)',
-  'linear-gradient(140deg, #f4e7b4, #c9b25c)',
-  'linear-gradient(140deg, #f3b1a7, #b8475e)',
-];
 const SPEED = 0.00012; // radians per ms: one lap in about 50 seconds
 
 function Bubbles() {
@@ -84,7 +76,6 @@ function Bubbles() {
             key={p.name}
             ref={(el) => (els.current[i] = el)}
             className={`bubble${active === i ? ' is-focus' : ''}`}
-            style={{ background: p.logo ? '#f4f1ec' : FILLS[i % FILLS.length] }}
             onMouseEnter={() => focus(i)}
             onFocus={() => focus(i)}
             onBlur={() => focus(null)}

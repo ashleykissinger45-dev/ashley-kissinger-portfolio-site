@@ -49,7 +49,7 @@
   line-height: 1.4;
 }
 .think-quote .script {
-  background: linear-gradient(90deg, var(--gold), var(--coral) 50%, var(--lav));
+  background: linear-gradient(90deg, #ffd28a, #f6a14f 35%, #f0674f 70%, #f58aa6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -81,7 +81,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--gold), var(--coral), var(--lav), var(--teal), var(--gold));
+  background: conic-gradient(from 0deg, var(--gold), var(--coral), rgba(240, 103, 79, 0), var(--gold));
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
   animation: spin 14s linear infinite;
@@ -113,7 +113,7 @@
 }
 .contact-title em {
   display: inline-block;
-  background: linear-gradient(90deg, var(--gold), var(--coral) 50%, var(--lav));
+  background: linear-gradient(90deg, #ffd28a, #f6a14f 35%, #f0674f 70%, #f58aa6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

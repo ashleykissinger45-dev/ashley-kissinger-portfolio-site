@@ -46,8 +46,8 @@ void main() {
   w = blob(p, c1, 0.27);                       acc += mix(vec3(0.95, 0.45, 0.32), vec3(0.78, 0.20, 0.16), w) * w * 0.95; // coral
   w = blob(p, c2, 0.38 + 0.03 * sin(t * 2.0)); acc += mix(vec3(0.96, 0.78, 0.50), vec3(0.86, 0.52, 0.22), w) * w * 0.80; // gold
   w = blob(p, c3, 0.22);                       acc += mix(vec3(0.88, 0.80, 0.52), vec3(0.74, 0.60, 0.30), w) * w * 0.55; // pale gold
-  w = blob(p, c3 - vec2(0.12, 0.02), 0.10);    acc += mix(vec3(0.40, 0.70, 0.64), vec3(0.18, 0.46, 0.44), w) * w * 0.45; // teal
-  w = blob(p, c4, 0.31);                       acc += mix(vec3(0.82, 0.60, 0.80), vec3(0.62, 0.34, 0.58), w) * w * 0.75; // lavender
+  w = blob(p, c3 - vec2(0.12, 0.02), 0.10);    acc += mix(vec3(0.95, 0.62, 0.40), vec3(0.80, 0.42, 0.20), w) * w * 0.40; // amber
+  w = blob(p, c4, 0.31);                       acc += mix(vec3(0.88, 0.52, 0.56), vec3(0.62, 0.26, 0.30), w) * w * 0.70; // rose
   w = blob(p, c4 + vec2(0.10, 0.04), 0.12);    acc += mix(vec3(0.92, 0.38, 0.30), vec3(0.70, 0.18, 0.16), w) * w * 0.50; // red
   // Soft tone map: overlaps blend instead of blowing out
   acc *= 1.7;

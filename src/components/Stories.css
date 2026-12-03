@@ -10,7 +10,7 @@
 .demo-label { color: var(--ink-3); }
 .demo-foot { color: var(--ink-3); margin: 18px 0 0; }
 .warn { color: var(--coral); }
-.ok { color: #7ddc9a; }
+.ok { color: var(--gold); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* Switch */
@@ -60,7 +60,7 @@
 .check-result { margin: 14px 0 0; color: var(--ink-3); min-height: 18px; transition: color 0.2s; }
 .coral { color: var(--coral); }
 .gold { color: var(--gold); }
-.green { color: #7ddc9a; }
+.green { color: var(--ink); }
 .check-tries { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 28px; }
 .check-tries .mono { color: var(--ink-3); }
 .check-tries button {
