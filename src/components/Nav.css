@@ -50,8 +50,8 @@
 /* Cursive AK, filled with the site's soft gradient */
 .nav-initials {
   display: block;
-  width: 78px;
-  height: 41px;
+  width: 60px;
+  height: 31px;
   background: linear-gradient(90deg, #ffd9a0, #f4a96a);
   -webkit-mask: var(--img) center / contain no-repeat;
   mask: var(--img) center / contain no-repeat;
