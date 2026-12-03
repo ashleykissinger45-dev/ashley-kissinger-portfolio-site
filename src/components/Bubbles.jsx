@@ -4,13 +4,14 @@ import './Bubbles.css';
 
 // Places orbit slowly around an open centre, each labelled with its tag.
 // Hover one: it grows and the rest fade back, while the orbit carries on.
-const FILLS = [
-  'linear-gradient(140deg, #f7a28f, #e2523b)',
-  'linear-gradient(140deg, #f8dca8, #e9a74f)',
-  'linear-gradient(140deg, #9fd8cf, #3f8f86)',
-  'linear-gradient(140deg, #e7c6ee, #a873b6)',
-  'linear-gradient(140deg, #f4e7b4, #c9b25c)',
-  'linear-gradient(140deg, #f3b1a7, #b8475e)',
+// Same colours as the background blobs: [light edge, deep core]
+const ORBS = [
+  ['#f5876a', '#c73329'], // coral
+  ['#f7cf8f', '#d98432'], // gold
+  ['#7cc4b6', '#2b716c'], // teal
+  ['#d9a3d3', '#93508a'], // lavender
+  ['#ead792', '#b8933f'], // pale gold
+  ['#ef7462', '#a92c3a'], // red
 ];
 const SPEED = 0.00012; // radians per ms: one lap in about 50 seconds
 
@@ -83,7 +84,7 @@ function Bubbles() {
             key={p.name}
             ref={(el) => (els.current[i] = el)}
             className={`bubble${active === i ? ' is-focus' : ''}`}
-            style={{ '--z': LAYOUT[i % LAYOUT.length].z, background: p.logo ? '#f4f1ec' : FILLS[i % FILLS.length] }}
+            style={{ '--z': LAYOUT[i % LAYOUT.length].z, '--edge': ORBS[i % ORBS.length][0], '--core': ORBS[i % ORBS.length][1] }}
             onMouseEnter={() => focus(i)}
             onFocus={() => focus(i)}
             onBlur={() => focus(null)}

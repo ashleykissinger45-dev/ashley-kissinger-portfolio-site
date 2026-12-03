@@ -66,6 +66,18 @@ void main() {
 const TAU = Math.PI * 2;
 const SPOTS = [[0.06, 0.86], [0.5, 0.92], [0.94, 0.72], [0.78, 0.14], [0.36, 0.08], [0.62, 0.48]];
 const MODES = {
+  // Hero: colour pooled on the left, right side kept dark for the bubbles
+  left: (t) => {
+    const T = t * 0.11;
+    return [
+      [0.08 + 0.06 * Math.sin(1.3 * T), 0.8 + 0.08 * Math.cos(T), 1.0],
+      [0.3 + 0.07 * Math.cos(0.9 * T), 0.95 + 0.06 * Math.sin(1.1 * T), 0.85],
+      [0.02 + 0.05 * Math.sin(1.7 * T), 0.45 + 0.1 * Math.cos(1.4 * T), 0.7],
+      [0.38 + 0.06 * Math.sin(1.5 * T), 0.12 + 0.06 * Math.cos(1.2 * T), 0.5],
+      [0.14 + 0.07 * Math.cos(1.2 * T), 0.08 + 0.08 * Math.sin(0.8 * T), 1.0],
+      [0.24 + 0.06 * Math.cos(1.6 * T), 0.3 + 0.08 * Math.sin(0.9 * T), 0.45],
+    ];
+  },
   // School: burst out and float all over the screen
   spread: (t) =>
     SPOTS.map(([x, y], i) => [
@@ -205,7 +217,7 @@ function Background() {
     const uShield = u('uShield');
 
     // Sections say where their text sits with data-bg="0.3" (0 left, 1 right)
-    const focus = { x: 0.3, s: 0.8, tx: 0.3, ts: 0.8, mode: 'drift' };
+    const focus = { x: 0.3, s: 0.6, tx: 0.3, ts: 0.6, mode: 'left' };
     const pickSection = () => {
       const mid = window.innerHeight / 2;
       const secs = document.querySelectorAll('[data-bg]');
@@ -231,7 +243,7 @@ function Background() {
 
     const target = { x: 0.5, y: 0.5 };
     const mouse = { x: 0.5, y: 0.5 };
-    const blobs = MODES.drift(0).map((b) => b.slice());
+    const blobs = MODES.left(0).map((b) => b.slice());
     const buf = new Float32Array(18);
     let beam = 0;
     const onMove = (e) => {
