@@ -35,7 +35,7 @@ function Hero() {
           <p className="hero-sub" data-reveal style={{ '--d': '420ms' }}>
             {hero.sub}
           </p>
-          <a href="#stories" className="hero-scroll" data-reveal style={{ '--d': '560ms' }}>
+          <a href="#about" className="hero-scroll" data-reveal style={{ '--d': '560ms' }}>
             See how <span aria-hidden="true">↓</span>
           </a>
         </div>

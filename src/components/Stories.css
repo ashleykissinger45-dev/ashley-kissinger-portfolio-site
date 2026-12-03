@@ -57,7 +57,7 @@
 }
 .check-field input::placeholder { color: rgba(244, 241, 236, 0.22); }
 .check-mark { font-size: 22px; width: 24px; text-align: center; }
-.check-result { margin: 14px 0 0; color: var(--ink-3); min-height: 18px; transition: color 0.2s; }
+.check-result { margin: 14px 0 0; color: var(--ink-3); min-height: 18px; font-size: 15px; font-weight: 500; transition: color 0.2s; }
 .coral { color: var(--coral); }
 .gold { color: var(--gold); }
 .green { color: var(--ink); }

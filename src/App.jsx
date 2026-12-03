@@ -2,12 +2,11 @@ import React, { useEffect } from 'react';
 import Background from './components/Background';
 import Nav from './components/Nav';
 import Hero from './components/Hero';
-import Summit from './components/Summit';
-import { Church, Consent, Freeway, Workshop } from './components/Stories';
-import { About, Contact, Think } from './components/Sections';
+import Journey from './components/Journey';
+import { About, Contact } from './components/Sections';
 
 // Old multi-page links (/work, /about...) land on the matching section.
-const OLD_PATHS = { '/work': 'stories', '/experience': 'stories', '/about': 'about', '/contact': 'contact' };
+const OLD_PATHS = { '/work': 'story', '/experience': 'story', '/about': 'about', '/contact': 'contact' };
 
 function useReveal() {
   useEffect(() => {
@@ -44,14 +43,7 @@ function App() {
       <main>
         <Hero />
         <About />
-        <div id="stories">
-          <Summit />
-          <Consent />
-          <Freeway />
-          <Church />
-          <Workshop />
-        </div>
-        <Think />
+        <Journey />
         <Contact />
       </main>
     </>

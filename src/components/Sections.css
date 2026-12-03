@@ -7,55 +7,6 @@
 }
 .big-title em { color: var(--gold); }
 
-/* How I think */
-.think { padding: clamp(96px, 14vw, 180px) 0; }
-.think-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.think-list li {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) minmax(0, 0.8fr);
-  align-items: baseline;
-  gap: 24px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
-  outline: none;
-}
-.think-n { color: var(--ink-3); transition: color 0.3s; }
-.think-line {
-  font-size: clamp(24px, 3vw, 40px);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  color: var(--ink-2);
-  transition: color 0.3s, transform 0.5s var(--ease);
-}
-.think-proof {
-  color: var(--ink-3);
-  font-size: 16px;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: opacity 0.4s, transform 0.5s var(--ease), color 0.3s;
-}
-.think-list li:hover .think-line,
-.think-list li:focus-visible .think-line { color: var(--ink); transform: translateX(8px); }
-.think-list li:hover .think-n,
-.think-list li:focus-visible .think-n { color: var(--gold); }
-.think-list li:hover .think-proof,
-.think-list li:focus-visible .think-proof { opacity: 1; transform: none; color: var(--ink-2); }
-
-.think-quote {
-  margin: 96px 0 0;
-  text-align: center;
-  font-size: clamp(28px, 4vw, 52px);
-  line-height: 1.4;
-}
-.think-quote .script {
-  background: linear-gradient(90deg, #ffd9a0, #f4a96a);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-size: 0.8em;
-}
-
 /* About */
 .about {
   display: grid;
@@ -91,17 +42,9 @@
 .about-text .big-title { margin-bottom: 32px; }
 .about-body { margin: 0 0 18px; font-size: 19px; color: var(--ink-2); max-width: 560px; }
 .about-body:first-of-type { color: var(--ink); }
-.creds { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--line); max-width: 560px; }
-.creds li {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
-  color: var(--ink-2);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.creds li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.creds { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; font-size: 14px; color: var(--ink-3); }
+.creds span { display: inline-flex; align-items: center; gap: 8px; }
+.creds span::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 
 /* Contact */
 .contact { padding: clamp(96px, 12vw, 160px) 0 0; }
@@ -179,8 +122,6 @@
 .footer a:hover { color: var(--ink); }
 
 @media (max-width: 900px) {
-  .think-list li { grid-template-columns: 40px 1fr; }
-  .think-proof { grid-column: 2; opacity: 1; transform: none; color: var(--ink-2); }
   .about,
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .about-photo { max-width: 260px; }

@@ -3,8 +3,7 @@ import './Nav.css';
 
 const LINKS = [
   ['About', '#about'],
-  ['Stories', '#stories'],
-  ['How I think', '#think'],
+  ['My story', '#story'],
 ];
 
 function Nav() {

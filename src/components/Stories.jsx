@@ -1,47 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { church, consent, freeway, workshop } from '../content';
-import StoryShell from './StoryShell';
+import { church, freeway } from '../content';
 import './Stories.css';
 
-/* 02 · Flip the public directory off */
-function Directory() {
-  const [open, setOpen] = useState(true);
-  return (
-    <div className={`dir${open ? ' is-open' : ' is-off'}`}>
-      <div className="demo-head">
-        <span className="mono demo-label">{open ? 'Attendee directory · flip it off →' : 'Attendee directory'}</span>
-        <button className="switch" role="switch" aria-checked={open} onClick={() => setOpen((o) => !o)}>
-          <span className="mono">{open ? 'Public' : 'Off'}</span>
-          <span className="switch-track">
-            <span className="switch-knob" />
-          </span>
-        </button>
-      </div>
-      <ul className="dir-list">
-        {consent.people.map((p) => (
-          <li key={p}>
-            <span>{p}</span>
-            <span className="mono dir-mail">{p.split(' ')[1].toLowerCase()}@•••••.com</span>
-          </li>
-        ))}
-      </ul>
-      <p className="mono demo-foot">
-        {open ? (
-          <>
-            <span className="warn">●</span> Anyone with the link · indexed by search
-          </>
-        ) : (
-          <>
-            <span className="ok">●</span> Shut off same day · 9 fixes assigned · 80 asked for consent
-          </>
-        )}
-      </p>
-    </div>
-  );
-}
-
 /* 03 · Duplicate checker */
-function Checker() {
+export function Checker() {
   const [q, setQ] = useState('');
   const name = q.trim().toLowerCase();
   const hit = freeway.master.find((m) => m.toLowerCase() === name);
@@ -85,7 +47,7 @@ function Checker() {
 }
 
 /* 04 · Drag to wipe from the paper version to the new one */
-function BeforeAfter() {
+export function BeforeAfter() {
   const [pos, setPos] = useState(50);
   const list = (items, cls, label) => (
     <div className={`wipe-layer ${cls}`}>
@@ -121,7 +83,7 @@ function BeforeAfter() {
 }
 
 /* 05 · Count up when it scrolls into view */
-function Counter({ to, from = 0, prefix = '', suffix = '', label }) {
+export function Counter({ to, from = 0, prefix = '', suffix = '', label }) {
   const ref = useRef(null);
   const [n, setN] = useState(from);
   useEffect(() => {
@@ -149,41 +111,5 @@ function Counter({ to, from = 0, prefix = '', suffix = '', label }) {
       </span>
       <span className="mono stat-l">{label}</span>
     </div>
-  );
-}
-
-export function Consent() {
-  return (
-    <StoryShell data={consent} layout="center" className="consent">
-      <Directory />
-    </StoryShell>
-  );
-}
-
-export function Freeway() {
-  return (
-    <StoryShell data={freeway}>
-      <Checker />
-    </StoryShell>
-  );
-}
-
-export function Church() {
-  return (
-    <StoryShell data={church} layout="stack">
-      <BeforeAfter />
-    </StoryShell>
-  );
-}
-
-export function Workshop() {
-  return (
-    <StoryShell data={workshop} layout="center" className="workshop">
-      <div className="stats">
-        {workshop.stats.map((s) => (
-          <Counter key={s.label} {...s} />
-        ))}
-      </div>
-    </StoryShell>
   );
 }

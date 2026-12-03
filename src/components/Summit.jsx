@@ -1,12 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { summit } from '../content';
-import StoryShell from './StoryShell';
 import './Summit.css';
 
 const STEP_MS = 150;
 
 // One big counter, 15 dots that fill in, and the real finds underneath.
-function Audit() {
+export function Audit() {
   const [found, setFound] = useState(0);
   const [state, setState] = useState('idle'); // idle | running | done
   const timer = useRef(null);
@@ -65,13 +64,3 @@ function Audit() {
     </div>
   );
 }
-
-function Summit() {
-  return (
-    <StoryShell data={summit} layout="stack">
-      <Audit />
-    </StoryShell>
-  );
-}
-
-export default Summit;

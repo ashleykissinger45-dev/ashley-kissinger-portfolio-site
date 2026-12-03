@@ -1,28 +1,6 @@
 import React, { useState } from 'react';
-import { about, contact, profile, think } from '../content';
+import { about, contact, profile } from '../content';
 import './Sections.css';
-
-export function Think() {
-  return (
-    <section className="think wrap" id="think">
-      <h2 className="big-title" data-reveal>
-        {think.title[0]} <em className="script">{think.title[1]}</em>
-      </h2>
-      <ol className="think-list">
-        {think.items.map((it, i) => (
-          <li key={it.line} data-reveal style={{ '--d': `${i * 80}ms` }} tabIndex={0}>
-            <span className="mono think-n">{String(i + 1).padStart(2, '0')}</span>
-            <span className="think-line">{it.line}</span>
-            <span className="think-proof">{it.proof}</span>
-          </li>
-        ))}
-      </ol>
-      <blockquote className="think-quote" data-reveal>
-        <span className="script">“{think.quote}”</span>
-      </blockquote>
-    </section>
-  );
-}
 
 export function About() {
   return (
@@ -40,11 +18,11 @@ export function About() {
             {p}
           </p>
         ))}
-        <ul className="creds" data-reveal style={{ '--d': '260ms' }}>
+        <p className="creds" data-reveal style={{ '--d': '260ms' }}>
           {about.creds.map((c) => (
-            <li key={c}>{c}</li>
+            <span key={c}>{c}</span>
           ))}
-        </ul>
+        </p>
       </div>
     </section>
   );
