@@ -6,6 +6,17 @@ import './Bubbles.css';
 // Hover one: the orbit pauses, that bubble grows, the rest fade back.
 const SPEED = 0.00012; // radians per ms: one lap in about 50 seconds
 
+// Loose, Apple Watch-style scatter: each bubble has its own distance,
+// nudge and size, checked so none of them ever touch.
+const LAYOUT = [
+  { r: 0.86, a: 0, z: 1.0 },
+  { r: 1.18, a: 8, z: 0.86 },
+  { r: 0.92, a: -6, z: 1.08 },
+  { r: 1.22, a: 10, z: 0.9 },
+  { r: 0.88, a: -8, z: 0.96 },
+  { r: 1.12, a: 4, z: 0.84 },
+];
+
 function Bubbles() {
   const ringRef = useRef(null);
   const els = useRef([]);
@@ -22,9 +33,12 @@ function Bubbles() {
     const place = () => {
       els.current.forEach((el, i) => {
         if (!el) return;
-        const a = angle + (i / places.length) * Math.PI * 2 - Math.PI / 2;
-        el.style.setProperty('--x', Math.cos(a).toFixed(4));
-        el.style.setProperty('--y', Math.sin(a).toFixed(4));
+        const L = LAYOUT[i % LAYOUT.length];
+        const t = performance.now() * 0.0005 + i * 1.7; // each drifts on its own rhythm
+        const r = L.r + 0.025 * Math.sin(t);
+        const a = angle + (i / places.length) * Math.PI * 2 - Math.PI / 2 + (L.a * Math.PI) / 180 + 0.03 * Math.cos(t * 0.8);
+        el.style.setProperty('--x', (Math.cos(a) * r).toFixed(4));
+        el.style.setProperty('--y', (Math.sin(a) * r).toFixed(4));
       });
     };
     const frame = (t) => {
@@ -61,7 +75,6 @@ function Bubbles() {
   return (
     <div className="bubbles">
       <div className={`bubbles-ring${active !== null ? ' has-focus' : ''}`} ref={ringRef} onMouseLeave={() => focus(null)}>
-        <span className="orbit-path" aria-hidden="true" />
         <button
           className={`bubble bubble-me${active === -1 ? ' is-focus' : ''}`}
           onMouseEnter={() => focus(-1)}
@@ -76,6 +89,7 @@ function Bubbles() {
             key={p.name}
             ref={(el) => (els.current[i] = el)}
             className={`bubble${active === i ? ' is-focus' : ''}`}
+            style={{ '--z': LAYOUT[i % LAYOUT.length].z }}
             onMouseEnter={() => focus(i)}
             onFocus={() => focus(i)}
             onBlur={() => focus(null)}
