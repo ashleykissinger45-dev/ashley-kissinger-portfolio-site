@@ -4,8 +4,15 @@ import './Bubbles.css';
 
 // Places orbit slowly around an open centre, each labelled with its tag.
 // Hover one: it grows and the rest fade back, while the orbit carries on.
-// One background colour per bubble, soft like the blobs behind it
-const ORBS = ['#e8654a', '#e9a752', '#3f9a8e', '#a86aa8', '#d6b45e', '#c9434a'];
+// Same colours as the background blobs: [light edge, deep core]
+const ORBS = [
+  ['#f5876a', '#c73329'], // coral
+  ['#f7cf8f', '#d98432'], // gold
+  ['#7cc4b6', '#2b716c'], // teal
+  ['#d9a3d3', '#93508a'], // lavender
+  ['#ead792', '#b8933f'], // pale gold
+  ['#ef7462', '#a92c3a'], // red
+];
 const SPEED = 0.00012; // radians per ms: one lap in about 50 seconds
 
 // Loose, Apple Watch-style scatter: each bubble has its own distance,
@@ -77,7 +84,7 @@ function Bubbles() {
             key={p.name}
             ref={(el) => (els.current[i] = el)}
             className={`bubble${active === i ? ' is-focus' : ''}`}
-            style={{ '--z': LAYOUT[i % LAYOUT.length].z, '--a': ORBS[i % ORBS.length] }}
+            style={{ '--z': LAYOUT[i % LAYOUT.length].z, '--edge': ORBS[i % ORBS.length][0], '--core': ORBS[i % ORBS.length][1] }}
             onMouseEnter={() => focus(i)}
             onFocus={() => focus(i)}
             onBlur={() => focus(null)}
