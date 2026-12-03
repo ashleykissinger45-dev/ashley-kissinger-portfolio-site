@@ -4,8 +4,14 @@ import './Bubbles.css';
 
 // Places orbit slowly around an open centre, each labelled with its tag.
 // Hover one: it grows and the rest fade back, while the orbit carries on.
-// Glow colour under each glass bubble
-const GLOWS = ['#f0674f', '#f2a54a', '#4fb3a6', '#b07cc4', '#e4c66a', '#d0566e'];
+const FILLS = [
+  'linear-gradient(140deg, #f7a28f, #e2523b)',
+  'linear-gradient(140deg, #f8dca8, #e9a74f)',
+  'linear-gradient(140deg, #9fd8cf, #3f8f86)',
+  'linear-gradient(140deg, #e7c6ee, #a873b6)',
+  'linear-gradient(140deg, #f4e7b4, #c9b25c)',
+  'linear-gradient(140deg, #f3b1a7, #b8475e)',
+];
 const SPEED = 0.00012; // radians per ms: one lap in about 50 seconds
 
 // Loose, Apple Watch-style scatter: each bubble has its own distance,
@@ -77,23 +83,24 @@ function Bubbles() {
             key={p.name}
             ref={(el) => (els.current[i] = el)}
             className={`bubble${active === i ? ' is-focus' : ''}`}
-            style={{ '--z': LAYOUT[i % LAYOUT.length].z, '--c': GLOWS[i % GLOWS.length] }}
+            style={{ '--z': LAYOUT[i % LAYOUT.length].z, background: p.logo ? '#f4f1ec' : FILLS[i % FILLS.length] }}
             onMouseEnter={() => focus(i)}
             onFocus={() => focus(i)}
             onBlur={() => focus(null)}
             aria-label={`${p.name}, ${p.tag}`}
           >
             {p.logo ? <img src={p.logo} alt="" className="bubble-logo" /> : <span className="bubble-name">{p.short || p.name}</span>}
+            <span className="bubble-tag">{p.tag}</span>
           </button>
         ))}
       </div>
       <p className="bubbles-caption" aria-live="polite">
         {shown ? (
           <>
-            <strong>{shown.name}</strong> <span className="bubbles-tag" style={{ '--c': GLOWS[active % GLOWS.length] }}>{shown.tag}</span>
+            <strong>{shown.name}</strong> <span>{shown.tag}</span>
           </>
         ) : (
-          <span>Places I’ve worked with · hover one</span>
+          <span>Places I’ve worked with</span>
         )}
       </p>
     </div>
