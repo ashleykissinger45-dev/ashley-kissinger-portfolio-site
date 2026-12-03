@@ -39,12 +39,19 @@ void main() {
   c2 = mix(c2, m, 0.10);
   c3 = mix(c3, m, 0.05);
 
-  col += vec3(0.93, 0.33, 0.24) * blob(p, c1, 0.27) * 1.05;                  // coral
-  col += vec3(0.95, 0.74, 0.45) * blob(p, c2, 0.38 + 0.03 * sin(t * 2.0)) * 0.85; // gold
-  col += vec3(0.86, 0.80, 0.52) * blob(p, c3, 0.22) * 0.6;                  // pale gold
-  col += vec3(0.30, 0.62, 0.58) * blob(p, c3 - vec2(0.12, 0.02), 0.10) * 0.45; // teal
-  col += vec3(0.78, 0.55, 0.78) * blob(p, c4, 0.31) * 0.80;                  // lavender
-  col += vec3(0.90, 0.30, 0.25) * blob(p, c4 + vec2(0.10, 0.04), 0.12) * 0.50; // red
+  // Each blob shifts from a lighter edge tone to a deeper, richer core,
+  // so the middle never washes out to white.
+  vec3 acc = vec3(0.0);
+  float w;
+  w = blob(p, c1, 0.27);                       acc += mix(vec3(0.95, 0.45, 0.32), vec3(0.78, 0.20, 0.16), w) * w * 0.95; // coral
+  w = blob(p, c2, 0.38 + 0.03 * sin(t * 2.0)); acc += mix(vec3(0.96, 0.78, 0.50), vec3(0.86, 0.52, 0.22), w) * w * 0.80; // gold
+  w = blob(p, c3, 0.22);                       acc += mix(vec3(0.88, 0.80, 0.52), vec3(0.74, 0.60, 0.30), w) * w * 0.55; // pale gold
+  w = blob(p, c3 - vec2(0.12, 0.02), 0.10);    acc += mix(vec3(0.40, 0.70, 0.64), vec3(0.18, 0.46, 0.44), w) * w * 0.45; // teal
+  w = blob(p, c4, 0.31);                       acc += mix(vec3(0.82, 0.60, 0.80), vec3(0.62, 0.34, 0.58), w) * w * 0.75; // lavender
+  w = blob(p, c4 + vec2(0.10, 0.04), 0.12);    acc += mix(vec3(0.92, 0.38, 0.30), vec3(0.70, 0.18, 0.16), w) * w * 0.50; // red
+  // Soft tone map: overlaps blend instead of blowing out
+  acc *= 1.7;
+  col += acc / (1.0 + acc * 0.55);
 
   // Dither so the soft gradients never show colour bands
   float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
