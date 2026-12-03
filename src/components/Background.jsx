@@ -46,7 +46,7 @@ void main() {
 
   // Soft scan beam
   float bx = uv.x - uBeamX;
-  acc += vec3(1.0, 0.85, 0.62) * exp(-(bx * bx) / 0.0012) * uBeam * 0.2 * smoothstep(0.05, 0.4, uv.y) * smoothstep(0.95, 0.6, uv.y);
+  acc += vec3(1.0, 0.85, 0.62) * exp(-(bx * bx) / 0.0012) * uBeam * 0.35 * smoothstep(0.05, 0.4, uv.y) * smoothstep(0.95, 0.6, uv.y);
 
   acc *= 1.7;
   col += acc / (1.0 + acc * 0.55);
@@ -126,7 +126,7 @@ const MODES = {
   scan: (t, vx) =>
     [0, 1, 2, 3, 4, 5].map((i) =>
       i === 2
-        ? [vx + 0.22 * Math.sin(t * 0.4), 0.5, 0.6]
+        ? [vx + 0.24 * Math.sin(t * 0.7), 0.5, 0.75]
         : [vx - 0.24 + [0, 1, 0, 2, 3, 4][i] * 0.12, 0.5 + 0.05 * Math.sin(t * 0.8 + i), 0.38],
     ),
   // Job app: a ranked list, biggest at the top
