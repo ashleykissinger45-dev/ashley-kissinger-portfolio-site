@@ -118,7 +118,7 @@ function Summit() {
           <span className="mono story-role">{summit.role}</span>
         </div>
         <h2 className="story-title" data-reveal style={{ '--d': '80ms' }}>
-          {summit.title[0]} <em className="serif">{summit.title[1]}</em>
+          {summit.title[0]} <em className="script">{summit.title[1]}</em>
         </h2>
         <p className="story-body" data-reveal style={{ '--d': '160ms' }}>
           {summit.body}

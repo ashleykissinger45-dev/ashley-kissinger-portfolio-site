@@ -21,12 +21,6 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(14, 13, 13, 0.35);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 .pulse {
   width: 7px;
@@ -50,9 +44,7 @@
 }
 .hero-title .line { display: block; }
 .hero-accent {
-  font-size: 1.08em;
-  letter-spacing: -0.03em;
-  padding-right: 0.06em;
+  padding: 0 0.12em 0 0.04em;
   background: radial-gradient(circle at var(--mx) var(--my), var(--gold), var(--coral) 35%, var(--lav) 70%, var(--ink) 100%);
   background-size: 100% 100%;
   -webkit-background-clip: text;
@@ -124,14 +116,11 @@
 .place-tag {
   font-size: 10px;
   color: var(--ink-3);
-  padding: 2px 7px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  transition: color 0.25s, border-color 0.25s;
+  transition: color 0.25s;
 }
 .place:hover .place-name { color: var(--ink); }
 .place:hover img { opacity: 1; filter: none; }
-.place:hover .place-tag { color: var(--gold); border-color: rgba(242, 194, 122, 0.4); }
+.place:hover .place-tag { color: var(--gold); }
 
 @media (max-width: 720px) {
   .hero-title { font-size: 17.5vw; }

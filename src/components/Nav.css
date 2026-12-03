@@ -1,57 +1,51 @@
 .nav {
   position: fixed;
-  top: 16px;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 50;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.nav.scrolled {
+  background: rgba(9, 9, 9, 0.72);
+  border-color: var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 .nav-inner {
-  pointer-events: auto;
+  width: var(--wrap);
+  margin-inline: auto;
+  height: 64px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 6px 6px 16px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  transition: background 0.4s var(--ease), border-color 0.4s var(--ease), backdrop-filter 0.4s;
-}
-.nav.scrolled .nav-inner {
-  background: rgba(14, 13, 13, 0.6);
-  border-color: var(--line);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  gap: 32px;
 }
 .nav-mark {
   font-weight: 600;
   letter-spacing: -0.02em;
-  margin-right: 12px;
   display: flex;
   align-items: center;
   gap: 4px;
+  margin-right: auto;
 }
 .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
-.nav-links { display: flex; gap: 2px; }
+.nav-links { display: flex; gap: 28px; }
 .nav-links a,
 .nav-cta {
   font-size: 14px;
-  padding: 8px 14px;
-  border-radius: 999px;
   color: var(--ink-2);
-  transition: color 0.2s, background 0.2s;
+  transition: color 0.2s;
 }
-.nav-links a:hover { color: var(--ink); background: rgba(244, 241, 236, 0.07); }
+.nav-links a:hover { color: var(--ink); }
 .nav-cta {
-  color: #111;
-  background: var(--ink);
+  color: var(--ink);
   font-weight: 500;
-  margin-left: 6px;
+  padding: 4px 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
 }
-.nav-cta:hover { background: var(--gold); }
+.nav-cta:hover { color: var(--gold); }
 
 @media (max-width: 640px) {
   .nav-links { display: none; }
-  .nav-inner { gap: 4px; }
 }

@@ -43,7 +43,7 @@ function Hero() {
 
         <h1 className="hero-title">
           <span className="line" data-reveal style={{ '--d': '120ms' }}>
-            {hero.lead} <em className="serif hero-accent">{hero.accent}</em>
+            {hero.lead} <em className="script hero-accent">{hero.accent}</em>
           </span>
           <span className="line" data-reveal style={{ '--d': '240ms' }}>
             {hero.tail}

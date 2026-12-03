@@ -17,12 +17,7 @@
   color: var(--ink-2);
   margin-bottom: 24px;
 }
-.story-n {
-  color: #111;
-  background: var(--gold);
-  padding: 2px 7px;
-  border-radius: 4px;
-}
+.story-n { color: var(--gold); }
 .story-role { color: var(--ink-3); }
 
 .story-title {
@@ -32,45 +27,35 @@
   font-weight: 500;
   letter-spacing: -0.045em;
 }
-.story-title em { font-size: 1.06em; color: var(--gold); }
+.story-title em { color: var(--gold); }
 
 .story-body { margin: 0 0 16px; color: var(--ink-2); font-size: 18px; max-width: 460px; }
 .story-after { color: var(--ink); }
 
-/* Glass panel every demo sits in */
-.panel {
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  backdrop-filter: blur(20px) saturate(1.3);
-  -webkit-backdrop-filter: blur(20px) saturate(1.3);
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.btn-run {
+/* Text buttons: no boxes, just an underline that draws in */
+.btn-run,
+.btn-ghost {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   border: 0;
-  border-radius: 999px;
-  padding: 11px 18px;
-  background: var(--ink);
-  color: #111;
-  font-size: 14px;
+  padding: 6px 0;
+  background: none;
+  font-size: 15px;
   font-weight: 500;
-  transition: background 0.2s, transform 0.2s var(--ease);
+  color: var(--ink);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: color 0.2s, background-size 0.4s var(--ease);
 }
-.btn-run:hover:not(:disabled) { background: var(--gold); transform: translateX(2px); }
-.btn-run:disabled { opacity: 0.6; cursor: progress; }
-.btn-ghost {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink-2);
-  border-radius: 999px;
-  padding: 9px 16px;
-  transition: color 0.2s, border-color 0.2s;
-}
-.btn-ghost:hover { color: var(--ink); border-color: var(--ink-3); }
+.btn-run span { transition: transform 0.3s var(--ease); }
+.btn-run:hover:not(:disabled) { color: var(--gold); }
+.btn-run:hover:not(:disabled) span { transform: translateX(4px); }
+.btn-run:disabled { color: var(--ink-3); cursor: progress; background-size: 0 1px; }
+.btn-ghost { color: var(--ink-3); font-size: 12px; }
+.btn-ghost:hover { color: var(--ink); }
 
 @media (max-width: 900px) {
   .story, .story.flip { grid-template-columns: 1fr; }
