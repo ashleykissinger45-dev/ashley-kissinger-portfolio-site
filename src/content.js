@@ -3,7 +3,7 @@
 export const profile = {
   name: 'Ashley Kissinger',
   location: 'Phoenix, AZ',
-  status: 'Open to AI implementation & ops roles',
+  status: 'Open to AI & operations roles',
   email: 'ashleykissinger45@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ashleykissinger',
 };
@@ -136,5 +136,5 @@ export const chapters = [
 
 export const contact = {
   title: ['The next chapter?', 'Let’s talk.'],
-  sub: 'Hiring for AI or ops? I’d love to hear about it.',
+  sub: 'Hiring for AI or operations? I’d love to hear about it.',
 };
