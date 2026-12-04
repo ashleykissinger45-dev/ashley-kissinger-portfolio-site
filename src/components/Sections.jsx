@@ -1,49 +1,26 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { about, contact, placeGroups, profile } from '../content';
-import { useInView } from './Visuals';
 import './Sections.css';
 
-// Where I've been, grouped into work, volunteer and school. A highlight
-// steps through each place on its own; hovering one takes over.
-const PLACES = placeGroups.flatMap((g) => g.items);
-
+// Where I've been, grouped into work, volunteer and school.
+// Hovering a place lights it up in its group's colour.
 function Worked() {
-  const ref = useRef(null);
-  const seen = useInView(ref, 0.4);
-  const [active, setActive] = useState(0);
-  const [held, setHeld] = useState(false);
-  useEffect(() => {
-    if (!seen || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = setInterval(() => setActive((a) => (a + 1) % PLACES.length), 1700);
-    return () => clearInterval(id);
-  }, [seen, held]);
-
   return (
-    <div className="worked" ref={ref} onMouseLeave={() => setHeld(false)}>
+    <div className="worked">
       {placeGroups.map((g, gi) => (
         <div key={g.kind} className={`worked-group k-${g.kind.toLowerCase()}`} data-reveal style={{ '--d': `${300 + gi * 90}ms` }}>
           <p className="worked-kind">{g.kind}</p>
           <ul className="worked-list">
-            {g.items.map((p) => {
-              const i = PLACES.indexOf(p);
-              return (
-                <li
-                  key={p.name}
-                  data-on={i === active || undefined}
-                  onMouseEnter={() => {
-                    setActive(i);
-                    setHeld(true);
-                  }}
-                >
-                  <a className="worked-link" href={p.url} target="_blank" rel="noopener noreferrer">
-                    <span className="worked-name">{p.name}</span>
-                    <span className="worked-go" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
+            {g.items.map((p) => (
+              <li key={p.name}>
+                <a className="worked-link" href={p.url} target="_blank" rel="noopener noreferrer">
+                  <span className="worked-name">{p.name}</span>
+                  <span className="worked-go" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       ))}
