@@ -32,10 +32,6 @@ export const placeGroups = [
       { name: 'ASU PM Network', url: 'https://tech.asu.edu/initiatives/pmn' },
     ],
   },
-  {
-    kind: 'School',
-    items: [{ name: 'Grand Canyon University', url: 'https://www.gcu.edu' }],
-  },
 ];
 
 export const summit = {
