@@ -6,7 +6,6 @@ export const profile = {
   status: 'Open to AI implementation & ops roles',
   email: 'ashleykissinger45@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ashleykissinger',
-  github: 'https://github.com/ashleykissinger45-dev',
 };
 
 export const hero = {
@@ -137,6 +136,5 @@ export const chapters = [
 
 export const contact = {
   title: ['The next chapter?', 'Let’s talk.'],
-  sub: 'AI implementation, ops, or a messy process you want fixed. I reply within a day.',
-  formspree: 'xgobaoqn',
+  sub: 'Hiring for AI or ops? I’d love to hear about it.',
 };
