@@ -60,3 +60,9 @@
   .chapter-visual .stat-n { font-size: 34vw; }
 }
 @media (max-width: 900px) { .journey { padding-top: 0; } }
+
+/* Same space between every section: two halves of --half meet at each seam */
+:root { --half: 228px; }
+@media (max-width: 900px) { :root { --half: 124px; } }
+.journey { padding-top: 0; }
+.chapter, .chapter.flip { min-height: 0; padding: var(--half) 0; }

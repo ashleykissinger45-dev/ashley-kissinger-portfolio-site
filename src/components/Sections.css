@@ -190,3 +190,11 @@
   .contact { min-height: 0; padding-top: 104px; }
   .contact-main { flex: none; }
 }
+/* Same space between every section (see --half in Journey.css).
+   Top of About allows for the empty space at the bottom of the hero. */
+.about { min-height: 0; padding: calc(var(--half) * 2 - 128px) 0 var(--half); }
+.contact { padding-top: var(--half); }
+.contact-main { flex: none; }
+@media (max-width: 900px) {
+  .about { padding: calc(var(--half) * 2 - 138px) 0 var(--half); }
+}
