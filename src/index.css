@@ -127,25 +127,30 @@ img { display: block; max-width: 100%; }
   100% { left: 100%; opacity: 0; }
 }
 
-/* My own tool — spiral: words spin in from small */
-[data-fx='spiral'] .wi,
-[data-fx='spiral'] em {
+/* My own tool — focus: letters start spaced wide apart and pull into place */
+[data-fx='focus'] .wi,
+[data-fx='focus'] em {
   opacity: 0;
-  transform: rotate(-110deg) scale(0.3);
-  transform-origin: 50% 50%;
-  --dur: 1.4s;
-  --stagger: 110ms;
+  filter: blur(8px);
+  letter-spacing: 0.45em;
+  transition-property: transform, opacity, filter, letter-spacing;
+  transition-duration: 1.5s, 1s, 1.2s, 1.5s;
+  transition-timing-function: var(--ease);
+  --stagger: 60ms;
 }
+[data-fx='focus'] em { white-space: nowrap; }
+[data-fx='focus'].in .wi { letter-spacing: inherit; }
+[data-fx='focus'].in em { letter-spacing: 0; }
 
-/* Now — orbit: words swing in along an arc */
-[data-fx='orbit'] .wi,
-[data-fx='orbit'] em {
+/* Now — glow: the headline lights up out of a soft gold glow */
+[data-fx='glow'] .wi,
+[data-fx='glow'] em {
   opacity: 0;
-  transform: rotate(-28deg);
-  transform-origin: 50% 400%;
-  --dur: 1.5s;
-  --stagger: 100ms;
+  filter: blur(10px) brightness(2.2) drop-shadow(0 0 18px rgba(255, 210, 150, 0.9));
+  --dur: 1.6s;
+  --stagger: 150ms;
 }
+[data-fx='glow'] .wi, [data-fx='glow'] em { transition-duration: 1.6s; }
 
 /* Contact — breathe: the headline breathes in from big and soft */
 [data-fx='breathe'] .wi,
@@ -163,8 +168,8 @@ img { display: block; max-width: 100%; }
 [data-reveal='blur'][data-fx='wave'] { transform: translateY(70px); transition-timing-function: var(--ease), cubic-bezier(0.34, 1.5, 0.64, 1), var(--ease), var(--ease); }
 [data-reveal='blur'][data-fx='scan'] { opacity: 1; clip-path: inset(-10% 100% -10% -10%); transition-duration: 0s, 0s, 0s, 1.4s; transition-delay: 500ms; }
 [data-reveal='blur'][data-fx='scan'].in { clip-path: inset(-50% -50% -50% -50%); }
-[data-reveal='blur'][data-fx='spiral'] { filter: blur(10px); transform: rotate(-20deg) scale(0.75); }
-[data-reveal='blur'][data-fx='orbit'] { filter: blur(8px); transform: rotate(14deg); transform-origin: 50% 260%; }
+[data-reveal='blur'][data-fx='focus'] { filter: blur(18px); transform: scale(1.06); }
+[data-reveal='blur'][data-fx='glow'] { filter: blur(10px) brightness(2); transition-duration: 1.6s; }
 [data-reveal='blur'].in { filter: none; transform: none; }
 
 /* Photo opens from the centre */

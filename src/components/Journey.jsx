@@ -21,8 +21,8 @@ const FX = {
   school: ['spread', 'spread'],
   building: ['wave', 'wave'],
   summit: ['scan', 'scan'],
-  jobs: ['spiral', 'spiral'],
-  now: ['orbit', 'orbit'],
+  jobs: ['focus', 'focus'],
+  now: ['glow', 'glow'],
 };
 
 const BG_MODES = { school: 'spread', building: 'wave', summit: 'scan', jobs: 'spiral', now: 'orbit' };
