@@ -20,11 +20,10 @@ export const hero = {
 // About section: where I've worked, with a simple title for each.
 // Add `url` to make a name a link.
 export const places = [
-  { name: 'Freeway', tag: 'Contract' },
+  { name: 'Freeway', tag: 'Contract', url: 'https://freewayphx.com' },
   { name: 'Compass Digital Strategies', tag: 'Contract', url: 'https://compassdigitalstrategies.com' },
-  { name: 'ICT', tag: 'Web design' },
   { name: 'PMI Arizona', tag: 'Volunteer', url: 'https://pmiaz.org' },
-  { name: 'ASU PM Network', tag: 'Volunteer' },
+  { name: 'ASU PM Network', tag: 'Volunteer', url: 'https://tech.asu.edu/initiatives/pmn' },
   { name: 'Grand Canyon University', tag: 'Graduate', url: 'https://www.gcu.edu' },
 ];
 
