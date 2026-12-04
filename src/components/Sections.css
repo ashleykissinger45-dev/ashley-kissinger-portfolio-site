@@ -87,19 +87,24 @@
 .worked-link:hover, .worked-link:focus-visible { transform: translateX(6px); }
 .worked-link:hover .worked-go, .worked-link:focus-visible .worked-go { opacity: 1; transform: none; }
 
-/* Contact: one clear action, centred */
+/* Contact: headline left, ways to reach me right */
 .contact {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
   padding: 120px 0 0;
 }
+.contact-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: end;
+  align-content: center;
+}
 .contact-title {
-  margin: 0 0 28px;
-  font-size: clamp(48px, 8vw, 124px);
+  margin: 0;
+  font-size: clamp(48px, 7.4vw, 116px);
   line-height: 0.95;
   font-weight: 500;
   letter-spacing: -0.055em;
@@ -114,33 +119,37 @@
   padding: 0.24em 0.14em 0.24em 0.2em;
   margin: -0.24em -0.04em -0.24em -0.2em;
 }
-.contact-sub { margin: 0 0 48px; font-size: 20px; color: var(--ink-2); }
-.contact-actions { display: flex; flex-direction: column; align-items: center; }
+.contact-side { padding-bottom: 0.6em; }
+.contact-sub { margin: 0 0 22px; font-size: 19px; color: var(--ink-2); }
 .contact-email {
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: clamp(24px, 3.4vw, 44px);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: clamp(22px, 2.2vw, 30px);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
+}
+.contact-email-text {
   background: linear-gradient(90deg, #ffd9a0, #f4a96a) 0 0 / 0% 100% no-repeat, linear-gradient(var(--ink), var(--ink));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   transition: background-size 0.7s var(--ease);
 }
-.contact-email:hover,
-.contact-email:focus-visible { background-size: 100% 100%, auto; }
-.contact-note { margin: 10px 0 36px; font-size: 14px; color: var(--ink-3); min-height: 1.4em; }
-.contact-note a { color: var(--ink-2); transition: color 0.2s; }
-.contact-note a:hover { color: var(--gold); }
-.contact-copied { color: var(--gold); }
-.contact-linkedin { font-size: 18px; color: var(--ink-2); transition: color 0.3s; }
-.contact-linkedin span { display: inline-block; transition: transform 0.3s var(--ease); }
-.contact-linkedin:hover { color: var(--gold); }
-.contact-linkedin:hover span { transform: translate(2px, -2px); }
+.contact-arrow { color: var(--gold); transition: transform 0.4s var(--ease); }
+.contact-email:hover .contact-email-text,
+.contact-email:focus-visible .contact-email-text { background-size: 100% 100%, auto; }
+.contact-email:hover .contact-arrow { transform: translateX(6px); }
+.contact-more { display: flex; gap: 28px; margin-top: 20px; font-size: 15px; }
+.contact-more a,
+.contact-copy { color: var(--ink-3); transition: color 0.25s; }
+.contact-copy { background: none; border: 0; padding: 0; font: inherit; }
+.contact-more a:hover,
+.contact-copy:hover { color: var(--gold); }
+@media (max-width: 900px) {
+  .contact-main { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
 
 .footer {
   align-self: stretch;
@@ -152,7 +161,6 @@
   padding: 80px 0 32px;
   font-size: 14px;
   color: var(--ink-3);
-  text-align: left;
 }
 .footer a { transition: color 0.2s; }
 .footer a:hover { color: var(--ink); }

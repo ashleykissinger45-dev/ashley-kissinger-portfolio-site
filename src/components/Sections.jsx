@@ -59,37 +59,37 @@ export function About() {
 export function Contact() {
   const [copied, setCopied] = useState(false);
 
-  // Clicking the email copies it (works the same for everyone)
   const copy = () => {
     if (navigator.clipboard) navigator.clipboard.writeText(profile.email).catch(() => {});
     setCopied(true);
-    setTimeout(() => setCopied(false), 2200);
+    setTimeout(() => setCopied(false), 2000);
   };
 
+  // Split layout (headline left, ways to reach me right) so the ending
+  // doesn't mirror the centred hero
   return (
-    <section className="contact wrap" id="contact" data-bg="0.5" data-shield="0.9" data-mode="breathe">
-      <h2 className="contact-title" data-reveal="write" data-fx="breathe" style={{ '--n': wordCount(contact.title[0]) + 1 }}>
-        <Rise text={contact.title[0]} /> <em className="script" style={{ '--i': wordCount(contact.title[0]) }}>{contact.title[1]}</em>
-      </h2>
-      <p className="contact-sub" data-reveal style={{ '--d': '500ms' }}>
-        {contact.sub}
-      </p>
-      <div className="contact-actions" data-reveal style={{ '--d': '650ms' }}>
-        <button type="button" className="contact-email" onClick={copy}>
-          {profile.email}
-        </button>
-        <p className="contact-note" aria-live="polite">
-          {copied ? (
-            <span className="contact-copied">Copied ✓</span>
-          ) : (
-            <>
-              Click to copy · <a href={`mailto:${profile.email}`}>open in email app</a>
-            </>
-          )}
-        </p>
-        <a className="contact-linkedin" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn <span aria-hidden="true">↗</span>
-        </a>
+    <section className="contact wrap" id="contact" data-bg="0.3" data-shield="0.8" data-mode="breathe">
+      <div className="contact-main">
+        <h2 className="contact-title" data-reveal="write" data-fx="breathe" style={{ '--n': wordCount(contact.title[0]) + 1 }}>
+          <Rise text={contact.title[0]} /> <em className="script" style={{ '--i': wordCount(contact.title[0]) }}>{contact.title[1]}</em>
+        </h2>
+        <div className="contact-side" data-reveal style={{ '--d': '600ms' }}>
+          <p className="contact-sub">{contact.sub}</p>
+          <a className="contact-email" href={`mailto:${profile.email}`}>
+            <span className="contact-email-text">{profile.email}</span>
+            <span className="contact-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+          <div className="contact-more">
+            <button type="button" className="contact-copy" onClick={copy} aria-live="polite">
+              {copied ? 'Copied ✓' : 'Copy email'}
+            </button>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <footer className="footer">
