@@ -58,7 +58,9 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-right: 0.1em;
+  /* Extra room so the cursive swashes aren't clipped by background-clip */
+  padding: 0.24em 0.14em 0.24em 0.2em;
+  margin: -0.24em -0.04em -0.24em -0.2em;
 }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 112px); }
 .contact-sub { margin: 0 0 32px; font-size: 19px; color: var(--ink-2); max-width: 420px; }

@@ -45,7 +45,11 @@
 }
 .hero-title .line { display: block; white-space: nowrap; }
 .hero-accent {
-  padding: 0 0.12em 0 0.04em;
+  /* Extra room so the cursive swashes aren't clipped by background-clip */
+  padding: 0.2em 0.14em 0.24em 0.2em;
+  margin: 0 -0.02em 0 -0.16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   background: radial-gradient(circle at var(--mx) var(--my), #ffe2b0, #f4a96a 70%);
   background-size: 100% 100%;
   -webkit-background-clip: text;
