@@ -171,7 +171,7 @@
 }
 /* Phones: small photo, tighter type, so About still fits one screen */
 @media (max-width: 900px) {
-  .about { gap: 24px; align-content: center; padding: 120px 0 104px; }
+  .about { gap: 24px; align-content: center; padding: 72px 0 104px; }
   .about-photo { max-width: 112px; justify-self: start; }
   .about { grid-template-areas: 'photo' 'title' 'text'; }
   .about-title.big-title { font-size: 44px; margin-bottom: 0; }
@@ -184,4 +184,9 @@
 @media (prefers-reduced-motion: reduce) {
   .about-ring {
   display: none; animation: none; }
+}
+/* Phones: same gap between every section */
+@media (max-width: 900px) {
+  .contact { min-height: 0; padding-top: 104px; }
+  .contact-main { flex: none; }
 }

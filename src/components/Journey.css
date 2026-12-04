@@ -59,3 +59,4 @@
 @media (max-width: 560px) {
   .chapter-visual .stat-n { font-size: 34vw; }
 }
+@media (max-width: 900px) { .journey { padding-top: 0; } }
