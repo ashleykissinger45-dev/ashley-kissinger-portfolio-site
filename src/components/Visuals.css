@@ -228,7 +228,9 @@
   .ic { width: 84px; }
   .app { width: 130px; }
   .cal { grid-template-columns: repeat(6, 1fr); width: 100%; }
-  .crowd12 { flex-wrap: wrap; }
+  .crowd12 { gap: 6px; }
+  .crowd12 i { width: 20px; }
+  .scene-cap { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scene * { animation: none !important; }

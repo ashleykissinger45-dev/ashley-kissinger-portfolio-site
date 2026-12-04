@@ -167,18 +167,18 @@
 .footer a:hover { color: var(--ink); }
 
 @media (max-width: 900px) {
-  .about,
-  .about-photo { max-width: 260px; }
+  .about { grid-template-columns: minmax(0, 1fr); }
 }
 /* Phones: small photo, tighter type, so About still fits one screen */
 @media (max-width: 900px) {
-  .about { gap: 24px; align-content: center; padding: 84px 0 32px; }
+  .about { gap: 24px; align-content: center; padding: 120px 0 104px; }
   .about-photo { max-width: 112px; justify-self: start; }
   .about { grid-template-areas: 'photo' 'title' 'text'; }
   .about-title.big-title { font-size: 44px; margin-bottom: 0; }
   .about-body { font-size: 16px; line-height: 1.55; margin-bottom: 10px; }
   .creds { margin-top: 14px; font-size: 13px; gap: 6px 16px; }
-  .worked { margin-top: 24px; grid-template-columns: repeat(2, max-content); gap: 16px 32px; }
+  .worked { margin-top: 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+  .worked-name { white-space: normal; }
   .worked-name { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
