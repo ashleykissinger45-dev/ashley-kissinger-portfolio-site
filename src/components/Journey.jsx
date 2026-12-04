@@ -15,6 +15,15 @@ const VISUALS = {
 };
 
 // What the background circles do behind each chapter
+// How each chapter's headline and picture arrive, so no two feel the same
+const FX = {
+  school: ['rise', 'tilt'],
+  building: ['drop', 'side-l'],
+  summit: ['wipe', 'zoom'],
+  jobs: ['slide', 'side'],
+  now: ['zoom', 'swing'],
+};
+
 const BG_MODES = { school: 'spread', building: 'wave', summit: 'scan', jobs: 'spiral', now: 'orbit' };
 
 // The story as chapters: one headline, one line, one simple visual each.
@@ -30,7 +39,7 @@ function Journey() {
                 <span className="chapter-n">Chapter {String(i + 1).padStart(2, '0')}</span>
                 <span>{c.where}</span>
               </p>
-              <h2 className="chapter-title" data-reveal="write" style={{ '--d': '80ms', '--n': wordCount(c.title[0]) }}>
+              <h2 className="chapter-title" data-reveal="write" data-fx={FX[c.key][0]} style={{ '--d': '80ms', '--n': wordCount(c.title[0]) }}>
                 <Rise text={c.title[0]} /> <em className="script">{c.title[1]}</em>
               </h2>
               <p className="chapter-body" data-reveal style={{ '--d': '160ms' }}>
@@ -42,7 +51,7 @@ function Journey() {
                 </p>
               )}
             </div>
-            <div className="chapter-visual" data-reveal="blur" style={{ '--d': '200ms' }}>
+            <div className="chapter-visual" data-reveal="blur" data-fx={FX[c.key][1]} style={{ '--d': '200ms' }}>
               <Visual />
             </div>
           </article>
