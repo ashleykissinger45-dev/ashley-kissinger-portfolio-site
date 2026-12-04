@@ -3,7 +3,7 @@ import './Background.css';
 
 // A live version of sitebackground.png: soft colour blobs drifting on black,
 // leaning toward the mouse and shifting with scroll. Falls back to the still
-// image on small screens, reduced motion, or no WebGL.
+// image with reduced motion or no WebGL.
 
 const FRAG = `
 #ifdef GL_FRAGMENT_PRECISION_HIGH
@@ -22,7 +22,8 @@ uniform float uBeamX;
 vec3 blob(vec2 p, vec3 b, float aspect, vec2 m, vec3 edge, vec3 core, float k) {
   vec2 c = vec2(b.x * aspect, b.y);
   c = mix(c, m, 0.05);
-  float r = max(0.3 * b.z, 0.001);
+  // On tall, narrow screens keep circles in proportion to the width
+  float r = max(0.3 * b.z * (1.0 - (1.0 - clamp(aspect, 0.5, 1.0)) * 0.8), 0.001);
   float d = length(p - c);
   float w = exp(-(d * d) / (r * r)) * step(0.001, b.z);
   return mix(edge, core, w) * w * k;
@@ -53,7 +54,10 @@ void main() {
 
   // Soft dark pool behind the text
   float tx = uv.x - uFocus;
-  col = mix(col, vec3(0.035), exp(-(tx * tx) / 0.05) * uShield * 0.6);
+  // (on narrow screens text spans the full width, so darken evenly)
+  float narrow = (1.0 - clamp(aspect, 0.5, 1.0)) * 2.0;
+  float pool = mix(exp(-(tx * tx) / 0.05), 0.85, narrow);
+  col = mix(col, vec3(0.035), pool * uShield * 0.6);
 
   float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
   col += (n - 0.5) / 255.0 * 1.5;
@@ -171,7 +175,6 @@ function useLive() {
   const [live, setLive] = useState(false);
   useEffect(() => {
     const ok =
-      window.innerWidth >= 700 &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
       !!document.createElement('canvas').getContext('webgl');
     setLive(ok);
@@ -232,7 +235,8 @@ function Background() {
       }
     };
 
-    const SCALE = Math.min(window.devicePixelRatio || 1, 1.5); // sharp on retina, capped for speed
+    // Sharp on retina, capped for speed; lighter on small screens (it's all soft blur anyway)
+    const SCALE = window.innerWidth < 700 ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.5);
     const resize = () => {
       canvas.width = Math.round(window.innerWidth * SCALE);
       canvas.height = Math.round(window.innerHeight * SCALE);
