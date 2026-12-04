@@ -17,7 +17,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { overflow-x: clip; }
 body {
   margin: 0;
   background: #090909;
@@ -48,56 +49,122 @@ img { display: block; max-width: 100%; }
 }
 [data-reveal].in { opacity: 1; transform: none; }
 
-/* Headlines (data-reveal="write"): the plain words enter in one of several
-   styles (data-fx), then the cursive writes itself in. Every clip opens far
-   past the text once it has landed, so swashes and descenders never get cut. */
+/* Headlines (data-reveal="write"). Each section moves its words and cursive
+   (the "units") in a way that matches what the background circles do there.
+   Every unit ends with no transform, filter or clip, so nothing gets cut. */
 [data-reveal='write'] { opacity: 1; transform: none; transition: none; }
 [data-reveal='write'] .w { display: inline-block; vertical-align: top; }
-[data-reveal='write'] .wi {
-  --wd: calc(var(--d, 0ms) + var(--i, 0) * 80ms);
-  display: inline-block;
-  transition: transform 1.1s var(--ease), opacity 0.9s var(--ease), filter 0.9s var(--ease), clip-path 0.9s var(--ease);
-  transition-delay: var(--wd);
-}
-[data-reveal='write'].in .wi { transform: none; opacity: 1; filter: none; }
-
-/* flip: words flip up from behind the line */
-[data-fx='flip'] .w,
-[data-fx='drop'] .w {
-  clip-path: inset(-0.3em -0.3em -0.08em -0.3em);
-  transition: clip-path 0.01s linear calc(var(--d, 0ms) + 1.4s);
-}
-[data-fx='drop'] .w { clip-path: inset(0 -0.3em -0.6em -0.3em); }
-[data-fx='flip'].in .w,
-[data-fx='drop'].in .w { clip-path: inset(-1em -1em -1em -1em); transition-delay: calc(var(--d, 0ms) + var(--n, 1) * 80ms + 1.2s); }
-[data-fx='flip'] .wi { transform: translateY(130%) rotate(10deg); transform-origin: 0 100%; }
-/* drop: words fall in from above */
-[data-fx='drop'] .wi { transform: translateY(-130%); }
-/* slide: words glide in from the left out of a blur */
-[data-fx='slide'] .wi { opacity: 0; filter: blur(10px); transform: translateX(-0.6em); }
-/* zoom: words grow in from small and soft */
-[data-fx='zoom'] .wi { opacity: 0; filter: blur(8px); transform: scale(0.6); transform-origin: 50% 70%; }
-/* wipe: each word is scanned in left to right */
-[data-fx='wipe'] .wi { clip-path: inset(-0.5em 100% -0.5em -0.2em); opacity: 0.4; transition-duration: 0.8s; }
-[data-fx='wipe'].in .wi { clip-path: inset(-1em -1em -1em -1em); }
-/* rise: words float up and fade in */
-[data-fx='rise'] .wi { opacity: 0; transform: translateY(0.45em); }
-
-/* The cursive writes itself in left to right */
+[data-reveal='write'] .wi,
 [data-reveal='write'] em {
-  clip-path: inset(-100% 101% -100% -100%);
-  transition: clip-path 1.8s cubic-bezier(0.65, 0, 0.35, 1);
-  transition-delay: calc(var(--d, 0ms) + var(--n, 1) * 80ms + 300ms);
+  --t: calc(var(--d, 0ms) + var(--i, 0) * var(--stagger, 90ms));
+  display: inline-block;
+  transition: transform var(--dur, 1.2s) var(--curve, var(--ease)), opacity 1s var(--ease), filter 1s var(--ease);
+  transition-delay: var(--t);
 }
-[data-reveal='write'].in em { clip-path: inset(-100% -100% -100% -100%); }
+.chapter-title[data-reveal='write'] em { display: block; width: fit-content; }
+[data-reveal='write'].in .wi,
+[data-reveal='write'].in em { transform: none; opacity: 1; filter: none; }
 
-/* Visuals: each chapter's picture arrives a different way (data-fx) */
-[data-reveal='blur'] { transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease); transition-delay: var(--d, 0ms); }
-[data-reveal='blur'][data-fx='tilt'] { filter: blur(14px); transform: perspective(1000px) rotateX(18deg) translateY(48px) scale(0.94); transform-origin: 50% 100%; }
-[data-reveal='blur'][data-fx='side'] { filter: blur(10px); transform: translateX(64px); }
-[data-reveal='blur'][data-fx='side-l'] { filter: blur(10px); transform: translateX(-64px); }
-[data-reveal='blur'][data-fx='zoom'] { filter: blur(16px); transform: scale(0.82); }
-[data-reveal='blur'][data-fx='swing'] { filter: blur(8px); transform: perspective(1000px) rotateY(-22deg) translateX(30px); transform-origin: 100% 50%; }
+/* Hero — drift: the words drift together out of a soft blur */
+[data-fx='drift'] .wi,
+[data-fx='drift'] em {
+  opacity: 0;
+  filter: blur(16px);
+  transform: translateX(calc((var(--i) - (var(--n, 1) - 1) / 2) * 0.6em)) scale(1.06);
+  --dur: 1.8s;
+  --stagger: 60ms;
+}
+
+/* About — halo: the headline opens in a circle, like the ring round the photo */
+[data-fx='halo'] {
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.35, 1) !important;
+}
+[data-fx='halo'].in { clip-path: circle(200% at 50% 50%); }
+
+/* School — spread: words start scattered and fly together */
+[data-fx='spread'] .wi,
+[data-fx='spread'] em {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate(calc(sin(var(--i) * 2.4 + 1) * 1.6em), calc(cos(var(--i) * 1.7 + 2) * 1.2em)) rotate(calc(sin(var(--i) * 3.1) * 25deg)) scale(0.7);
+  --dur: 1.4s;
+  --stagger: 70ms;
+}
+
+/* Building — wave: words roll in as a wave, bobbing past and settling */
+[data-fx='wave'] .wi,
+[data-fx='wave'] em {
+  opacity: 0;
+  transform: translateY(0.9em);
+  --curve: cubic-bezier(0.34, 1.8, 0.64, 1);
+  --dur: 1.1s;
+  --stagger: 120ms;
+}
+
+/* Summit — scan: a glowing line sweeps across and the headline appears behind it */
+[data-fx='scan'] { position: relative; }
+[data-fx='scan'] .wi,
+[data-fx='scan'] em { opacity: 0; filter: blur(4px); --stagger: 140ms; --dur: 0.4s; }
+[data-fx='scan']::after {
+  content: '';
+  position: absolute;
+  top: -0.1em;
+  bottom: -0.2em;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: #ffd9a0;
+  box-shadow: 0 0 24px 6px rgba(255, 217, 160, 0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+[data-fx='scan'].in::after { animation: scanline 1.2s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--d, 0ms) - 100ms) both; }
+@keyframes scanline {
+  0% { left: 0; opacity: 0; }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* My own tool — spiral: words spin in from small */
+[data-fx='spiral'] .wi,
+[data-fx='spiral'] em {
+  opacity: 0;
+  transform: rotate(-110deg) scale(0.3);
+  transform-origin: 50% 50%;
+  --dur: 1.4s;
+  --stagger: 110ms;
+}
+
+/* Now — orbit: words swing in along an arc */
+[data-fx='orbit'] .wi,
+[data-fx='orbit'] em {
+  opacity: 0;
+  transform: rotate(-28deg);
+  transform-origin: 50% 400%;
+  --dur: 1.5s;
+  --stagger: 100ms;
+}
+
+/* Contact — breathe: the headline breathes in from big and soft */
+[data-fx='breathe'] .wi,
+[data-fx='breathe'] em {
+  opacity: 0;
+  filter: blur(18px);
+  transform: scale(1.35);
+  --dur: 2s;
+  --stagger: 120ms;
+}
+
+/* Chapter pictures arrive the same way as their headline */
+[data-reveal='blur'] { transition: opacity 1.1s var(--ease), transform 1.4s var(--ease), filter 1.1s var(--ease), clip-path 1.4s var(--ease); transition-delay: var(--d, 0ms); }
+[data-reveal='blur'][data-fx='spread'] { filter: blur(14px); transform: scale(0.7); }
+[data-reveal='blur'][data-fx='wave'] { transform: translateY(70px); transition-timing-function: var(--ease), cubic-bezier(0.34, 1.5, 0.64, 1), var(--ease), var(--ease); }
+[data-reveal='blur'][data-fx='scan'] { opacity: 1; clip-path: inset(-10% 100% -10% -10%); transition-duration: 0s, 0s, 0s, 1.4s; transition-delay: 500ms; }
+[data-reveal='blur'][data-fx='scan'].in { clip-path: inset(-50% -50% -50% -50%); }
+[data-reveal='blur'][data-fx='spiral'] { filter: blur(10px); transform: rotate(-20deg) scale(0.75); }
+[data-reveal='blur'][data-fx='orbit'] { filter: blur(8px); transform: rotate(14deg); transform-origin: 50% 260%; }
 [data-reveal='blur'].in { filter: none; transform: none; }
 
 /* Photo opens from the centre */

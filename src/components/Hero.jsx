@@ -20,10 +20,10 @@ function Hero() {
         </p>
 
         <h1 className="hero-title">
-          <span className="line" data-reveal="write" data-fx="flip" style={{ '--d': '120ms', '--n': wordCount(hero.lead) }}>
-            <Rise text={hero.lead} /> <em className="script hero-accent">{hero.accent}</em>
+          <span className="line" data-reveal="write" data-fx="drift" style={{ '--d': '120ms', '--n': wordCount(hero.lead) + 1 }}>
+            <Rise text={hero.lead} /> <em className="script hero-accent" style={{ '--i': wordCount(hero.lead) }}>{hero.accent}</em>
           </span>
-          <span className="line" data-reveal="write" data-fx="flip" style={{ '--d': '420ms' }}>
+          <span className="line" data-reveal="write" data-fx="drift" style={{ '--d': '380ms', '--n': wordCount(hero.tail) }}>
             <Rise text={hero.tail} />
           </span>
         </h1>

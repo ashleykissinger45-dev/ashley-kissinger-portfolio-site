@@ -1,7 +1,7 @@
 import React from 'react';
 
-// Splits a line into words that flip up one after another when the
-// heading (marked data-reveal="write") scrolls into view.
+// Splits a headline into words so each section can move them in its own way
+// when the heading (data-reveal="write", style in data-fx) scrolls into view.
 function Rise({ text, start = 0 }) {
   const words = text.split(' ');
   return words.map((w, i) => (

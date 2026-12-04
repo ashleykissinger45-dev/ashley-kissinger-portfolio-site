@@ -23,7 +23,7 @@ function useReveal() {
     // Masked items start fully clipped (invisible to the observer), so watch their parent
     const watched = new Map();
     document.querySelectorAll('[data-reveal]').forEach((el) => {
-      const clipped = el.dataset.reveal === 'circle';
+      const clipped = el.dataset.reveal === 'circle' || el.dataset.fx === 'halo' || (el.dataset.reveal === 'blur' && el.dataset.fx === 'scan');
       const target = clipped ? el.parentElement : el;
       if (!watched.has(target)) watched.set(target, []);
       watched.get(target).push(el);

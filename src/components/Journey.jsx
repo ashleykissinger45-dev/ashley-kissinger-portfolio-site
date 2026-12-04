@@ -15,13 +15,14 @@ const VISUALS = {
 };
 
 // What the background circles do behind each chapter
-// How each chapter's headline and picture arrive, so no two feel the same
+// How each chapter's headline and picture arrive, matched to what the
+// background circles do there (BG_MODES below)
 const FX = {
-  school: ['rise', 'tilt'],
-  building: ['drop', 'side-l'],
-  summit: ['wipe', 'zoom'],
-  jobs: ['slide', 'side'],
-  now: ['zoom', 'swing'],
+  school: ['spread', 'spread'],
+  building: ['wave', 'wave'],
+  summit: ['scan', 'scan'],
+  jobs: ['spiral', 'spiral'],
+  now: ['orbit', 'orbit'],
 };
 
 const BG_MODES = { school: 'spread', building: 'wave', summit: 'scan', jobs: 'spiral', now: 'orbit' };
@@ -39,8 +40,8 @@ function Journey() {
                 <span className="chapter-n">Chapter {String(i + 1).padStart(2, '0')}</span>
                 <span>{c.where}</span>
               </p>
-              <h2 className="chapter-title" data-reveal="write" data-fx={FX[c.key][0]} style={{ '--d': '80ms', '--n': wordCount(c.title[0]) }}>
-                <Rise text={c.title[0]} /> <em className="script">{c.title[1]}</em>
+              <h2 className="chapter-title" data-reveal="write" data-fx={FX[c.key][0]} style={{ '--d': '80ms', '--n': wordCount(c.title[0]) + 1 }}>
+                <Rise text={c.title[0]} /> <em className="script" style={{ '--i': wordCount(c.title[0]) }}>{c.title[1]}</em>
               </h2>
               <p className="chapter-body" data-reveal style={{ '--d': '160ms' }}>
                 {c.text}
