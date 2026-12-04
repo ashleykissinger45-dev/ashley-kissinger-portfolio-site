@@ -17,14 +17,26 @@ export const hero = {
   sub: 'I use AI to make work easier and find solutions.',
 };
 
-// About section: where I've worked, with a simple title for each.
-// Add `url` to make a name a link.
-export const places = [
-  { name: 'Freeway', tag: 'Contract', url: 'https://freewayphx.com' },
-  { name: 'Compass Digital Strategies', tag: 'Contract', url: 'https://compassdigitalstrategies.com' },
-  { name: 'PMI Arizona', tag: 'Volunteer', url: 'https://pmiaz.org' },
-  { name: 'ASU PM Network', tag: 'Volunteer', url: 'https://tech.asu.edu/initiatives/pmn' },
-  { name: 'Grand Canyon University', tag: 'Graduate', url: 'https://www.gcu.edu' },
+// About section, grouped by kind. Add `url` to make a name a link.
+export const placeGroups = [
+  {
+    kind: 'Work',
+    items: [
+      { name: 'Freeway', url: 'https://freewayphx.com' },
+      { name: 'Compass Digital Strategies', url: 'https://compassdigitalstrategies.com' },
+    ],
+  },
+  {
+    kind: 'Volunteer',
+    items: [
+      { name: 'PMI Arizona', url: 'https://pmiaz.org' },
+      { name: 'ASU PM Network', url: 'https://tech.asu.edu/initiatives/pmn' },
+    ],
+  },
+  {
+    kind: 'School',
+    items: [{ name: 'Grand Canyon University', url: 'https://www.gcu.edu' }],
+  },
 ];
 
 export const summit = {

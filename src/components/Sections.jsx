@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { about, contact, places, profile } from '../content';
+import { about, contact, placeGroups, profile } from '../content';
 import { useInView } from './Visuals';
 import './Sections.css';
 
-// Where I've worked: a gold highlight steps through each place on its own;
-// hovering one takes over.
+// Where I've been, grouped into work, volunteer and school. A highlight
+// steps through each place on its own; hovering one takes over.
+const PLACES = placeGroups.flatMap((g) => g.items);
+
 function Worked() {
   const ref = useRef(null);
   const seen = useInView(ref, 0.4);
@@ -12,41 +14,39 @@ function Worked() {
   const [held, setHeld] = useState(false);
   useEffect(() => {
     if (!seen || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const id = setInterval(() => setActive((a) => (a + 1) % places.length), 1700);
+    const id = setInterval(() => setActive((a) => (a + 1) % PLACES.length), 1700);
     return () => clearInterval(id);
   }, [seen, held]);
 
   return (
-    <div className="worked" ref={ref}>
-      <p className="worked-label" data-reveal style={{ '--d': '300ms' }}>
-        Where I’ve worked
-      </p>
-      <ul className="worked-list" onMouseLeave={() => setHeld(false)}>
-        {places.map((p, i) => (
-          <li
-            key={p.name}
-            data-on={i === active || undefined}
-            data-reveal
-            style={{ '--d': `${340 + i * 70}ms` }}
-            onMouseEnter={() => {
-              setActive(i);
-              setHeld(true);
-            }}
-          >
-            {p.url ? (
-              <a className="worked-link" href={p.url} target="_blank" rel="noopener noreferrer">
-                <span className="worked-name">{p.name}</span>
-                <span className="worked-go" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            ) : (
-              <span className="worked-name">{p.name}</span>
-            )}
-            <span className="worked-tag">{p.tag}</span>
-          </li>
-        ))}
-      </ul>
+    <div className="worked" ref={ref} onMouseLeave={() => setHeld(false)}>
+      {placeGroups.map((g, gi) => (
+        <div key={g.kind} className={`worked-group k-${g.kind.toLowerCase()}`} data-reveal style={{ '--d': `${300 + gi * 90}ms` }}>
+          <p className="worked-kind">{g.kind}</p>
+          <ul className="worked-list">
+            {g.items.map((p) => {
+              const i = PLACES.indexOf(p);
+              return (
+                <li
+                  key={p.name}
+                  data-on={i === active || undefined}
+                  onMouseEnter={() => {
+                    setActive(i);
+                    setHeld(true);
+                  }}
+                >
+                  <a className="worked-link" href={p.url} target="_blank" rel="noopener noreferrer">
+                    <span className="worked-name">{p.name}</span>
+                    <span className="worked-go" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }
