@@ -187,10 +187,10 @@
 }
 /* Same space between every section (see --half in Journey.css).
    Top of About allows for the empty space at the bottom of the hero. */
-.about { min-height: 0; padding: calc(var(--half) * 2 - 128px) 0 var(--half); }
+.about { min-height: 0; padding: calc(var(--half) * 2 - 152px) 0 var(--half); }
 /* Contact gets the whole screen to itself: nothing above it shows */
 .contact { min-height: 100svh; margin-top: var(--half); padding-top: 88px; box-sizing: border-box; }
 .contact-main { flex: 1; }
 @media (max-width: 900px) {
-  .about { padding: calc(var(--half) * 2 - 138px) 0 var(--half); }
+  .about { padding: calc(var(--half) * 2 - 162px) 0 var(--half); }
 }
