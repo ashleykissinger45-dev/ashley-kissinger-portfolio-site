@@ -23,7 +23,7 @@ vec3 blob(vec2 p, vec3 b, float aspect, vec2 m, vec3 edge, vec3 core, float k) {
   vec2 c = vec2(b.x * aspect, b.y);
   c = mix(c, m, 0.05);
   // On tall, narrow screens keep circles in proportion to the width
-  float r = max(0.3 * b.z * (1.0 - (1.0 - clamp(aspect, 0.5, 1.0)) * 0.8), 0.001);
+  float r = max(0.3 * b.z * (1.0 - (1.0 - clamp(aspect, 0.5, 1.0)) * 0.5), 0.001);
   float d = length(p - c);
   float w = exp(-(d * d) / (r * r)) * step(0.001, b.z);
   return mix(edge, core, w) * w * k;
@@ -56,8 +56,11 @@ void main() {
   float tx = uv.x - uFocus;
   // (on narrow screens text spans the full width, so darken evenly)
   float narrow = (1.0 - clamp(aspect, 0.5, 1.0)) * 2.0;
-  float pool = mix(exp(-(tx * tx) / 0.05), 0.85, narrow);
-  col = mix(col, vec3(0.035), pool * uShield * 0.6);
+  // A shield above 1 (the hero) makes the pool wider and darker
+  float wide = 0.05 * max(uShield, 1.0) * max(uShield, 1.0);
+  vec2 rc = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
+  float pool = mix(exp(-(tx * tx) / wide), exp(-dot(rc, rc) / (0.07 * max(uShield, 1.0))), narrow);
+  col = mix(col, vec3(0.035), min(pool * uShield * 0.6, 0.9));
 
   float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
   col += (n - 0.5) / 255.0 * 1.5;
@@ -106,14 +109,15 @@ const MODES = {
     }),
   // Hero: drift freely around the corners
   drift: (t) => {
+    // Colour hugs the corners so the middle stays mostly black
     const T = t * 0.11;
     return [
-      [0.12 + 0.09 * Math.sin(1.3 * T), 0.76 + 0.1 * Math.cos(T), 0.8],
-      [0.84 + 0.1 * Math.cos(0.9 * T), 0.8 + 0.14 * Math.sin(1.1 * T), 1.12],
-      [0.9 + 0.06 * Math.sin(1.7 * T), 0.2 + 0.12 * Math.cos(1.4 * T), 0.73],
-      [0.82 + 0.06 * Math.sin(1.7 * T), 0.18 + 0.1 * Math.cos(1.4 * T), 0.33],
-      [0.16 + 0.09 * Math.cos(1.2 * T), 0.14 + 0.11 * Math.sin(0.8 * T), 0.92],
-      [0.22 + 0.09 * Math.cos(1.2 * T), 0.18 + 0.1 * Math.sin(0.8 * T), 0.4],
+      [0.02 + 0.05 * Math.sin(1.3 * T), 0.72 + 0.08 * Math.cos(T), 0.72],
+      [0.96 + 0.05 * Math.cos(0.9 * T), 0.9 + 0.08 * Math.sin(1.1 * T), 0.95],
+      [1.0 + 0.04 * Math.sin(1.7 * T), 0.3 + 0.1 * Math.cos(1.4 * T), 0.6],
+      [0.95 + 0.04 * Math.sin(1.7 * T), 0.1 + 0.06 * Math.cos(1.4 * T), 0.3],
+      [0.06 + 0.06 * Math.cos(1.2 * T), 0.06 + 0.06 * Math.sin(0.8 * T), 0.78],
+      [0.04 + 0.05 * Math.cos(1.2 * T), 0.22 + 0.08 * Math.sin(0.8 * T), 0.34],
     ];
   },
   // About: a slow-turning halo around the photo
