@@ -1,7 +1,7 @@
 .hero {
   --mx: 30%;
   --my: 40%;
-  min-height: 100svh;
+  min-height: var(--hero-h, 100svh);
   display: flex;
   flex-direction: column;
   /* Equal top and bottom so the content sits in the exact middle of the screen */

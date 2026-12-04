@@ -1,10 +1,27 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { hero, profile } from '../content';
 import Rise, { wordCount } from './Rise';
 import './Hero.css';
 
 function Hero() {
   const ref = useRef(null);
+
+  // Fit the hero to the part of the screen you can actually see. Newer iPhone
+  // Safari counts the area behind its floating toolbar as screen, which pushed
+  // the content low. Only re-measure when the width changes (rotation), so the
+  // page doesn't jump as the toolbar hides on scroll.
+  useEffect(() => {
+    let w = 0;
+    const fit = () => {
+      if (window.innerWidth === w) return;
+      w = window.innerWidth;
+      const h = Math.min(window.innerHeight, window.visualViewport ? window.visualViewport.height : Infinity);
+      ref.current.style.setProperty('--hero-h', `${Math.round(h)}px`);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
   // The accent words pick up a glow that follows the pointer.
   const onMove = (e) => {
     const r = ref.current.getBoundingClientRect();
