@@ -13,9 +13,11 @@
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: clamp(40px, 7vw, 112px);
   align-items: center;
-  padding: clamp(96px, 12vw, 160px) 0;
+  /* Whole section fits on one screen */
+  min-height: 100svh;
+  padding: 88px 0 40px;
 }
-.about-photo { position: relative; aspect-ratio: 1; max-width: 380px; width: 100%; }
+.about-photo { position: relative; aspect-ratio: 1; max-width: 340px; width: 100%; justify-self: center; }
 .about-photo img {
   position: absolute;
   inset: 0;
@@ -36,43 +38,47 @@
   animation: spin 14s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.about-text .big-title { margin-bottom: 32px; }
-.about-body { margin: 0 0 18px; font-size: 19px; color: var(--ink-2); max-width: 560px; }
+.about-text .big-title { margin-bottom: 24px; font-size: clamp(44px, 5.4vw, 84px); }
+.about-body { margin: 0 0 14px; font-size: 18px; color: var(--ink-2); max-width: 560px; }
 .about-body:first-of-type { color: var(--ink); }
-.creds { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; font-size: 14px; color: var(--ink-3); }
+.creds { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 20px 0 0; font-size: 14px; color: var(--ink-3); }
 .creds span { display: inline-flex; align-items: center; gap: 8px; }
 .creds span::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
 
 /* Where I've worked: names that light up in the site gradient on hover */
-.worked { margin-top: 56px; }
-.worked-label { margin: 0 0 20px; font-size: 14px; color: var(--ink-3); }
+.worked { margin-top: 40px; }
+.worked-label { margin: 0 0 16px; font-size: 14px; color: var(--gold); }
 .worked-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 40px;
-  max-width: 620px;
+  grid-template-columns: repeat(3, max-content);
+  gap: 18px 40px;
+}
+.worked-name { white-space: nowrap; }
+@media (max-width: 1200px) {
+  .worked-list { grid-template-columns: repeat(2, max-content); }
 }
 .worked-list li { display: flex; flex-direction: column; gap: 2px; cursor: default; }
 .worked-name {
   width: fit-content;
-  font-size: clamp(20px, 1.9vw, 26px);
+  font-size: clamp(17px, 1.4vw, 20px);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
   background: linear-gradient(90deg, #ffd9a0, #f4a96a) 0 0 / 0% 100% no-repeat, linear-gradient(var(--ink), var(--ink));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   transition: background-size 0.6s var(--ease), transform 0.5s var(--ease);
 }
-.worked-tag { font-size: 14px; color: var(--ink-3); transition: color 0.4s; }
+.worked-tag { font-size: 13px; color: var(--ink-3); transition: color 0.4s; }
 .worked-list li:hover .worked-name { background-size: 100% 100%, auto; transform: translateX(4px); }
 .worked-list li:hover .worked-tag { color: var(--gold); }
-@media (max-width: 560px) {
-  .worked-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) {
+  .worked-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+  .worked-name { white-space: normal; }
 }
 
 /* Contact */
@@ -154,6 +160,18 @@
   .about,
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .about-photo { max-width: 260px; }
+}
+/* Phones: small photo, tighter type, so About still fits one screen */
+@media (max-width: 900px) {
+  .about { gap: 24px; align-content: center; padding: 84px 0 32px; }
+  .about-photo { max-width: 112px; justify-self: start; }
+  .about-text .big-title { font-size: 44px; margin-bottom: 16px; }
+  .about-body { font-size: 16px; line-height: 1.55; margin-bottom: 10px; }
+  .creds { margin-top: 14px; font-size: 13px; gap: 6px 16px; }
+  .worked { margin-top: 24px; }
+  .worked-label { margin-bottom: 10px; }
+  .worked-name { font-size: 16px; }
+  .worked-tag { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-ring {
