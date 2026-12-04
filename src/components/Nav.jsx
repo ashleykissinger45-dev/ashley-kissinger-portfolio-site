@@ -29,7 +29,7 @@ function Nav() {
           ))}
         </nav>
         <a href="#contact" className="nav-cta">
-          Let’s talk
+          Let’s talk <span aria-hidden="true">→</span>
         </a>
       </div>
     </header>

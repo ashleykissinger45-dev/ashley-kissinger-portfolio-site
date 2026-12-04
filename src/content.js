@@ -17,15 +17,14 @@ export const hero = {
   sub: 'I use AI to clean up messy processes and build the tools that fix them.',
 };
 
-// Logo strip. `tag` shows on hover so nobody gets the wrong idea.
-// To use a real logo later, add `logo: '/logos/file.svg'`.
+// Hero strip: each place and what I actually did there.
 export const places = [
-  { name: 'Freeway', short: 'Freeway', tag: 'Contract' },
-  { name: 'Compass Digital Strategies', short: 'CDS', tag: 'Contract' },
-  { name: 'ICT', short: 'ICT', tag: 'Web design' },
-  { name: 'PMI Arizona', short: 'PMI AZ', tag: 'Volunteer' },
-  { name: 'ASU PM Network', short: 'ASU PM', tag: 'Volunteer' },
-  { name: 'Grand Canyon University', short: 'GCU', tag: 'Graduate' },
+  { name: 'Freeway', tag: 'Built a lead tracker with Claude' },
+  { name: 'Compass Digital Strategies', tag: 'Write and publish client blogs' },
+  { name: 'ICT', tag: 'Web design' },
+  { name: 'PMI Arizona', tag: 'Summit tech lead' },
+  { name: 'ASU PM Network', tag: 'Volunteer' },
+  { name: 'Grand Canyon University', tag: 'Business degree, AI workshop' },
 ];
 
 export const summit = {

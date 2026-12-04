@@ -19,18 +19,18 @@
 .places-track li {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 12px;
   padding-right: clamp(40px, 4vw, 64px);
   white-space: nowrap;
   cursor: default;
   transition: opacity 0.35s, transform 0.4s var(--ease);
 }
 .places-name { font-size: clamp(17px, 1.5vw, 22px); font-weight: 500; letter-spacing: -0.03em; color: var(--ink); }
-.places-tag { font-size: 13px; color: var(--ink-3); transition: color 0.35s; }
+.places-tag { font-size: 14px; color: var(--ink-2); transition: color 0.35s; }
 
 .places-strip:hover li { opacity: 0.35; }
 .places-strip li:hover { opacity: 1; transform: translateY(-3px); }
-.places-strip li:hover .places-strip li:hover .places-tag { color: var(--c); }
+.places-strip li:hover .places-tag { color: var(--gold); }
 
 @media (prefers-reduced-motion: reduce) {
   .places-track { animation: none; flex-wrap: wrap; width: auto; row-gap: 16px; }
