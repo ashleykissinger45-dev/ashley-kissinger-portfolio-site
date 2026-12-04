@@ -17,14 +17,14 @@ export const hero = {
   sub: 'I use AI to clean up messy processes and build the tools that fix them.',
 };
 
-// Hero strip: each place and what I actually did there.
+// About section: where I've worked, with a simple title for each.
 export const places = [
-  { name: 'Freeway', tag: 'Built a lead tracker with Claude' },
-  { name: 'Compass Digital Strategies', tag: 'Write and publish client blogs' },
+  { name: 'Freeway', tag: 'Contract' },
+  { name: 'Compass Digital Strategies', tag: 'Contract' },
   { name: 'ICT', tag: 'Web design' },
-  { name: 'PMI Arizona', tag: 'Summit tech lead' },
+  { name: 'PMI Arizona', tag: 'Volunteer' },
   { name: 'ASU PM Network', tag: 'Volunteer' },
-  { name: 'Grand Canyon University', tag: 'Business degree, AI workshop' },
+  { name: 'Grand Canyon University', tag: 'Graduate' },
 ];
 
 export const summit = {

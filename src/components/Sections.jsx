@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { about, contact, profile } from '../content';
+import { about, contact, places, profile } from '../content';
 import './Sections.css';
 
 export function About() {
@@ -23,6 +23,19 @@ export function About() {
             <span key={c}>{c}</span>
           ))}
         </p>
+        <div className="worked">
+          <p className="worked-label" data-reveal style={{ '--d': '300ms' }}>
+            Where I’ve worked
+          </p>
+          <ul className="worked-list">
+            {places.map((p, i) => (
+              <li key={p.name} data-reveal style={{ '--d': `${340 + i * 70}ms` }}>
+                <span className="worked-name">{p.name}</span>
+                <span className="worked-tag">{p.tag}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

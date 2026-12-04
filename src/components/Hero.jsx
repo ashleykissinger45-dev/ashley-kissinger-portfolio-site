@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import { hero, profile } from '../content';
-import Places from './Places';
 import './Hero.css';
 
 function Hero() {
@@ -45,7 +44,6 @@ function Hero() {
           </div>
         </div>
       </div>
-      <Places />
     </section>
   );
 }
