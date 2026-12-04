@@ -100,7 +100,7 @@ export const chapters = [
     key: 'building',
     where: 'A church group · my mentor',
     title: ['So I started', 'building.'],
-    text: 'I built a site for my church group that replaced a paper sign-up sheet, and taught my mentor, a CEO, to build her firm’s site with AI.',
+    text: 'I built a site for my church group that replaced a paper sign-up sheet, and helped my mentor build her company’s website with AI.',
   },
   {
     key: 'summit',
