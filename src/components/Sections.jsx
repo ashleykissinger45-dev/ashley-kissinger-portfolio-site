@@ -59,7 +59,7 @@ export function About() {
 export function Contact() {
   const [copied, setCopied] = useState(false);
 
-  // Clicking the email opens their mail app and also copies the address
+  // Clicking the email copies it (works the same for everyone)
   const copy = () => {
     if (navigator.clipboard) navigator.clipboard.writeText(profile.email).catch(() => {});
     setCopied(true);
@@ -75,11 +75,17 @@ export function Contact() {
         {contact.sub}
       </p>
       <div className="contact-actions" data-reveal style={{ '--d': '650ms' }}>
-        <a className="contact-email" href={`mailto:${profile.email}`} onClick={copy}>
+        <button type="button" className="contact-email" onClick={copy}>
           {profile.email}
-        </a>
+        </button>
         <p className="contact-note" aria-live="polite">
-          {copied ? 'Copied to your clipboard too' : 'Click to email me'}
+          {copied ? (
+            <span className="contact-copied">Copied ✓</span>
+          ) : (
+            <>
+              Click to copy · <a href={`mailto:${profile.email}`}>open in email app</a>
+            </>
+          )}
         </p>
         <a className="contact-linkedin" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
           LinkedIn <span aria-hidden="true">↗</span>
