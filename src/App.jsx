@@ -14,13 +14,21 @@ function useReveal() {
       (entries) =>
         entries.forEach((e) => {
           if (e.isIntersecting) {
-            e.target.classList.add('in');
+            (watched.get(e.target) || []).forEach((el) => el.classList.add('in'));
             io.unobserve(e.target);
           }
         }),
       { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
     );
-    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    // Masked items start fully clipped (invisible to the observer), so watch their parent
+    const watched = new Map();
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      const clipped = el.dataset.reveal === 'mask' || el.dataset.reveal === 'circle';
+      const target = clipped ? el.parentElement : el;
+      if (!watched.has(target)) watched.set(target, []);
+      watched.get(target).push(el);
+      io.observe(target);
+    });
     return () => io.disconnect();
   }, []);
 }

@@ -29,7 +29,7 @@ function Journey() {
                 <span className="chapter-n">Chapter {String(i + 1).padStart(2, '0')}</span>
                 <span>{c.where}</span>
               </p>
-              <h2 className="chapter-title" data-reveal style={{ '--d': '80ms' }}>
+              <h2 className="chapter-title" data-reveal="mask" style={{ '--d': '80ms' }}>
                 {c.title[0]} <em className="script">{c.title[1]}</em>
               </h2>
               <p className="chapter-body" data-reveal style={{ '--d': '160ms' }}>
@@ -41,7 +41,7 @@ function Journey() {
                 </p>
               )}
             </div>
-            <div className="chapter-visual" data-reveal style={{ '--d': '200ms' }}>
+            <div className="chapter-visual" data-reveal="blur" style={{ '--d': '200ms' }}>
               <Visual />
             </div>
           </article>

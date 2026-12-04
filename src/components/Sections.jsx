@@ -31,10 +31,10 @@ function Worked() {
 export function About() {
   return (
     <section className="about wrap" id="about" data-bg="0.68" data-mode="halo">
-      <h2 className="big-title about-title" data-reveal>
+      <h2 className="big-title about-title" data-reveal="mask">
         {about.title[0]} <em className="script">{about.title[1]}</em>
       </h2>
-      <div className="about-photo" data-reveal>
+      <div className="about-photo" data-reveal="circle" style={{ '--d': '150ms' }}>
         <span className="about-ring" aria-hidden="true" />
         <img src="/ashley.jpg" alt="Ashley Kissinger" width="360" height="360" loading="lazy" />
       </div>
@@ -83,7 +83,7 @@ export function Contact() {
 
   return (
     <section className="contact wrap" id="contact" data-bg="0.3" data-shield="0.8" data-mode="breathe">
-      <h2 className="contact-title" data-reveal>
+      <h2 className="contact-title" data-reveal="mask">
         {contact.title[0]} <em className="script">{contact.title[1]}</em>
       </h2>
       <div className="contact-grid">

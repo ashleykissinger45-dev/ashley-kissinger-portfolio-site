@@ -48,7 +48,25 @@ img { display: block; max-width: 100%; }
 }
 [data-reveal].in { opacity: 1; transform: none; }
 
+/* Headlines rise up out of an invisible edge (extra room so cursive isn't cut) */
+[data-reveal='mask'] {
+  opacity: 1;
+  transform: translateY(0.5em);
+  clip-path: inset(-30% -10% 100% -10%);
+  transition: clip-path 1.1s var(--ease), transform 1.1s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal='mask'].in { clip-path: inset(-30% -10% -30% -10%); transform: none; }
+
+/* Visuals come into focus */
+[data-reveal='blur'] { filter: blur(14px); transform: scale(0.94); transition: opacity 1s var(--ease), transform 1.2s var(--ease), filter 1s var(--ease); transition-delay: var(--d, 0ms); }
+[data-reveal='blur'].in { filter: none; transform: none; }
+
+/* Photo opens from the centre */
+[data-reveal='circle'] { opacity: 1; transform: scale(1.06); clip-path: circle(0% at 50% 50%); transition: clip-path 1.3s var(--ease), transform 1.6s var(--ease); transition-delay: var(--d, 0ms); }
+[data-reveal='circle'].in { clip-path: circle(71% at 50% 50%); transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; clip-path: none; filter: none; }
 }

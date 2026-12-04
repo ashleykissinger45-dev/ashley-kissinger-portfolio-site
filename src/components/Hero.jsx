@@ -19,10 +19,10 @@ function Hero() {
         </p>
 
         <h1 className="hero-title">
-          <span className="line" data-reveal style={{ '--d': '120ms' }}>
+          <span className="line" data-reveal="mask" style={{ '--d': '120ms' }}>
             {hero.lead} <em className="script hero-accent">{hero.accent}</em>
           </span>
-          <span className="line" data-reveal style={{ '--d': '240ms' }}>
+          <span className="line" data-reveal="mask" style={{ '--d': '240ms' }}>
             {hero.tail}
           </span>
         </h1>
