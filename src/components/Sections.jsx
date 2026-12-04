@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { about, contact, placeGroups, profile } from '../content';
+import Rise, { wordCount } from './Rise';
 import './Sections.css';
 
 // Where I've been, grouped into work, volunteer and school.
@@ -31,8 +32,8 @@ function Worked() {
 export function About() {
   return (
     <section className="about wrap" id="about" data-bg="0.68" data-mode="halo">
-      <h2 className="big-title about-title" data-reveal="mask">
-        {about.title[0]} <em className="script">{about.title[1]}</em>
+      <h2 className="big-title about-title" data-reveal="write" style={{ '--n': wordCount(about.title[0]) }}>
+        <Rise text={about.title[0]} /> <em className="script">{about.title[1]}</em>
       </h2>
       <div className="about-photo" data-reveal="circle" style={{ '--d': '150ms' }}>
         <span className="about-ring" aria-hidden="true" />
@@ -83,8 +84,8 @@ export function Contact() {
 
   return (
     <section className="contact wrap" id="contact" data-bg="0.3" data-shield="0.8" data-mode="breathe">
-      <h2 className="contact-title" data-reveal="mask">
-        {contact.title[0]} <em className="script">{contact.title[1]}</em>
+      <h2 className="contact-title" data-reveal="write" style={{ '--n': wordCount(contact.title[0]) }}>
+        <Rise text={contact.title[0]} /> <em className="script">{contact.title[1]}</em>
       </h2>
       <div className="contact-grid">
         <div className="contact-left" data-reveal style={{ '--d': '100ms' }}>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { chapters } from '../content';
 import { Checker } from './Stories';
+import Rise, { wordCount } from './Rise';
 import { Audit, JobFit, Join, Learn } from './Visuals';
 import './Story.css';
 import './Journey.css';
@@ -29,8 +30,8 @@ function Journey() {
                 <span className="chapter-n">Chapter {String(i + 1).padStart(2, '0')}</span>
                 <span>{c.where}</span>
               </p>
-              <h2 className="chapter-title" data-reveal="mask" style={{ '--d': '80ms' }}>
-                {c.title[0]} <em className="script">{c.title[1]}</em>
+              <h2 className="chapter-title" data-reveal="write" style={{ '--d': '80ms', '--n': wordCount(c.title[0]) }}>
+                <Rise text={c.title[0]} /> <em className="script">{c.title[1]}</em>
               </h2>
               <p className="chapter-body" data-reveal style={{ '--d': '160ms' }}>
                 {c.text}

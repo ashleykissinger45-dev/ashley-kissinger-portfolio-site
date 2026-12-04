@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { hero, profile } from '../content';
+import Rise, { wordCount } from './Rise';
 import './Hero.css';
 
 function Hero() {
@@ -19,11 +20,11 @@ function Hero() {
         </p>
 
         <h1 className="hero-title">
-          <span className="line" data-reveal="mask" style={{ '--d': '120ms' }}>
-            {hero.lead} <em className="script hero-accent">{hero.accent}</em>
+          <span className="line" data-reveal="write" style={{ '--d': '120ms', '--n': wordCount(hero.lead) }}>
+            <Rise text={hero.lead} /> <em className="script hero-accent">{hero.accent}</em>
           </span>
-          <span className="line" data-reveal="mask" style={{ '--d': '240ms' }}>
-            {hero.tail}
+          <span className="line" data-reveal="write" style={{ '--d': '420ms' }}>
+            <Rise text={hero.tail} />
           </span>
         </h1>
 
