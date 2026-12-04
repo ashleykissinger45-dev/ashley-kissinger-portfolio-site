@@ -1,18 +1,58 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { about, contact, places, profile } from '../content';
+import { useInView } from './Visuals';
 import './Sections.css';
+
+// Where I've worked: a gold highlight steps through each place on its own;
+// hovering one takes over.
+function Worked() {
+  const ref = useRef(null);
+  const seen = useInView(ref, 0.4);
+  const [active, setActive] = useState(0);
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (!seen || held || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => setActive((a) => (a + 1) % places.length), 1700);
+    return () => clearInterval(id);
+  }, [seen, held]);
+
+  return (
+    <div className="worked" ref={ref}>
+      <p className="worked-label" data-reveal style={{ '--d': '300ms' }}>
+        Where I’ve worked
+      </p>
+      <ul className="worked-list" onMouseLeave={() => setHeld(false)}>
+        {places.map((p, i) => (
+          <li
+            key={p.name}
+            data-on={i === active || undefined}
+            data-reveal
+            style={{ '--d': `${340 + i * 70}ms` }}
+            onMouseEnter={() => {
+              setActive(i);
+              setHeld(true);
+            }}
+          >
+            <span className="worked-name">{p.name}</span>
+            <span className="worked-tag">{p.tag}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function About() {
   return (
     <section className="about wrap" id="about" data-bg="0.68" data-mode="halo">
+      <h2 className="big-title about-title" data-reveal>
+        {about.title[0]} <em className="script">{about.title[1]}</em>
+      </h2>
       <div className="about-photo" data-reveal>
         <span className="about-ring" aria-hidden="true" />
         <img src="/ashley.jpg" alt="Ashley Kissinger" width="360" height="360" loading="lazy" />
       </div>
       <div className="about-text">
-        <h2 className="big-title" data-reveal>
-          {about.title[0]} <em className="script">{about.title[1]}</em>
-        </h2>
         {about.body.map((p, i) => (
           <p key={p.slice(0, 16)} className="about-body" data-reveal style={{ '--d': `${100 + i * 80}ms` }}>
             {p}
@@ -23,19 +63,7 @@ export function About() {
             <span key={c}>{c}</span>
           ))}
         </p>
-        <div className="worked">
-          <p className="worked-label" data-reveal style={{ '--d': '300ms' }}>
-            Where I’ve worked
-          </p>
-          <ul className="worked-list">
-            {places.map((p, i) => (
-              <li key={p.name} data-reveal style={{ '--d': `${340 + i * 70}ms` }}>
-                <span className="worked-name">{p.name}</span>
-                <span className="worked-tag">{p.tag}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Worked />
       </div>
     </section>
   );

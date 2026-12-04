@@ -12,12 +12,17 @@
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: clamp(40px, 7vw, 112px);
-  align-items: center;
+  grid-template-areas: '. title' 'photo text';
+  align-content: center;
+  row-gap: 0;
   /* Whole section fits on one screen */
   min-height: 100svh;
   padding: 88px 0 40px;
 }
-.about-photo { position: relative; aspect-ratio: 1; max-width: 340px; width: 100%; justify-self: center; }
+.about-title { grid-area: title; }
+.about-text { grid-area: text; }
+/* Photo lines up with the first paragraph */
+.about-photo { grid-area: photo; align-self: start; position: relative; aspect-ratio: 1; max-width: 340px; width: 100%; justify-self: center; margin-top: 6px; }
 .about-photo img {
   position: absolute;
   inset: 0;
@@ -38,7 +43,7 @@
   animation: spin 14s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.about-text .big-title { margin-bottom: 24px; font-size: clamp(44px, 5.4vw, 84px); }
+.about-title.big-title { margin-bottom: 24px; font-size: clamp(44px, 5.4vw, 84px); }
 .about-body { margin: 0 0 14px; font-size: 18px; color: var(--ink-2); max-width: 560px; }
 .about-body:first-of-type { color: var(--ink); }
 .creds { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 20px 0 0; font-size: 14px; color: var(--ink-3); }
@@ -74,8 +79,9 @@
   transition: background-size 0.6s var(--ease), transform 0.5s var(--ease);
 }
 .worked-tag { font-size: 13px; color: var(--ink-3); transition: color 0.4s; }
-.worked-list li:hover .worked-name { background-size: 100% 100%, auto; transform: translateX(4px); }
-.worked-list li:hover .worked-tag { color: var(--gold); }
+.worked-list li[data-on] .worked-name { background-size: 100% 100%, auto; transform: translateX(4px); }
+.worked-list li[data-on] .worked-tag { color: var(--gold); }
+.worked-list:hover li:not([data-on]) { opacity: 0.55; }
 @media (max-width: 900px) {
   .worked-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
   .worked-name { white-space: normal; }
@@ -165,7 +171,8 @@
 @media (max-width: 900px) {
   .about { gap: 24px; align-content: center; padding: 84px 0 32px; }
   .about-photo { max-width: 112px; justify-self: start; }
-  .about-text .big-title { font-size: 44px; margin-bottom: 16px; }
+  .about { grid-template-areas: 'photo' 'title' 'text'; }
+  .about-title.big-title { font-size: 44px; margin-bottom: 0; }
   .about-body { font-size: 16px; line-height: 1.55; margin-bottom: 10px; }
   .creds { margin-top: 14px; font-size: 13px; gap: 6px 16px; }
   .worked { margin-top: 24px; }
