@@ -14,7 +14,7 @@ export const hero = {
   lead: 'I fix',
   accent: 'how work',
   tail: 'gets done.',
-  sub: 'I use AI to clean up messy processes and build the tools that fix them.',
+  sub: 'I use AI to clean up messy processes.',
 };
 
 // About section: where I've worked, with a simple title for each.
