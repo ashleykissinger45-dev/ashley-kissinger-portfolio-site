@@ -103,28 +103,31 @@ img { display: block; max-width: 100%; }
 }
 
 /* Summit — scan: a glowing line sweeps across and the headline appears behind it */
-[data-fx='scan'] { position: relative; }
+[data-fx='scan'] { position: relative; width: fit-content; }
 [data-fx='scan'] .wi,
-[data-fx='scan'] em { opacity: 0; filter: blur(4px); --stagger: 140ms; --dur: 0.4s; }
+[data-fx='scan'] em { opacity: 0; filter: blur(6px) brightness(1.8); --stagger: 170ms; --dur: 0.5s; }
 [data-fx='scan']::after {
+  /* a soft glowing bubble, like the background circles, that lights the words up */
   content: '';
   position: absolute;
-  top: -0.1em;
-  bottom: -0.2em;
+  top: 50%;
   left: 0;
-  width: 3px;
-  border-radius: 2px;
-  background: #ffd9a0;
-  box-shadow: 0 0 24px 6px rgba(255, 217, 160, 0.45);
+  width: 1.6em;
+  height: 1.6em;
+  margin: -0.8em 0 0 -0.8em;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 180, 0.75), rgba(244, 169, 106, 0.35) 40%, rgba(240, 103, 79, 0) 70%);
+  filter: blur(14px);
+  mix-blend-mode: screen;
   opacity: 0;
   pointer-events: none;
 }
-[data-fx='scan'].in::after { animation: scanline 1.2s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--d, 0ms) - 100ms) both; }
-@keyframes scanline {
-  0% { left: 0; opacity: 0; }
-  10% { opacity: 1; }
-  85% { opacity: 1; }
-  100% { left: 100%; opacity: 0; }
+[data-fx='scan'].in::after { animation: scanbubble 1.6s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--d, 0ms) - 100ms) both; }
+@keyframes scanbubble {
+  0% { left: 0; opacity: 0; transform: scale(0.6); }
+  15% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; }
+  100% { left: 100%; opacity: 0; transform: scale(1.3); }
 }
 
 /* My own tool — focus: letters start spaced wide apart and pull into place */
