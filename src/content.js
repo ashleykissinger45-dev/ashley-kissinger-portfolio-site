@@ -18,13 +18,14 @@ export const hero = {
 };
 
 // About section: where I've worked, with a simple title for each.
+// Add `url` to make a name a link.
 export const places = [
   { name: 'Freeway', tag: 'Contract' },
-  { name: 'Compass Digital Strategies', tag: 'Contract' },
+  { name: 'Compass Digital Strategies', tag: 'Contract', url: 'https://compassdigitalstrategies.com' },
   { name: 'ICT', tag: 'Web design' },
-  { name: 'PMI Arizona', tag: 'Volunteer' },
+  { name: 'PMI Arizona', tag: 'Volunteer', url: 'https://pmiaz.org' },
   { name: 'ASU PM Network', tag: 'Volunteer' },
-  { name: 'Grand Canyon University', tag: 'Graduate' },
+  { name: 'Grand Canyon University', tag: 'Graduate', url: 'https://www.gcu.edu' },
 ];
 
 export const summit = {
@@ -119,7 +120,7 @@ export const chapters = [
     key: 'now',
     where: 'Freeway · Compass Digital Strategies · ICT',
     title: ['And', 'now.'],
-    text: 'I build tools that save teams real time, like a tracker at Freeway that makes sure nobody messages the same lead twice.',
+    text: 'I build tools that save teams real time, like a Google Sheets tracker at Freeway that makes sure nobody messages the same lead twice.',
   },
 ];
 

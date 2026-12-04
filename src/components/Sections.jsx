@@ -33,7 +33,16 @@ function Worked() {
               setHeld(true);
             }}
           >
-            <span className="worked-name">{p.name}</span>
+            {p.url ? (
+              <a className="worked-link" href={p.url} target="_blank" rel="noopener noreferrer">
+                <span className="worked-name">{p.name}</span>
+                <span className="worked-go" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ) : (
+              <span className="worked-name">{p.name}</span>
+            )}
             <span className="worked-tag">{p.tag}</span>
           </li>
         ))}
